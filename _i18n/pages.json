@@ -5,7 +5,8 @@
   "linkMap": {
     "/": "/ar/",
     "/cv/": "/ar/cv/",
-    "/books/": "/ar/books/"
+    "/books/": "/ar/books/",
+    "/inflation-rate/": "/ar/inflation-rate/"
   },
   "allow": [
     "Khaled",
@@ -122,6 +123,14 @@
       "ar": "/ar/cv/",
       "strings": "_i18n/ar/cv.txt",
       "css": "_i18n/ar/cv.css"
+    },
+    {
+      "src": "inflation-rate/index.html",
+      "out": "ar/inflation-rate/index.html",
+      "en": "/inflation-rate/",
+      "ar": "/ar/inflation-rate/",
+      "strings": "_i18n/ar/inflation.txt",
+      "css": "_i18n/ar/inflation.css"
     }
   ]
 }
