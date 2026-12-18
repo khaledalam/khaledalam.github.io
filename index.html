@@ -231,6 +231,7 @@
       background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--link); border-radius: 10px;
       box-shadow: var(--shadow); color: var(--fg); text-decoration: none; transition: transform .15s, border-color .15s;
     }
+    .spotlight + .spotlight { margin-top: 12px; }
     .spotlight:hover { transform: translateY(-2px); border-color: var(--link); text-decoration: none; }
     .spotlight img { flex: none; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
     .spotlight .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--link); }
@@ -405,6 +406,16 @@
         version of this site.
       </p>
 
+      <a class="spotlight" href="/books/freedom/">
+        <img src="./img/news/freedom-book.webp" alt="" width="64" height="64" />
+        <span>
+          <span class="tag">New book · Coming January 2027</span>
+          <strong><bdi lang="ar">لا تكن عبداً لشيء</bdi></strong>
+          <span class="desc">My first book, in Arabic, with an English edition to follow. Leave your email to hear the day it's out.</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+
       <a class="spotlight" href="/inflation-rate/">
         <img src="./img/news/inflation-rate.webp" alt="" width="64" height="64" />
         <span>
@@ -419,6 +430,11 @@
       <div class="news">
         <button class="news-btn prev" type="button" aria-label="Previous news" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <div class="news-track">
+          <article class="news-card">
+            <img class="img" src="./img/news/freedom-book.webp" alt="" width="168" height="168" loading="lazy" />
+            <p>Announced my first book, <a href="https://khaledalam.net/books/freedom/"><bdi lang="ar">لا تكن عبداً لشيء</bdi></a>, coming January 2027. 📖</p>
+            <time datetime="2026-12">Dec, 2026</time>
+          </article>
           <article class="news-card">
             <img class="img" src="./img/news/inflation-rate.webp" alt="" width="168" height="168" loading="lazy" />
             <p>Launched a free <a href="https://khaledalam.net/inflation-rate/">inflation tracker</a> for 200 countries, built on open IMF, OECD, BIS and World Bank data. 📈</p>
@@ -593,7 +609,7 @@
           <li><span>Top 15 in Egypt, ACM ICPC ECPC</span><span class="yr">2018</span></li>
         </ul></dd></div>
         <div><dt>Education</dt><dd><ul>
-          <li><span>M.Sc. Financial Engineering, WorldQuant University (WQU)</span><span class="yr">2027 (exp.)</span></li>
+          <li><span>M.Sc. Financial Engineering, Washington, D.C., United States</span><span class="yr">2027 (exp.)</span></li>
           <li><span>B.S. Computer Science, Faculty of Computers and Information, Mansoura</span><span class="yr">2015 – 2019</span></li>
         </ul></dd></div>
       </dl>
