@@ -6,7 +6,7 @@
     "comingSoon": "قريباً",
     "published": "متوفر الآن",
     "books": "الكتب",
-    "home": "Khaled Alam",
+    "home": "خالد علام",
     "signupHeading": "كن أول من يعرف",
     "signupText": "سجّل بريدك الإلكتروني ليصلك إشعار عند صدور الكتاب.",
     "emailLabel": "البريد الإلكتروني",
@@ -21,7 +21,18 @@
       "invalid_email": "يرجى إدخال بريد إلكتروني صحيح.",
       "rate_limited": "محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد قليل.",
       "server_error": "تعذّر التسجيل الآن. يرجى المحاولة لاحقاً."
-    }
+    },
+    "homePath": "/ar/",
+    "libraryPath": "/ar/books/",
+    "languageName": "العربية",
+    "navLabel": "التنقل",
+    "booksIntro": "كتب من تأليف خالد علام.",
+    "booksSeoTitle": "الكتب — خالد علام",
+    "booksSeoDescription": "كتب خالد علام بالعربية والإنجليزية.",
+    "workingTitle": "عنوان مبدئي",
+    "expected": "متوقع في",
+    "languageNames": { "ar": "العربية", "en": "الإنجليزية" },
+    "plannedEdition": "النسخة {lang} قادمة"
   },
   "en": {
     "dir": "ltr",
@@ -52,6 +63,10 @@
       "invalid_email": "Please enter a valid email address.",
       "rate_limited": "Too many attempts. Please try again in a few minutes.",
       "server_error": "We couldn’t sign you up right now. Please try again later."
-    }
+    },
+    "homePath": "/",
+    "libraryPath": "/books/",
+    "languageName": "English",
+    "navLabel": "Navigation"
   }
 }

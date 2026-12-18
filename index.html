@@ -39,6 +39,9 @@
   <meta name="twitter:image:alt" content="Khaled Alam — Software Specialist" />
 
   <link rel="canonical" href="https://khaledalam.net/" />
+  <link rel="alternate" hreflang="en" href="https://khaledalam.net/" />
+  <link rel="alternate" hreflang="ar" href="https://khaledalam.net/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -339,6 +342,12 @@
       display: inline-flex; align-items: center; justify-content: center; line-height: 0; z-index: 10;
     }
     .theme-toggle:hover { color: var(--heading); }
+    .lang-switch {
+      position: fixed; top: 16px; right: 60px; height: 36px; padding: 0 14px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; z-index: 10;
+    }
+    .lang-switch:hover { color: var(--heading); text-decoration: none; }
 
     @media (max-width: 1000px) {
       .page { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 48px 28px 64px; }
@@ -371,6 +380,7 @@
   <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle colour theme">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
   </button>
+  <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
 
   <div class="page">
     <aside class="side">
@@ -578,7 +588,7 @@
 
       <h2 id="writing">Writing <a class="more" href="https://blog.khaledalam.net">All posts →</a></h2>
       <!-- Static list for crawlers and no-JS; the script below refreshes it from the blog's RSS feed. -->
-      <ul class="posts">
+      <ul class="posts" data-feed="https://blog.khaledalam.net/feed.xml">
         <li><a href="https://blog.khaledalam.net/mini-command-free-online-rts-browser-game/">Mini Command: A Free Online RTS Game in Your Browser (and How I Built It)</a><time datetime="2026-09-26">Sep 2026</time></li>
         <li><a href="https://blog.khaledalam.net/php-8-6-object-property-writes-on-constants/">RFC Merged into PHP Core: Object Property Writes on Constants (PHP 8.6)</a><time datetime="2026-08-13">Aug 2026</time></li>
         <li><a href="https://blog.khaledalam.net/contributing-to-php-core/">Contributing to PHP Core: Fixing a NAN Reflection Bug</a><time datetime="2026-07-17">Jul 2026</time></li>
@@ -623,14 +633,17 @@
 
   <script>
     // News carousel: arrows scroll by roughly one view and hide at either end.
+    // Works in both directions: in RTL, scrollLeft runs from 0 to negative.
     (function () {
       var track = document.querySelector('.news-track');
       var prev = document.querySelector('.news-btn.prev'), next = document.querySelector('.news-btn.next');
+      var rtl = getComputedStyle(track).direction === 'rtl';
       function update() {
-        prev.hidden = track.scrollLeft < 4;
-        next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        var pos = Math.abs(track.scrollLeft);
+        prev.hidden = pos < 4;
+        next.hidden = pos + track.clientWidth >= track.scrollWidth - 4;
       }
-      function go(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' }); }
+      function go(dir) { track.scrollBy({ left: (rtl ? -dir : dir) * track.clientWidth * 0.8, behavior: 'smooth' }); }
       prev.addEventListener('click', function () { go(-1); });
       next.addEventListener('click', function () { go(1); });
       track.addEventListener('scroll', update, { passive: true });
@@ -638,10 +651,11 @@
       update();
     })();
 
-    // Keep "Writing" current without redeploying this page.
-    fetch('https://blog.khaledalam.net/feed.xml').then(r => r.ok ? r.text() : Promise.reject()).then(xml => {
+    // Keep "Writing" current without redeploying this page (feed URL is per language).
+    const feedList = document.querySelector('.posts[data-feed]');
+    if (feedList) fetch(feedList.dataset.feed).then(r => r.ok ? r.text() : Promise.reject()).then(xml => {
       const items = [...new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('item')].slice(0, 5);
-      const list = document.querySelector('.posts');
+      const list = feedList;
       if (items.length < 5 || !list) return;
       list.replaceChildren(...items.map(it => {
         const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('time');
@@ -649,7 +663,7 @@
         a.href = it.querySelector('link').textContent;
         a.textContent = it.querySelector('title').textContent;
         t.dateTime = d.toISOString().slice(0, 10);
-        t.textContent = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        t.textContent = d.toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-u-nu-latn' : 'en-US', { month: 'short', year: 'numeric' });
         li.append(a, t);
         return li;
       }));

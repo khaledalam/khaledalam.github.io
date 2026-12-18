@@ -9,7 +9,7 @@
       "titleEn": "Do Not Be a Slave to Anything",
       "titleEnIsWorking": true,
       "subtitleAr": "لا للأشخاص، لا للأشياء، لا للأماكن",
-      "subtitleEn": null,
+      "subtitleEn": "Not to people, not to things, not to places",
       "coverImage": {
         "src": "/books/freedom/cover.webp",
         "srcSmall": "/books/freedom/cover-560.webp",
@@ -36,6 +36,17 @@
           "teaser": "كتاب جديد عن الحرية التي تبدأ من الداخل.",
           "seoTitle": "لا تكن عبداً لشيء | قريباً",
           "seoDescription": "كتاب جديد قريباً في يناير 2027."
+        },
+        "en": {
+          "path": "/en/books/freedom/",
+          "waitlist": true,
+          "title": "Do Not Be a Slave to Anything",
+          "subtitle": "Not to people, not to things, not to places",
+          "announce": "Arabic edition · January 2027 · English edition to follow",
+          "teaser": "A new book about the freedom that begins within.",
+          "signupText": "Leave your email address and we will tell you when the English edition is released.",
+          "seoTitle": "Do Not Be a Slave to Anything | Coming soon",
+          "seoDescription": "A new book by Khaled Alam. The Arabic edition is out in January 2027; an English edition will follow."
         }
       }
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page not found · Khaled Alam</title>
+  <title>Page not found · الصفحة غير موجودة</title>
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" href="/logo.png" type="image/png" sizes="256x256" />
   <style>
@@ -18,6 +18,8 @@
     p { color: var(--muted); }
     a { color: var(--accent); text-decoration: none; margin: 0 0.6rem; }
     a:hover { text-decoration: underline; }
+    [lang="ar"] { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+    .ar { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,127,127,.25); }
   </style>
 
   <!-- Google Analytics (async, never blocks rendering). No page views are sent for visitors who send Do Not Track or Global Privacy Control. -->
@@ -36,7 +38,15 @@
     <h1>404</h1>
     <p>There's nothing at this address.</p>
     <p><a href="/">Khaled Alam</a><a href="https://blog.khaledalam.net">Blog</a><a href="/mini-command/">Mini Command</a></p>
+    <div class="ar" lang="ar" dir="rtl">
+      <p>لا توجد صفحة على هذا العنوان.</p>
+      <p><a href="/ar/">خالد علام</a><a href="/ar/books/">الكتب</a><a href="https://blog.khaledalam.net">المدونة</a></p>
+    </div>
   </main>
+  <script>
+    // Arabic first for visitors who came from an Arabic page.
+    if (location.pathname.indexOf("/ar/") === 0) { var m = document.querySelector("main"), a = document.querySelector(".ar"); a.classList.remove("ar"); a.style.marginBottom = "2rem"; m.insertBefore(a, m.querySelector("p")); }
+  </script>
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
   <script>
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();

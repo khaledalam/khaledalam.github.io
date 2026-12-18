@@ -1,0 +1,52 @@
+Arabic translations for cv/index.html → ar/cv/index.html
+
+@@
+<title>CV — Khaled Alam</title>
+==
+<title>السيرة الذاتية — خالد علام</title>
+@@
+content="CV of Khaled Alam, Software Specialist in Dubai: lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6."
+==
+content="السيرة الذاتية لخالد علام، متخصص برمجيات في دبي: مهندس Full-Stack رئيسي ومساهم في نواة PHP، وصاحب مقترح RFC صدر مع PHP 8.6."
+@@
+<meta property="og:site_name" content="Khaled Alam" />
+==
+<meta property="og:site_name" content="خالد علام" />
+@@
+<meta property="og:title" content="CV — Khaled Alam" />
+  <meta property="og:description" content="Lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6." />
+==
+<meta property="og:title" content="السيرة الذاتية — خالد علام" />
+  <meta property="og:description" content="مهندس Full-Stack رئيسي ومساهم في نواة PHP، وصاحب مقترح RFC صدر مع PHP 8.6." />
+@@
+<meta property="og:image:alt" content="Khaled Alam — Software Specialist" />
+==
+<meta property="og:image:alt" content="خالد علام — متخصص برمجيات" />
+@@
+<a class="back" href="/">← Khaled Alam</a>
+==
+<a class="back" href="/">→ خالد علام</a>
+@@
+<h1>CV</h1>
+        <p>Lead Full-Stack Engineer · PHP Core Contributor · Updated September 2026</p>
+==
+<h1>السيرة الذاتية</h1>
+        <p>مهندس Full-Stack رئيسي · مساهم في نواة PHP · آخر تحديث سبتمبر 2026 · <span>السيرة الذاتية متاحة بالإنجليزية</span></p>
+@@
+</svg>Download PDF</a>
+        <a class="btn" href="mailto:khaledalam.net@gmail.com">Email me</a>
+==
+</svg>تنزيل PDF</a>
+        <a class="btn" href="mailto:khaledalam.net@gmail.com">راسلني</a>
+@@
+title="Khaled Alam CV (PDF)"
+==
+title="السيرة الذاتية لخالد علام (PDF، بالإنجليزية)" lang="ar"
+@@
+alt="Khaled Alam CV, page 1"
+==
+alt="السيرة الذاتية لخالد علام، الصفحة 1"
+@@
+alt="Khaled Alam CV, page 2"
+==
+alt="السيرة الذاتية لخالد علام، الصفحة 2"

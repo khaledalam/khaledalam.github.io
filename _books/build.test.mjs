@@ -51,8 +51,11 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/freedom\/" \/>/);
   assert.match(html, /<meta property="og:locale" content="ar_AR" \/>/);
   assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og.jpg" \/>/);
-  assert.ok(!html.includes('hreflang'), 'no language alternates until the English page exists');
-  assert.ok(!/English|الإنجليزية/.test(html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, '')), 'no language switch in the body');
+  assert.match(html, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
+  assert.match(html, /<a class="edition" href="\/en\/books\/freedom\/" hreflang="en" lang="en">English<\/a>/);
+  assert.match(html, /<a href="\/ar\/books\/">الكتب<\/a>/, 'Arabic crumbs go to the Arabic library');
+  assert.match(html, /<a class="home" href="\/ar\/">خالد علام<\/a>/);
+  assert.ok(!html.includes('Khaled Alam</a>'), 'Arabic page names the author in Arabic');
   assert.ok(!/price|سعر|\$|USD|AED/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'no price');
   assert.equal(ld(html).length, 1);
   assert.ok(ld(html)[0]['@graph'].some((n) => n['@type'] === 'Book' && n.author['@id'] === 'https://khaledalam.net/#person'));
@@ -66,7 +69,7 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
 test('library: one card per record, from the data alone', () => {
   const html = renderLibrary(data, i18n);
   assert.equal((html.match(/<li class="book">/g) || []).length, data.books.length);
-  for (const s of ['<h1>Books</h1>', 'A collection of books by Khaled Alam.', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/books/freedom/"', 'English edition planned'])
+  for (const s of ['<h1>Books</h1>', 'A collection of books by Khaled Alam.', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/en/books/freedom/"', 'English edition planned'])
     assert.ok(html.includes(s), s);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/" \/>/);
   const graph = ld(html)[0]['@graph'];
@@ -95,6 +98,27 @@ test('an English edition adds its own page and hreflang on both', () => {
     assert.match(h, /hreflang="ar" href="https:\/\/khaledalam.net\/books\/freedom\/"/);
     assert.match(h, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
   }
+});
+
+test('English edition of Freedom: honest about which edition comes first', () => {
+  const html = renderLanding(data, i18n, freedom, 'en', 'v');
+  for (const s of ['Arabic edition · January 2027 · English edition to follow', 'Do Not Be a Slave to Anything', 'Not to people, not to things, not to places',
+    'when the English edition is released', 'href="/books/">Books</a>', 'href="/books/freedom/" hreflang="ar" lang="ar">العربية</a>'])
+    assert.ok(html.includes(s), s);
+  assert.ok(!html.includes('Coming soon — January 2027'), 'the English edition is not dated January 2027');
+  assert.ok(!/first book/i.test(html));
+});
+
+test('Arabic library: RTL, Arabic titles, links to the Arabic edition', () => {
+  const html = renderLibrary(data, i18n, 'ar');
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/ar\/books\/" \/>/);
+  for (const s of ['<h1>الكتب</h1>', 'كتب من تأليف خالد علام.', '<a href="/books/freedom/">لا تكن عبداً لشيء</a>', 'متوقع في', 'يناير 2027', 'النسخة الإنجليزية قادمة',
+    'hreflang="en" href="https://khaledalam.net/books/"', '<a class="lang-switch" href="/books/" hreflang="en" lang="en">English</a>', 'href="/ar/">→ خالد علام'])
+    assert.ok(html.includes(s), s);
+  const en = renderLibrary(data, i18n, 'en');
+  assert.ok(en.includes('href="/en/books/freedom/">Freedom</a>'), 'English library links to the English edition');
+  assert.ok(en.includes('<a class="lang-switch" href="/ar/books/" hreflang="ar" lang="ar">العربية</a>'));
 });
 
 test('sitemap update is idempotent', () => {

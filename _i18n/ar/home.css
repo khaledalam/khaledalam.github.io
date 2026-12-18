@@ -1,0 +1,18 @@
+    .bio { font-weight: 400; line-height: 1.85; }
+    .spotlight { border-left: 1px solid var(--rule); border-right: 4px solid var(--link); padding: 14px 14px 14px 18px; }
+    .spotlight:hover { border-color: var(--link); }
+    .spotlight .go { margin-left: 0; margin-right: auto; }
+    .spotlight .tag { letter-spacing: 0; text-transform: none; font-size: 12px; }
+    .spotlight span.desc { font-weight: 400; line-height: 1.7; }
+    h2 .more { margin-left: 0; margin-right: 12px; }
+    .news-card p { line-height: 1.65; }
+    .news-btn.prev { left: auto; right: -20px; }
+    .news-btn.next { right: auto; left: -20px; }
+    .news-btn svg { transform: scaleX(-1); }
+    .tldr { line-height: 1.8; }
+    .tldr .tag { margin-right: 0; margin-left: 6px; }
+    .project .venue .award svg { margin: 0 6px 0 3px; }
+    .theme-toggle { right: auto; left: 16px; }
+    .lang-switch { right: auto; left: 60px; }
+    @media (max-width: 760px) { .spotlight { padding: 12px 12px 12px 14px; } }
+    .news-card code { word-break: break-all; font-size: 12.5px; }

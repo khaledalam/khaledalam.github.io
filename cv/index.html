@@ -12,6 +12,9 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://khaledalam.net/cv/" />
+  <link rel="alternate" hreflang="en" href="https://khaledalam.net/cv/" />
+  <link rel="alternate" hreflang="ar" href="https://khaledalam.net/ar/cv/" />
+  <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/cv/" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Khaled Alam" />
   <meta property="og:locale" content="en_US" />
@@ -49,6 +52,9 @@
     .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 64px; }
     .back { font-size: 14px; font-weight: 500; color: var(--muted); }
     .back:hover { color: var(--heading); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lang-switch { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 500; color: var(--muted); }
+    .lang-switch:hover { color: var(--heading); text-decoration: none; }
     header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 18px 0 24px; }
     h1 { margin: 0; font-size: 40px; font-weight: 600; color: var(--heading); line-height: 1.1; }
     header p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
@@ -84,7 +90,7 @@
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Khaled Alam</a>
+    <div class="top"><a class="back" href="/">← Khaled Alam</a><a class="lang-switch" href="/ar/cv/" hreflang="ar" lang="ar">العربية</a></div>
     <header>
       <div>
         <h1>CV</h1>

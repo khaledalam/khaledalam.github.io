@@ -117,11 +117,22 @@ const jsonLd = (obj) =>
 
 // ---------- /books ----------
 
-export function renderLibrary(data, i18n) {
-  const t = i18n.en;
+// One library page per UI language: /books/ (English) and /ar/books/ (Arabic).
+export const LIBRARY_LANGS = ['en', 'ar'];
+
+function switchLink(href, lang, i18n) {
+  return `<a class="lang-switch" href="${esc(href)}" hreflang="${lang}" lang="${lang}">${esc(i18n[lang].languageName)}</a>`;
+}
+
+export function renderLibrary(data, i18n, lang = 'en') {
+  const t = i18n[lang];
+  const isAr = lang === 'ar';
   const { site } = data;
-  const url = `${site}/books/`;
+  const url = site + t.libraryPath;
   const first = data.books[0];
+  const other = isAr ? 'en' : 'ar';
+  // A book's link goes to the edition in this page's language when there is one.
+  const bookPath = (b) => (b.editions?.[lang]?.path) || b.landingPageUrl;
 
   const cards = data.books
     .map((b, i) => {
@@ -132,16 +143,23 @@ export function renderLibrary(data, i18n) {
         ...(b.plannedLanguages || []).map((l) => t.plannedEdition.replace('{lang}', t.languageNames[l] || l)),
       ].join(' · ');
       const c = b.coverImage;
+      const enTitle = b.titleEn
+        ? `          <p class="title-en" lang="en" dir="ltr">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note" lang="${lang}" dir="${t.dir}">(${esc(t.workingTitle)})</span>` : ''}</p>\n`
+        : '';
+      const head = isAr
+        ? `          <h2><a href="${esc(bookPath(b))}">${esc(b.titleAr)}</a></h2>
+${b.subtitleAr ? `          <p class="subtitle-ar">${esc(b.subtitleAr)}</p>\n` : ''}${enTitle}`
+        : `          <h2><a href="${esc(bookPath(b))}">${esc(b.displayTitle)}</a></h2>
+          <p class="title-ar" lang="ar" dir="rtl">${esc(b.titleAr)}</p>
+${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.subtitleAr)}</p>\n` : ''}${enTitle}${
+            b.subtitleEn ? `          <p class="subtitle-en">${esc(b.subtitleEn)}</p>\n` : ''
+          }`;
       return `      <li class="book">
-        <img class="cover" src="${esc(c.srcSmall || c.src)}" alt="${esc(c.alt?.en || '')}" width="${c.width}" height="${c.height}"${i > 1 ? ' loading="lazy"' : ''} decoding="async" />
+        <img class="cover" src="${esc(c.srcSmall || c.src)}" alt="${esc(c.alt?.[lang] || c.alt?.en || '')}" width="${c.width}" height="${c.height}"${i > 1 ? ' loading="lazy"' : ''} decoding="async" />
         <div class="meta">
           <p class="status"><span class="pill${b.status === 'published' ? ' live' : ''}">${esc(status)}</span> <span class="date">${b.status === 'published' ? '' : esc(t.expected) + ' '}<time datetime="${esc(b.publicationDate)}">${esc(date)}</time></span></p>
-          <h2><a href="${esc(b.landingPageUrl)}">${esc(b.displayTitle)}</a></h2>
-          <p class="title-ar" lang="ar" dir="rtl">${esc(b.titleAr)}</p>
-${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.subtitleAr)}</p>\n` : ''}${
-        b.titleEn ? `          <p class="title-en">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note">(${esc(t.workingTitle)})</span>` : ''}</p>\n` : ''
-      }${b.subtitleEn ? `          <p class="subtitle-en">${esc(b.subtitleEn)}</p>\n` : ''}${
-        b.shortDescription?.en ? `          <p class="desc">${esc(b.shortDescription.en)}</p>\n` : ''
+${head}${
+        b.shortDescription?.[lang] ? `          <p class="desc">${esc(b.shortDescription[lang])}</p>\n` : ''
       }          <p class="langs">${esc(langs)}</p>
         </div>
       </li>`;
@@ -157,7 +175,7 @@ ${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.s
         url,
         name: t.books,
         description: t.booksSeoDescription,
-        inLanguage: 'en',
+        inLanguage: lang,
         isPartOf: { '@id': `${site}/#website` },
         author: { '@id': `${site}/#person` },
         mainEntity: {
@@ -165,8 +183,8 @@ ${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.s
           itemListElement: data.books.map((b, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: site + b.landingPageUrl,
-            name: b.titleAr,
+            url: site + bookPath(b),
+            name: isAr ? b.titleAr : b.displayTitle,
           })),
         },
       },
@@ -184,8 +202,11 @@ ${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.s
     ],
   };
 
+  const alternates = LIBRARY_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site}${i18n[l].libraryPath}" />`).join('\n  ') +
+    `\n  <link rel="alternate" hreflang="x-default" href="${site}${i18n.en.libraryPath}" />`;
+
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}"${isAr ? ' dir="rtl"' : ''}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -204,12 +225,14 @@ ${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.s
     title: t.booksSeoTitle,
     description: t.booksSeoDescription,
     locale: t.ogLocale,
+    altLocales: [i18n[other].ogLocale],
     image: first ? first.ogImage : { src: '/og.png', width: 1200, height: 630 },
-    imageAlt: first ? first.coverImage.alt.en : 'Khaled Alam',
+    imageAlt: first ? first.coverImage.alt[lang] || first.coverImage.alt.en : t.home,
   })}
+  ${alternates}
   ${jsonLd(ld)}
 
-  ${fontLinks(['Montserrat:wght@400;500;600', 'Amiri:wght@400;700'])}
+  ${fontLinks(isAr ? ['Montserrat:wght@400;500;600', 'Amiri:wght@400;700', 'IBM+Plex+Sans+Arabic:wght@400;500;600'] : ['Montserrat:wght@400;500;600', 'Amiri:wght@400;700'])}
 
   <script>
     try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -252,6 +275,16 @@ ${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.s
     .note { font-style: normal; font-size: 12px; color: var(--muted); }
     .desc { margin-top: 10px !important; font-size: 14px; line-height: 1.6; }
     .langs { margin-top: 14px !important; font-size: 12.5px; color: var(--muted); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lang-switch { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--card); font-family: 'Montserrat', 'IBM Plex Sans Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .lang-switch:hover { color: var(--heading); }
+    /* Arabic page */
+    [dir="rtl"] body { font-family: 'IBM Plex Sans Arabic', 'Montserrat', -apple-system, Tahoma, sans-serif; }
+    [dir="rtl"] h2 { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 28px; font-weight: 700; color: var(--forest); line-height: 1.5; }
+    [dir="rtl"] .subtitle-ar { text-align: right; }
+    [dir="rtl"] .title-en { text-align: right; }
+    [dir="rtl"] .pill { letter-spacing: 0; text-transform: none; font-size: 12px; }
+    [dir="rtl"] .intro, [dir="rtl"] .langs { line-height: 1.7; }
     @media (max-width: 520px) {
       .wrap { padding: 28px 16px 56px; }
       h1 { font-size: 32px; }
@@ -266,7 +299,7 @@ ${ANALYTICS}
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← ${esc(t.home)}</a>
+    <div class="top"><a class="back" href="${t.homePath}">${isAr ? '→' : '←'} ${esc(t.home)}</a>${switchLink(i18n[other].libraryPath, other, i18n)}</div>
     <header>
       <h1>${esc(t.books)}</h1>
       <p class="intro">${esc(t.booksIntro)}</p>
@@ -292,7 +325,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
   const url = site + ed.path;
   const date = formatPublicationDate(book.publicationDate, t.locale);
   const status = book.status === 'published' ? t.published : t.comingSoon;
-  const announce = book.status === 'published' ? status : `${status} — ${date}`;
+  const announce = ed.announce || (book.status === 'published' ? status : `${status} — ${date}`);
   const c = book.coverImage;
   const editions = Object.entries(book.editions);
   const alternates =
@@ -301,6 +334,10 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
         `\n  <link rel="alternate" hreflang="x-default" href="${esc(site + book.landingPageUrl)}" />\n`
       : '';
   const isAr = lang === 'ar';
+  const otherEditions = editions
+    .filter(([l]) => l !== lang)
+    .map(([l, e]) => `<a class="edition" href="${esc(e.path)}" hreflang="${l}" lang="${l}">${esc(i18n[l].languageName)}</a>`)
+    .join('');
 
   // Strings the browser script needs, in this page's language only.
   const clientStrings = {
@@ -342,8 +379,8 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Khaled Alam', item: `${site}/` },
-          { '@type': 'ListItem', position: 2, name: 'Books', item: `${site}/books/` },
+          { '@type': 'ListItem', position: 1, name: t.home, item: site + t.homePath },
+          { '@type': 'ListItem', position: 2, name: t.books, item: site + t.libraryPath },
           { '@type': 'ListItem', position: 3, name: ed.title, item: url },
         ],
       },
@@ -358,7 +395,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
     ? `
       <section class="signup" aria-labelledby="signup-heading">
         <h2 id="signup-heading">${esc(t.signupHeading)}</h2>
-        <p class="signup-text" id="signup-text">${esc(t.signupText)}</p>
+        <p class="signup-text" id="signup-text">${esc(ed.signupText || t.signupText)}</p>
         <form class="waitlist" action="${esc(data.waitlistEndpoint)}" method="post" novalidate data-waitlist>
           <input type="hidden" name="book" value="${esc(book.slug)}" />
           <input type="hidden" name="lang" value="${esc(lang)}" />
@@ -429,7 +466,9 @@ ${alternates}  ${socialMeta({
     .crumbs { align-self: stretch; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
     .crumbs a { text-decoration: none; color: rgba(246, 241, 228, .78); padding: 6px 0; }
     .crumbs a:hover { color: var(--ivory); }
-    .crumbs .home { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+    .crumbs-end { display: flex; gap: 18px; }
+    .crumbs .edition { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; }
+    .crumbs .home { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
     .cover { margin: 28px 0 0; width: min(62vw, 280px); }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: ${c.width} / ${c.height}; background: var(--forest-deep); border-radius: 2px;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
@@ -486,9 +525,9 @@ ${ANALYTICS}
 <body>
   <div class="page">
     <div class="art">
-      <nav class="crumbs" aria-label="${esc(isAr ? 'التنقل' : 'Navigation')}">
-        <a href="/books/">${esc(t.books)}</a>
-        <a class="home" href="/" lang="en" dir="ltr">${esc(t.home)}</a>
+      <nav class="crumbs" aria-label="${esc(t.navLabel)}">
+        <a href="${t.libraryPath}">${esc(t.books)}</a>
+        <span class="crumbs-end">${otherEditions}<a class="home" href="${t.homePath}">${esc(t.home)}</a></span>
       </nav>
       <figure class="cover">
         <img src="${esc(c.srcSmall)}" srcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" sizes="(min-width: 900px) 380px, 62vw"
@@ -504,8 +543,8 @@ ${ed.subtitle ? `        <p class="subtitle">${esc(ed.subtitle)}</p>\n` : ''}   
 ${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${signup}
       </div>
       <footer class="foot">
-        <a href="/" lang="en" dir="ltr">© Khaled Alam</a>
-        <a href="/books/">${esc(t.books)}</a>
+        <a href="${t.homePath}">© ${esc(t.home)}</a>
+        <a href="${t.libraryPath}">${esc(t.books)}</a>
       </footer>
     </main>
   </div>
@@ -538,8 +577,12 @@ export function build({ write = true } = {}) {
   if (errors.length) throw new Error('books.json is invalid:\n  ' + errors.join('\n  '));
 
   const assetVersion = createHash('sha256').update(read('books/waitlist.js')).digest('hex').slice(0, 10);
-  const files = { 'books/index.html': renderLibrary(data, i18n) };
-  const urls = [{ loc: `${data.site}/books/`, priority: '0.8' }];
+  const files = {};
+  const urls = [];
+  for (const lang of LIBRARY_LANGS) {
+    files[i18n[lang].libraryPath.slice(1) + 'index.html'] = renderLibrary(data, i18n, lang);
+    urls.push({ loc: data.site + i18n[lang].libraryPath, priority: '0.8' });
+  }
   for (const book of data.books) {
     for (const lang of Object.keys(book.editions || {})) {
       const path = book.editions[lang].path;

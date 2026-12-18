@@ -11,10 +11,14 @@
   <meta name="author" content="Khaled Alam" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#1f3b2f" />
+  <link rel="alternate" hreflang="ar" href="https://khaledalam.net/books/freedom/" />
+  <link rel="alternate" hreflang="en" href="https://khaledalam.net/en/books/freedom/" />
+  <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/books/freedom/" />
   <link rel="canonical" href="https://khaledalam.net/books/freedom/" />
   <meta property="og:type" content="book" />
   <meta property="og:site_name" content="Khaled Alam" />
   <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://khaledalam.net/books/freedom/" />
   <meta property="og:title" content="لا تكن عبداً لشيء | قريباً" />
   <meta property="og:description" content="كتاب جديد قريباً في يناير 2027." />
@@ -71,14 +75,14 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Khaled Alam",
-          "item": "https://khaledalam.net/"
+          "name": "خالد علام",
+          "item": "https://khaledalam.net/ar/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Books",
-          "item": "https://khaledalam.net/books/"
+          "name": "الكتب",
+          "item": "https://khaledalam.net/ar/books/"
         },
         {
           "@type": "ListItem",
@@ -118,7 +122,9 @@
     .crumbs { align-self: stretch; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
     .crumbs a { text-decoration: none; color: rgba(246, 241, 228, .78); padding: 6px 0; }
     .crumbs a:hover { color: var(--ivory); }
-    .crumbs .home { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+    .crumbs-end { display: flex; gap: 18px; }
+    .crumbs .edition { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; }
+    .crumbs .home { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
     .cover { margin: 28px 0 0; width: min(62vw, 280px); }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1419; background: var(--forest-deep); border-radius: 2px;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
@@ -186,8 +192,8 @@
   <div class="page">
     <div class="art">
       <nav class="crumbs" aria-label="التنقل">
-        <a href="/books/">الكتب</a>
-        <a class="home" href="/" lang="en" dir="ltr">Khaled Alam</a>
+        <a href="/ar/books/">الكتب</a>
+        <span class="crumbs-end"><a class="edition" href="/en/books/freedom/" hreflang="en" lang="en">English</a><a class="home" href="/ar/">خالد علام</a></span>
       </nav>
       <figure class="cover">
         <img src="/books/freedom/cover-560.webp" srcset="/books/freedom/cover-560.webp 560w, /books/freedom/cover.webp 1000w" sizes="(min-width: 900px) 380px, 62vw"
@@ -226,8 +232,8 @@
       </section>
       </div>
       <footer class="foot">
-        <a href="/" lang="en" dir="ltr">© Khaled Alam</a>
-        <a href="/books/">الكتب</a>
+        <a href="/ar/">© خالد علام</a>
+        <a href="/ar/books/">الكتب</a>
       </footer>
     </main>
   </div>

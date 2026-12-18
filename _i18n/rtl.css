@@ -1,0 +1,4 @@
+    /* Arabic pages: Arabic typeface, with Montserrat kept for Latin names and numbers. */
+    html[dir="rtl"] body { font-family: 'IBM Plex Sans Arabic', 'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; }
+    html[dir="rtl"] code, html[dir="rtl"] [lang="en"] { direction: ltr; unicode-bidi: isolate; }
+    html[dir="rtl"] .lang-switch { font-family: 'Montserrat', 'Montserrat Fallback', -apple-system, sans-serif; }
