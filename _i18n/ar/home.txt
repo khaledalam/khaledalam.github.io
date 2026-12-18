@@ -57,23 +57,18 @@ aria-label="X (تويتر)"
 ==
 <h1>خالد علام</h1>
 @@
-        I'm a Software Specialist in Dubai with 10+ years building and running production SaaS, PropTech,
-        FinTech and e-commerce products, from architecture to deployment. Previously, I was lead full-stack
-        engineer at <b>Makyee</b>, whose app reached #1 in the UAE App Store's Lifestyle chart at launch, a GenAI C++ engineer at
-        <b>Cohere</b>, and a software development engineer intern at <b>Amazon</b>. I work across
-        PHP/Laravel, React/Next.js, TypeScript and AI/LLM integrations, and I contribute to PHP itself: my
-        <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">RFC</a>
-        was merged into PHP 8.6. I've been building for the web since 2014, when I launched the first
-        version of this site.
+        PHP core contributor whose <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">RFC</a>
+        was merged into PHP 8.6, with 10+ years of experience building production SaaS, PropTech and FinTech products.
+        Former lead full-stack engineer at <b>Makyee</b>, leading a team of 7 to the #1 spot in the UAE App Store's
+        Lifestyle chart, with engineering roles at <b>Cohere</b> and <b>Amazon</b>. 1st place in the Catalysts Coding
+        Contest and a Facebook Hacker Cup qualifier.
 ==
-        أنا متخصص برمجيات في دبي، لديّ أكثر من 10 سنوات من الخبرة في بناء وتشغيل منتجات SaaS وPropTech
-        وFinTech والتجارة الإلكترونية في بيئات الإنتاج، من تصميم البنية حتى النشر. عملت سابقاً مهندس Full-Stack
-        رئيسياً في <b>Makyee</b>، التي تصدّر تطبيقها فئة نمط الحياة في App Store الإمارات عند إطلاقه، ومهندس C++
-        للذكاء الاصطناعي التوليدي في <b>Cohere</b>، ومتدرباً في هندسة تطوير البرمجيات في <b>Amazon</b>. أعمل على
-        PHP/Laravel وReact/Next.js وTypeScript وتكامل الذكاء الاصطناعي والنماذج اللغوية الكبيرة، وأساهم في تطوير لغة PHP
-        نفسها: فقد اعتُمد
-        <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترحي (RFC)</a>
-        ودُمج في PHP 8.6. أبني للويب منذ عام 2014، حين أطلقت النسخة الأولى من هذا الموقع.
+        مساهم في نواة لغة PHP، اعتُمد
+        <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترحه (RFC)</a>
+        ودُمج في PHP 8.6، وصاحب خبرة تتجاوز 10 سنوات في بناء منتجات SaaS وPropTech وFinTech في بيئات الإنتاج.
+        عمل مهندس Full-Stack رئيسياً في <b>Makyee</b>، وقاد فريقاً من 7 أشخاص أوصل تطبيقها إلى المركز الأول في فئة نمط الحياة
+        في App Store الإمارات، وشغل أدواراً هندسية في <b>Cohere</b> و<b>Amazon</b>. حاز المركز الأول في مسابقة Catalysts Coding
+        Contest، وتأهّل في Facebook Hacker Cup.
 @@
 <span class="tag">New book · Coming January 2027</span>
 ==
