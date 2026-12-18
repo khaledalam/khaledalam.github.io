@@ -1,0 +1,43 @@
+{
+  "site": "https://khaledalam.net",
+  "waitlistEndpoint": "https://views.khaledalam.net/waitlist/subscribe",
+  "books": [
+    {
+      "slug": "freedom",
+      "displayTitle": "Freedom",
+      "titleAr": "لا تكن عبداً لشيء",
+      "titleEn": "Do Not Be a Slave to Anything",
+      "titleEnIsWorking": true,
+      "subtitleAr": "لا للأشخاص، لا للأشياء، لا للأماكن",
+      "subtitleEn": null,
+      "coverImage": {
+        "src": "/books/freedom/cover.webp",
+        "srcSmall": "/books/freedom/cover-560.webp",
+        "width": 1000,
+        "height": 1419,
+        "alt": {
+          "ar": "غلاف كتاب «لا تكن عبداً لشيء»: مسافر وحيد تحت قوس حجري ضخم يواجه شروق الشمس فوق الجبال",
+          "en": "Cover of the book: a lone traveler beneath a monumental stone arch, facing a sunrise over the mountains"
+        }
+      },
+      "ogImage": { "src": "/books/freedom/og.jpg", "width": 1200, "height": 630 },
+      "shortDescription": { "ar": null, "en": null },
+      "publicationDate": "2027-01",
+      "status": "coming-soon",
+      "availableLanguages": ["ar"],
+      "plannedLanguages": ["en"],
+      "landingPageUrl": "/books/freedom/",
+      "editions": {
+        "ar": {
+          "path": "/books/freedom/",
+          "waitlist": true,
+          "title": "لا تكن عبداً لشيء",
+          "subtitle": "لا للأشخاص، لا للأشياء، لا للأماكن",
+          "teaser": "كتاب جديد عن الحرية التي تبدأ من الداخل.",
+          "seoTitle": "لا تكن عبداً لشيء | قريباً",
+          "seoDescription": "كتاب جديد قريباً في يناير 2027."
+        }
+      }
+    }
+  ]
+}

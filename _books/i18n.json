@@ -1,0 +1,57 @@
+{
+  "ar": {
+    "dir": "rtl",
+    "locale": "ar-u-nu-latn",
+    "ogLocale": "ar_AR",
+    "comingSoon": "قريباً",
+    "published": "متوفر الآن",
+    "books": "الكتب",
+    "home": "Khaled Alam",
+    "signupHeading": "كن أول من يعرف",
+    "signupText": "سجّل بريدك الإلكتروني ليصلك إشعار عند صدور الكتاب.",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "بريدك الإلكتروني",
+    "submit": "أخبرني عند صدوره",
+    "submitting": "جارٍ التسجيل…",
+    "privacy": "لن نرسل إليك رسائل مزعجة.",
+    "success": "تم تسجيل بريدك بنجاح. سنخبرك فور صدور الكتاب.",
+    "successPending": "تحقّق من بريدك واضغط رابط التأكيد لإكمال التسجيل.",
+    "errors": {
+      "empty": "يرجى كتابة بريدك الإلكتروني.",
+      "invalid_email": "يرجى إدخال بريد إلكتروني صحيح.",
+      "rate_limited": "محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد قليل.",
+      "server_error": "تعذّر التسجيل الآن. يرجى المحاولة لاحقاً."
+    }
+  },
+  "en": {
+    "dir": "ltr",
+    "locale": "en-US",
+    "ogLocale": "en_US",
+    "comingSoon": "Coming soon",
+    "published": "Available now",
+    "books": "Books",
+    "home": "Khaled Alam",
+    "booksIntro": "A collection of books by Khaled Alam.",
+    "booksSeoTitle": "Books — Khaled Alam",
+    "booksSeoDescription": "Books by Khaled Alam, in Arabic and English.",
+    "workingTitle": "working title",
+    "expected": "Expected",
+    "languageNames": { "ar": "Arabic", "en": "English" },
+    "plannedEdition": "{lang} edition planned",
+    "signupHeading": "Be the first to know",
+    "signupText": "Leave your email address and we will tell you when the book is released.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Your email address",
+    "submit": "Tell me when it’s out",
+    "submitting": "Signing you up…",
+    "privacy": "No spam.",
+    "success": "You’re on the list. We’ll tell you as soon as the book is out.",
+    "successPending": "Check your inbox and click the confirmation link to finish signing up.",
+    "errors": {
+      "empty": "Please enter your email address.",
+      "invalid_email": "Please enter a valid email address.",
+      "rate_limited": "Too many attempts. Please try again in a few minutes.",
+      "server_error": "We couldn’t sign you up right now. Please try again later."
+    }
+  }
+}

@@ -1,0 +1,104 @@
+// node --test _books/   (from the repo root)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  build, validate, renderLibrary, renderLanding, formatPublicationDate, addToSitemap,
+} from './build.mjs';
+
+const data = JSON.parse(readFileSync(new URL('./books.json', import.meta.url), 'utf8'));
+const i18n = JSON.parse(readFileSync(new URL('./i18n.json', import.meta.url), 'utf8'));
+const freedom = data.books.find((b) => b.slug === 'freedom');
+const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+test('books.json is valid', () => {
+  assert.deepEqual(validate(data, i18n), []);
+});
+
+test('validate catches a broken record', () => {
+  const bad = { books: [{ slug: 'Bad Slug', status: 'soon', publicationDate: 'Jan 2027', editions: { fr: { path: 'x' } } }] };
+  const errors = validate(bad, i18n);
+  assert.ok(errors.some((e) => e.includes('slug')));
+  assert.ok(errors.some((e) => e.includes('status')));
+  assert.ok(errors.some((e) => e.includes('publicationDate')));
+  assert.ok(errors.some((e) => e.includes('no i18n strings')));
+  assert.ok(errors.some((e) => e.includes('missing displayTitle')));
+});
+
+test('publication date reads as the copy expects', () => {
+  assert.equal(formatPublicationDate('2027-01', 'ar-u-nu-latn'), 'يناير 2027');
+  assert.equal(formatPublicationDate('2027-01', 'en-US'), 'January 2027');
+});
+
+test('generated files on disk are up to date with the data', () => {
+  const files = build({ write: false });
+  for (const [path, html] of Object.entries(files)) {
+    if (path === 'sitemap.xml') continue;
+    assert.equal(readFileSync(new URL('../' + path, import.meta.url), 'utf8'), html, `${path} is stale: run node _books/build.mjs`);
+  }
+});
+
+test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () => {
+  const html = renderLanding(data, i18n, freedom, 'ar', 'v');
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  for (const s of [
+    'قريباً — يناير 2027', 'لا تكن عبداً لشيء', 'لا للأشخاص، لا للأشياء، لا للأماكن', 'كتاب جديد عن الحرية التي تبدأ من الداخل.',
+    'كن أول من يعرف', 'سجّل بريدك الإلكتروني ليصلك إشعار عند صدور الكتاب.', 'placeholder="بريدك الإلكتروني"',
+    'أخبرني عند صدوره', 'لن نرسل إليك رسائل مزعجة.', 'تم تسجيل بريدك بنجاح. سنخبرك فور صدور الكتاب.',
+  ]) assert.ok(html.includes(s), s);
+  assert.match(html, /<title>لا تكن عبداً لشيء \| قريباً<\/title>/);
+  assert.match(html, /<meta name="description" content="كتاب جديد قريباً في يناير 2027." \/>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/freedom\/" \/>/);
+  assert.match(html, /<meta property="og:locale" content="ar_AR" \/>/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og.jpg" \/>/);
+  assert.ok(!html.includes('hreflang'), 'no language alternates until the English page exists');
+  assert.ok(!/English|الإنجليزية/.test(html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, '')), 'no language switch in the body');
+  assert.ok(!/price|سعر|\$|USD|AED/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'no price');
+  assert.equal(ld(html).length, 1);
+  assert.ok(ld(html)[0]['@graph'].some((n) => n['@type'] === 'Book' && n.author['@id'] === 'https://khaledalam.net/#person'));
+  // form wiring
+  assert.match(html, /action="https:\/\/views.khaledalam.net\/waitlist\/subscribe"/);
+  assert.match(html, /name="website" tabindex="-1"/);
+  assert.match(html, /<label class="sr-only" for="waitlist-email">/);
+  assert.match(html, /width="1000" height="1419"/);
+});
+
+test('library: one card per record, from the data alone', () => {
+  const html = renderLibrary(data, i18n);
+  assert.equal((html.match(/<li class="book">/g) || []).length, data.books.length);
+  for (const s of ['<h1>Books</h1>', 'A collection of books by Khaled Alam.', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/books/freedom/"', 'English edition planned'])
+    assert.ok(html.includes(s), s);
+  assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/" \/>/);
+  const graph = ld(html)[0]['@graph'];
+  assert.equal(graph[0].mainEntity.itemListElement.length, data.books.length);
+
+  const two = { ...data, books: [...data.books, { ...freedom, slug: 'second', displayTitle: 'Second', landingPageUrl: '/books/second/', status: 'published', editions: {} }] };
+  const html2 = renderLibrary(two, i18n);
+  assert.equal((html2.match(/<li class="book">/g) || []).length, 2);
+  assert.ok(html2.includes('Available now'));
+});
+
+test('an English edition adds its own page and hreflang on both', () => {
+  const en = {
+    ...freedom,
+    editions: {
+      ...freedom.editions,
+      en: { path: '/en/books/freedom/', waitlist: true, title: 'Do Not Be a Slave to Anything', seoTitle: 'Do Not Be a Slave to Anything | Coming soon', seoDescription: 'A new book, coming January 2027.' },
+    },
+  };
+  const ar = renderLanding(data, i18n, en, 'ar', 'v');
+  const enHtml = renderLanding(data, i18n, en, 'en', 'v');
+  assert.match(enHtml, /<html lang="en" dir="ltr">/);
+  assert.match(enHtml, /<link rel="canonical" href="https:\/\/khaledalam.net\/en\/books\/freedom\/" \/>/);
+  assert.match(enHtml, /name="lang" value="en"/);
+  for (const h of [ar, enHtml]) {
+    assert.match(h, /hreflang="ar" href="https:\/\/khaledalam.net\/books\/freedom\/"/);
+    assert.match(h, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
+  }
+});
+
+test('sitemap update is idempotent', () => {
+  const xml = '<urlset>\n</urlset>';
+  const once = addToSitemap(xml, [{ loc: 'https://x/books/', priority: '0.8' }], '2026-12-18');
+  assert.equal(addToSitemap(once, [{ loc: 'https://x/books/', priority: '0.8' }], '2027-01-01'), once);
+});
