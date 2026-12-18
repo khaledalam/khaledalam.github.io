@@ -1,6 +1,7 @@
 {
   "site": "https://khaledalam.net",
   "waitlistEndpoint": "https://views.khaledalam.net/waitlist/subscribe",
+  "storeCheckoutEndpoint": "https://views.khaledalam.net/store/checkout",
   "books": [
     {
       "slug": "freedom",

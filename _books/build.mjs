@@ -391,6 +391,20 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
   const display = isAr ? "'Amiri', 'Noto Naskh Arabic', serif" : "'Cormorant Garamond', Georgia, serif";
   const text = isAr ? "'Noto Naskh Arabic', 'Amiri', Tahoma, serif" : "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
+  // Shown once the book is out and the edition has a price label (the price itself lives in Stripe).
+  const buy = book.status === 'published' && ed.buy && data.storeCheckoutEndpoint
+    ? `
+      <section class="signup buy" aria-labelledby="buy-heading">
+        <h2 id="buy-heading">${esc(t.buyHeading)}</h2>
+        <p class="signup-text">${esc(t.buyText.replace('{format}', ed.buy.format || 'PDF'))}</p>
+        <form action="${esc(data.storeCheckoutEndpoint)}" method="post" data-buy>
+          <input type="hidden" name="book" value="${esc(book.slug)}" />
+          <input type="hidden" name="lang" value="${esc(lang)}" />
+          <div class="field"><button type="submit">${esc(t.buyButton)}${ed.buy.priceLabel ? ` <span class="amount">${esc(ed.buy.priceLabel)}</span>` : ''}</button></div>
+          <p class="privacy">${esc(t.buyNote)}</p>
+        </form>
+      </section>`
+    : '';
   const signup = ed.waitlist && book.status !== 'published'
     ? `
       <section class="signup" aria-labelledby="signup-heading">
@@ -499,6 +513,8 @@ ${alternates}  ${socialMeta({
       border: 0; border-radius: 3px; cursor: pointer; transition: background .15s; }
     .field button:hover { background: var(--forest-deep); }
     .field button[disabled] { cursor: progress; opacity: .75; }
+    .buy .field button { padding: 0 32px; }
+    .buy .amount { margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(246, 241, 228, .35); font-weight: 500; }
     .privacy { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
     .form-status { margin: 12px 0 0; font-size: 1rem; line-height: 1.8; min-height: 1.8em; }
     .form-status.error { color: var(--error); }
@@ -540,7 +556,7 @@ ${ANALYTICS}
         <p class="announce">${esc(announce)}</p>
         <h1>${esc(ed.title)}</h1>
 ${ed.subtitle ? `        <p class="subtitle">${esc(ed.subtitle)}</p>\n` : ''}        <span class="rule" aria-hidden="true"></span>
-${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${signup}
+${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${buy}${signup}
       </div>
       <footer class="foot">
         <a href="${t.homePath}">© ${esc(t.home)}</a>

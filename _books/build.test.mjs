@@ -121,6 +121,17 @@ test('Arabic library: RTL, Arabic titles, links to the Arabic edition', () => {
   assert.ok(en.includes('<a class="lang-switch" href="/ar/books/" hreflang="ar" lang="ar">العربية</a>'));
 });
 
+test('buy section: hidden before release, shown once published with a price label', () => {
+  assert.ok(!renderLanding(data, i18n, freedom, 'ar', 'v').includes('data-buy'), 'not on sale while coming soon');
+  const out = { ...freedom, status: 'published', editions: { ...freedom.editions, ar: { ...freedom.editions.ar, buy: { priceLabel: 'PRICE', format: 'PDF' } } } };
+  const html = renderLanding(data, i18n, out, 'ar', 'v');
+  assert.match(html, /<form action="https:\/\/views.khaledalam.net\/store\/checkout" method="post" data-buy>/);
+  assert.match(html, /name="book" value="freedom"/);
+  assert.ok(html.includes('اشترِ الكتاب <span class="amount">PRICE</span>'));
+  assert.ok(!html.includes('data-waitlist'), 'waitlist form goes away once the book is out');
+  assert.ok(!renderLanding(data, i18n, out, 'en', 'v').includes('data-buy'), 'an edition without buy is not sold');
+});
+
 test('sitemap update is idempotent', () => {
   const xml = '<urlset>\n</urlset>';
   const once = addToSitemap(xml, [{ loc: 'https://x/books/', priority: '0.8' }], '2026-12-18');
