@@ -1,12 +1,18 @@
 {
   "site": "https://khaledalam.net",
   "arabicFont": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
-  "arFeed": null,
+  "arFeed": "https://blog.khaledalam.net/ar/feed.xml",
   "linkMap": {
     "/": "/ar/",
     "/cv/": "/ar/cv/",
     "/books/": "/ar/books/",
-    "/inflation-rate/": "/ar/inflation-rate/"
+    "/inflation-rate/": "/ar/inflation-rate/",
+    "https://blog.khaledalam.net": "https://blog.khaledalam.net/ar/",
+    "https://blog.khaledalam.net/avatoon-3d-talking-avatar-lip-sync-react/": "https://blog.khaledalam.net/ar/avatoon-3d-talking-avatar-lip-sync-react/",
+    "https://blog.khaledalam.net/contributing-to-php-core/": "https://blog.khaledalam.net/ar/contributing-to-php-core/",
+    "https://blog.khaledalam.net/mini-command-free-online-rts-browser-game/": "https://blog.khaledalam.net/ar/mini-command-free-online-rts-browser-game/",
+    "https://blog.khaledalam.net/php-8-6-object-property-writes-on-constants/": "https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/",
+    "https://blog.khaledalam.net/semantic-search-from-scratch/": "https://blog.khaledalam.net/ar/semantic-search-from-scratch/"
   },
   "allow": [
     "Khaled",
