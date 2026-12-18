@@ -1,4 +1,4 @@
-// node --test _books/   (from the repo root)
+// node --test _books/build.test.mjs   (from the repo root)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

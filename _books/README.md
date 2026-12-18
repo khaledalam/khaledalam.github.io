@@ -15,7 +15,7 @@ books/<slug>/        cover.webp (1000w), cover-560.webp, og.jpg (1200x630)
 
 ```bash
 node _books/build.mjs          # regenerate after any edit here
-node --test _books/            # checks the data and that generated pages are current
+node --test _books/build.test.mjs   # checks the data and that generated pages are current
 ```
 
 ## Add a book
