@@ -101,7 +101,7 @@
       --card: #ffffff;
       --heading: #3d4451;
       --fg: #434343;
-      --muted: #8c8c8c;
+      --muted: #6b6b6b;
       --rule: #e8e8e8;
       --link: #0050b3;
       --award: #874d00;
@@ -114,7 +114,7 @@
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b;
+        --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #cdd1d8; --muted: #a2a8b2;
         --rule: #262a33; --link: #6aa9ff; --award: #e0a458; --pill-border: #3a3f4a; --pdf: #f0a15a;
         --shadow: 0 6px 22px rgba(0,0,0,.45);
         --tile: radial-gradient(circle at 18% 18%, rgba(255,255,255,.08), rgba(255,255,255,0) 34%), linear-gradient(135deg, #1d2633 0%, #18202b 54%, #131a23 100%);
@@ -123,7 +123,7 @@
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b;
+      --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #cdd1d8; --muted: #a2a8b2;
       --rule: #262a33; --link: #6aa9ff; --award: #e0a458; --pill-border: #3a3f4a; --pdf: #f0a15a;
       --shadow: 0 6px 22px rgba(0,0,0,.45);
       --tile: radial-gradient(circle at 18% 18%, rgba(255,255,255,.08), rgba(255,255,255,0) 34%), linear-gradient(135deg, #1d2633 0%, #18202b 54%, #131a23 100%);
@@ -186,7 +186,10 @@
 
     /* ---------- Main ---------- */
     h1 { margin: 12px 0 18px; font-size: 42px; font-weight: 600; color: var(--heading); line-height: 1.1; }
-    .bio { font-weight: 300; font-size: 16.5px; line-height: 1.6; margin: 0; max-width: 60rem; }
+    .bio { font-weight: 400; font-size: 17px; line-height: 1.6; margin: 0; max-width: 60rem; }
+    .cta { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+    .cta a { font-weight: 500; }
+    .spotlight.book { margin-top: 28px; }
     .bio b { font-weight: 500; }
     .spotlight {
       display: flex; align-items: center; gap: 16px; max-width: 60rem; margin: 28px 0 0; padding: 14px 18px 14px 14px;
@@ -198,41 +201,10 @@
     .spotlight img { flex: none; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
     .spotlight .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--link); }
     .spotlight strong { display: block; margin: 2px 0; font-size: 17px; font-weight: 600; color: var(--heading); }
-    .spotlight span.desc { display: block; font-size: 14px; font-weight: 300; line-height: 1.45; }
+    .spotlight span.desc { display: block; font-size: 14px; font-weight: 400; line-height: 1.45; }
     .spotlight .go { margin-left: auto; flex: none; font-size: 20px; color: var(--link); }
     h2 { margin: 64px 0 20px; font-size: 30px; font-weight: 600; color: var(--heading); }
     h2 .more { font-size: 14px; font-weight: 500; margin-left: 12px; }
-
-    /* News: horizontally scrolling cards */
-    .news { position: relative; }
-    .news-track {
-      display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
-      scrollbar-width: none; padding: 2px 0 6px;
-    }
-    .news-track::-webkit-scrollbar { display: none; }
-    .news-card {
-      flex: 0 0 168px; scroll-snap-align: start;
-      background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
-      display: flex; flex-direction: column; overflow: hidden;
-      font-size: 14px; line-height: 1.45;
-    }
-    .news-card .img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--tile); }
-    .news-card .tile {
-      aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: var(--tile); color: var(--tile-fg); font-weight: 600; font-size: 20px; line-height: 1.15; padding: 14px;
-    }
-    .news-card .tile small { display: block; font-size: 12px; font-weight: 400; opacity: .8; margin-bottom: 4px; }
-    .news-card p { margin: 0; padding: 12px 10px 0; flex: 1; overflow-wrap: anywhere; }
-    .news-card time { display: block; padding: 18px 10px 12px; color: var(--muted); font-size: 14px; }
-    .news-btn {
-      position: absolute; top: 172px; width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid var(--rule); background: var(--card); color: var(--heading);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: opacity .2s;
-    }
-    .news-btn[hidden] { display: none; }
-    .news-btn.prev { left: -20px; }
-    .news-btn.next { right: -20px; }
 
     /* Projects */
     .project { display: grid; grid-template-columns: 35% 1fr; gap: 30px; margin-bottom: 64px; }
@@ -253,7 +225,7 @@
     .project .venue { font-size: 13.5px; font-weight: 500; margin: 0 0 12px; }
     .project .venue .award { color: var(--award); font-weight: 500; }
     .project .venue .award svg { width: 13px; height: 13px; vertical-align: -1px; margin: 0 3px 0 6px; }
-    .tldr { font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+    .tldr { font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
     .tldr .tag {
       display: inline-block; font-weight: 600; font-size: 13px; background: var(--card); color: var(--heading);
       padding: 0 6px; border-radius: 5px; box-shadow: 0 0 3px 0 var(--pill-border); margin-right: 6px;
@@ -326,7 +298,6 @@
       .spotlight img { width: 48px; height: 48px; }
       .spotlight .go { display: none; }
       h2 { margin-top: 48px; font-size: 26px; }
-      .news-btn { display: none; }
       .project { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 48px; }
       .posts li { flex-direction: column; gap: 2px; }
       .facts div { grid-template-columns: 1fr; gap: 0; }
@@ -348,17 +319,12 @@
     .spotlight .tag { letter-spacing: 0; text-transform: none; font-size: 12px; }
     .spotlight span.desc { font-weight: 400; line-height: 1.7; }
     h2 .more { margin-left: 0; margin-right: 12px; }
-    .news-card p { line-height: 1.65; }
-    .news-btn.prev { left: auto; right: -20px; }
-    .news-btn.next { right: auto; left: -20px; }
-    .news-btn svg { transform: scaleX(-1); }
     .tldr { line-height: 1.8; }
     .tldr .tag { margin-right: 0; margin-left: 6px; }
     .project .venue .award svg { margin: 0 6px 0 3px; }
     .theme-toggle { right: auto; left: 16px; }
     .lang-switch { right: auto; left: 60px; }
     @media (max-width: 760px) { .spotlight { padding: 12px 12px 12px 14px; } }
-    .news-card code { word-break: break-all; font-size: 12.5px; }
 
   </style>
 </head>
@@ -394,96 +360,14 @@
       <h1>خالد علام</h1>
       <p class="bio">
         متخصص برمجيات و<a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مساهم في نواة لغة PHP</a>،
-        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق.
+        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق. ومقترحي (RFC) يصدر ضمن PHP 8.6.
       </p>
-
-      <a class="spotlight" href="/books/freedom/">
-        <img src="/img/news/freedom-book.webp" alt="" width="64" height="64" />
-        <span>
-          <span class="tag">كتاب جديد · يصدر في يناير 2027</span>
-          <strong><bdi lang="ar">لا تكن عبداً لشيء</bdi></strong>
-          <span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. سجّل بريدك لتعرف يوم صدوره.</span>
-        </span>
-        <span class="go" aria-hidden="true">←</span>
-      </a>
-
-      <a class="spotlight" href="/ar/inflation-rate/">
-        <img src="/img/news/inflation-rate.webp" alt="" width="64" height="64" />
-        <span>
-          <span class="tag">جديد · أداة مجانية</span>
-          <strong>معدل التضخم حسب الدولة</strong>
-          <span class="desc">أحدث أرقام التضخم لـ 200 دولة، وبيانات تاريخية منذ 1960، وتوقعات صندوق النقد الدولي، وحاسبة للقوة الشرائية. تُحدَّث يومياً من مصادر رسمية.</span>
-        </span>
-        <span class="go" aria-hidden="true">←</span>
-      </a>
-
-      <h2 id="news">الأخبار</h2>
-      <div class="news">
-        <button class="news-btn prev" type="button" aria-label="الأخبار السابقة" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="news-track">
-          <article class="news-card">
-            <img class="img" src="/img/news/freedom-book.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أعلنت عن كتابي الجديد <a href="https://khaledalam.net/books/freedom/">«لا تكن عبداً لشيء»</a>، ويصدر في يناير 2027. 📖</p>
-            <time datetime="2026-12">ديسمبر 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/inflation-rate.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أطلقت <a href="/ar/inflation-rate/">أداة مجانية لمتابعة التضخم</a> في 200 دولة، مبنية على بيانات مفتوحة من صندوق النقد الدولي وOECD وBIS والبنك الدولي. 📈</p>
-            <time datetime="2026-10">أكتوبر 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/mini-command.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أطلقت <a href="https://khaledalam.net/mini-command/">Mini Command</a>، لعبة استراتيجية فورية مجانية بين لاعبَين تعمل في المتصفح. 🎮</p>
-            <time datetime="2026-09">سبتمبر 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/rfc.webp" alt="" width="168" height="168" loading="lazy" />
-            <p><a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترحي (RFC)</a> للكتابة على خصائص الكائنات المرتبطة بالثوابت <a href="https://github.com/php/php-src/commit/b16cab7da8e5748b173542da42fc8b602ae59dea" target="_blank" rel="noopener">دُمج في PHP 8.6</a>!</p>
-            <time datetime="2026-08">أغسطس 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/zend-traits.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أضفت الدالة <a href="https://github.com/php/php-src/pull/20976" target="_blank" rel="noopener"><code>zend_class_use_internal_traits()</code></a> إلى محرك Zend.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/nan-fix.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أصلحت <a href="https://github.com/php/php-src/pull/22694" target="_blank" rel="noopener">خللاً في Reflection مع قيمة NAN</a> في نواة PHP. <a href="https://blog.khaledalam.net/ar/contributing-to-php-core/">كيف جرى ذلك</a>.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/avatoon.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أطلقت <a href="https://github.com/khaledalam/avatoon" target="_blank" rel="noopener">Avatoon</a>، شخصية ثلاثية الأبعاد ناطقة بمزامنة الشفاه لـ React.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/innamespace.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>دُمجت <a href="https://github.com/php/php-src/pull/20902" target="_blank" rel="noopener"><code>ReflectionConstant::inNamespace()</code></a> في نواة PHP.</p>
-            <time datetime="2026-02">فبراير 2026</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/phpmyadmin.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>دُمج <a href="https://github.com/phpmyadmin/phpmyadmin/pull/19564" target="_blank" rel="noopener">إصلاح</a> لحقل تعليق الجدول في phpMyAdmin.</p>
-            <time datetime="2025-12">ديسمبر 2025</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/ponder.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>أُدرج اسمي ضمن من حلّوا تحدي <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> من IBM Research.</p>
-            <time datetime="2025-10">أكتوبر 2025</time>
-          </article>
-          <article class="news-card">
-            <img class="img" src="/img/news/catalysts.webp" alt="" width="168" height="168" loading="lazy" />
-            <p>فزت بالمركز الأول في مسابقة Catalysts Coding Contest، وحللت ضمن أفضل 15 في مصر في مسابقة ACM ICPC ECPC.</p>
-            <time datetime="2018">2018</time>
-          </article>
-        </div>
-        <button class="news-btn next" type="button" aria-label="الأخبار التالية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
+      <p class="cta">متاح لأدوار هندسية رفيعة وللاستشارات · <a href="mailto:khaledalam.net@gmail.com">khaledalam.net@gmail.com</a></p>
 
       <h2 id="projects">المشاريع</h2>
 
       <article class="project">
-        <a class="media tile" href="https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/"><small>RFC · دُمج في</small><b>PHP 8.6</b></a>
+        <a class="media" href="https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/"><img src="/img/projects/rfc.webp" alt="مقترح PHP: الكتابة على خصائص الكائنات المرتبطة بالثوابت، ضمن PHP 8.6" width="1200" height="630" loading="lazy" /></a>
         <div>
           <h3><a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترح PHP: السماح بالكتابة على خصائص الكائنات المرتبطة بالثوابت</a></h3>
           <p class="venue">PHP 8.6<span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.1 8.3 2 9.2l5.2 4.8L5.8 21 12 17.5 18.2 21l-1.4-7L22 9.2l-7.1-.9z"/></svg>دُمج في php-src</span></p>
@@ -492,6 +376,35 @@
             <a class="primary" href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">RFC</a>
             <a href="https://github.com/php/php-src/commit/b16cab7da8e5748b173542da42fc8b602ae59dea" target="_blank" rel="noopener">التعديل في الكود</a>
             <a href="https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/">المقال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="media" href="https://blog.khaledalam.net/ar/contributing-to-php-core/"><img src="/img/projects/php-src.webp" alt="المساهمة في نواة PHP: طلب دمج مقبول في php-src" width="1200" height="630" loading="lazy" /></a>
+        <div>
+          <h3>مساهمات في نواة PHP</h3>
+          <p class="venue">php/php-src · 2026</p>
+          <p class="tldr"><span class="tag">باختصار</span>تعديلات مدموجة في محرك PHP وامتداد Reflection: واجهات برمجية جديدة، وإصلاح خلل، وتحسينات في الكود.</p>
+          <div class="links">
+            <a href="https://github.com/php/php-src/pull/20902" target="_blank" rel="noopener">#20902 inNamespace()</a>
+            <a href="https://github.com/php/php-src/pull/20976" target="_blank" rel="noopener">#20976 السمات الداخلية</a>
+            <a href="https://github.com/php/php-src/pull/22694" target="_blank" rel="noopener">#22694 إصلاح NAN</a>
+            <a href="https://github.com/php/php-src/pull/20983" target="_blank" rel="noopener">#20983</a>
+            <a href="https://github.com/php/php-src/pull/21085" target="_blank" rel="noopener">#21085</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="media" href="/ar/inflation-rate/"><img src="/img/projects/inflation.webp" alt="معدل التضخم حسب الدولة: ما كانت تشتريه 100 جنيه عبر السنين" width="1200" height="630" loading="lazy" /></a>
+        <div>
+          <h3><a href="/ar/inflation-rate/">معدل التضخم حسب الدولة</a></h3>
+          <p class="venue">أداة مجانية · بيانات مفتوحة من صندوق النقد الدولي وOECD وBIS والبنك الدولي</p>
+          <p class="tldr"><span class="tag">باختصار</span>أحدث أرقام التضخم لـ 200 دولة، وبيانات تاريخية منذ 1960، وتوقعات صندوق النقد الدولي، وحاسبة للقوة الشرائية. تُحدَّث يومياً من مصادر رسمية.</p>
+          <div class="links">
+            <a class="primary" href="/ar/inflation-rate/">افتح الأداة</a>
+            <a href="https://blog.khaledalam.net/inflation-rate-by-country-open-data/">المقال</a>
           </div>
         </div>
       </article>
@@ -524,23 +437,7 @@
       </article>
 
       <article class="project">
-        <div class="media tile"><small>مساهمات في</small><b>php-src</b></div>
-        <div>
-          <h3>مساهمات في نواة PHP</h3>
-          <p class="venue">php/php-src · 2026</p>
-          <p class="tldr"><span class="tag">باختصار</span>تعديلات مدموجة في محرك PHP وامتداد Reflection: واجهات برمجية جديدة، وإصلاح خلل، وتحسينات في الكود.</p>
-          <div class="links">
-            <a href="https://github.com/php/php-src/pull/20902" target="_blank" rel="noopener">#20902 inNamespace()</a>
-            <a href="https://github.com/php/php-src/pull/20976" target="_blank" rel="noopener">#20976 السمات الداخلية</a>
-            <a href="https://github.com/php/php-src/pull/22694" target="_blank" rel="noopener">#22694 إصلاح NAN</a>
-            <a href="https://github.com/php/php-src/pull/20983" target="_blank" rel="noopener">#20983</a>
-            <a href="https://github.com/php/php-src/pull/21085" target="_blank" rel="noopener">#21085</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="media tile"><small>مكتبة</small><b>unit</b></div>
+        <a class="media" href="https://khaledalam.net/unit/"><img src="/img/projects/unit.webp" alt="unit، مكتبة PHP للكميات الفيزيائية وتحويل الوحدات" width="1200" height="630" loading="lazy" /></a>
         <div>
           <h3><a href="https://github.com/khaledalam/unit" target="_blank" rel="noopener">unit</a></h3>
           <p class="venue">مفتوح المصدر · PHP</p>
@@ -553,7 +450,7 @@
       </article>
 
       <article class="project">
-        <div class="media tile"><small>مفتوح المصدر</small><b>مساهمات</b></div>
+        <div class="media"><img src="/img/projects/oss.webp" alt="مساهمات مفتوحة المصدر في phpMyAdmin وSymfony وحزمة AWS SDK لـ PHP وGraphRAG" width="1200" height="630" loading="lazy" /></div>
         <div>
           <h3>مساهمات أخرى في مشاريع مفتوحة المصدر</h3>
           <p class="venue">phpMyAdmin · Symfony · AWS · Microsoft GraphRAG</p>
@@ -567,6 +464,15 @@
         </div>
       </article>
 
+      <a class="spotlight book" href="/books/freedom/">
+        <img src="/img/news/freedom-book.webp" alt="" width="64" height="64" />
+        <span>
+          <span class="tag">كتاب جديد · يصدر في يناير 2027</span>
+          <strong><bdi lang="ar">لا تكن عبداً لشيء</bdi></strong>
+          <span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. سجّل بريدك لتعرف يوم صدوره.</span>
+        </span>
+        <span class="go" aria-hidden="true">←</span>
+      </a>
       <h2 id="writing">الكتابة <a class="more" href="https://blog.khaledalam.net/ar/">كل المقالات ←</a></h2>
       <!-- Static list for crawlers and no-JS; the script below refreshes it from the blog's RSS feed. -->
       <ul class="posts" lang="en" dir="ltr" data-feed="https://blog.khaledalam.net/ar/feed.xml">
@@ -582,6 +488,7 @@
         <li><span class="mono">PHP</span><div><div class="t">مساهم في نواة PHP ومشاريع مفتوحة المصدر · <span class="co">مفتوح المصدر</span></div><div class="d">نوفمبر 2025 – الآن <span class="note">اعتُمد مقترحي (RFC) ودُمج في PHP 8.6</span></div></div></li>
         <li><img src="/img/companies/canvamagnet.webp" alt="" width="48" height="48" loading="lazy" /><div><div class="t">مؤسس ومالك · <span class="co">CanvaMagnet</span></div><div class="d">فبراير 2025 – فبراير 2026 · دبي <span class="note">أكثر من 500 طلب · المورّد الرئيسي لفعالية Gillette في دبي فستيفال سيتي مول</span></div></div></li>
         <li><img src="/img/companies/prepaire.webp" alt="" width="48" height="48" loading="lazy" /><div><div class="t">مهندس واجهات أمامية أول ومتخصص في تكامل الواجهات البرمجية · <span class="co">Prepaire Labs</span></div><div class="d">أبريل – يونيو 2025 · أبوظبي</div></div></li>
+        <li><span class="mono">APP</span><div><div class="t">مهندس Full-Stack رئيسي · <span class="co">تطبيق للمستهلكين</span></div><div class="d">أبريل 2024 – مارس 2025 · دبي <span class="note">قدت فريقاً من 7 أشخاص · تصدّر التطبيق فئة نمط الحياة في App Store الإمارات</span></div></div></li>
         <li><img src="/img/companies/9h-digital.webp" alt="" width="48" height="48" loading="lazy" /><div><div class="t">مهندس Full-Stack أول (بعقد) · <span class="co">9H Digital</span></div><div class="d">نوفمبر 2022 – مارس 2024 · مالطا، عن بُعد <span class="note">مواقع فعاليات عالية الزيارات لمؤسسة مسك؛ وتحديث أكثر من 100 موقع</span></div></div></li>
         <li><img src="/img/companies/amplify.webp" alt="" width="48" height="48" loading="lazy" /><div><div class="t">مهندس Full-Stack أول · <span class="co">Amplify Marketing Agency</span></div><div class="d">فبراير 2021 – أكتوبر 2022 · دبي <span class="note">من العملاء: Victoria’s Secret PINK وSTC وArla Foods</span></div></div></li>
         <li><img src="/img/companies/leadliaison.webp" alt="" width="48" height="48" loading="lazy" /><div><div class="t">مهندس برمجيات ومعماري حلول سحابية على AWS · <span class="co">Lead Liaison</span></div><div class="d">فبراير 2020 – فبراير 2021 · دالاس <span class="note">جائزة المهندس المتميز لعام 2020</span></div></div></li>
@@ -610,25 +517,6 @@
   </div>
 
   <script>
-    // News carousel: arrows scroll by roughly one view and hide at either end.
-    // Works in both directions: in RTL, scrollLeft runs from 0 to negative.
-    (function () {
-      var track = document.querySelector('.news-track');
-      var prev = document.querySelector('.news-btn.prev'), next = document.querySelector('.news-btn.next');
-      var rtl = getComputedStyle(track).direction === 'rtl';
-      function update() {
-        var pos = Math.abs(track.scrollLeft);
-        prev.hidden = pos < 4;
-        next.hidden = pos + track.clientWidth >= track.scrollWidth - 4;
-      }
-      function go(dir) { track.scrollBy({ left: (rtl ? -dir : dir) * track.clientWidth * 0.8, behavior: 'smooth' }); }
-      prev.addEventListener('click', function () { go(-1); });
-      next.addEventListener('click', function () { go(1); });
-      track.addEventListener('scroll', update, { passive: true });
-      addEventListener('resize', update);
-      update();
-    })();
-
     // Keep "Writing" current without redeploying this page (feed URL is per language).
     const feedList = document.querySelector('.posts[data-feed]');
     if (feedList) fetch(feedList.dataset.feed).then(r => r.ok ? r.text() : Promise.reject()).then(xml => {

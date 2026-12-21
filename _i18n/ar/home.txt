@@ -58,10 +58,10 @@ aria-label="X (تويتر)"
 <h1>خالد علام</h1>
 @@
         Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>
-        with 10+ years of turning ideas into products that scale, from the first line of code to production.
+        with 10+ years of turning ideas into products that scale, from the first line of code to production. My RFC ships in PHP 8.6.
 ==
         متخصص برمجيات و<a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مساهم في نواة لغة PHP</a>،
-        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق.
+        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق. ومقترحي (RFC) يصدر ضمن PHP 8.6.
 @@
 <span class="tag">New book · Coming January 2027</span>
 ==
@@ -75,97 +75,9 @@ aria-label="X (تويتر)"
 ==
 <span class="go" aria-hidden="true">←</span>
 @@
-<span class="tag">New · Free tool</span>
-          <strong>Inflation Rate by Country</strong>
-          <span class="desc">Latest inflation for 200 countries, history back to 1960, IMF forecasts and a purchasing-power calculator. Updated daily from official data.</span>
-==
-<span class="tag">جديد · أداة مجانية</span>
-          <strong>معدل التضخم حسب الدولة</strong>
-          <span class="desc">أحدث أرقام التضخم لـ 200 دولة، وبيانات تاريخية منذ 1960، وتوقعات صندوق النقد الدولي، وحاسبة للقوة الشرائية. تُحدَّث يومياً من مصادر رسمية.</span>
-@@
-<h2 id="news">News</h2>
-==
-<h2 id="news">الأخبار</h2>
-@@
-aria-label="Previous news"
-==
-aria-label="الأخبار السابقة"
-@@
-aria-label="Next news"
-==
-aria-label="الأخبار التالية"
-@@
-<p>Announced my new book, <a href="https://khaledalam.net/books/freedom/"><bdi lang="ar">لا تكن عبداً لشيء</bdi></a>, coming January 2027. 📖</p>
-            <time datetime="2026-12">Dec, 2026</time>
-==
-<p>أعلنت عن كتابي الجديد <a href="https://khaledalam.net/books/freedom/">«لا تكن عبداً لشيء»</a>، ويصدر في يناير 2027. 📖</p>
-            <time datetime="2026-12">ديسمبر 2026</time>
-@@
-<p>Launched a free <a href="https://khaledalam.net/inflation-rate/">inflation tracker</a> for 200 countries, built on open IMF, OECD, BIS and World Bank data. 📈</p>
-            <time datetime="2026-10">Oct, 2026</time>
-==
-<p>أطلقت <a href="https://khaledalam.net/inflation-rate/">أداة مجانية لمتابعة التضخم</a> في 200 دولة، مبنية على بيانات مفتوحة من صندوق النقد الدولي وOECD وBIS والبنك الدولي. 📈</p>
-            <time datetime="2026-10">أكتوبر 2026</time>
-@@
-<p>Launched <a href="https://khaledalam.net/mini-command/">Mini Command</a>, a free 1v1 real-time strategy game that runs in your browser. 🎮</p>
-            <time datetime="2026-09">Sep, 2026</time>
-==
-<p>أطلقت <a href="https://khaledalam.net/mini-command/">Mini Command</a>، لعبة استراتيجية فورية مجانية بين لاعبَين تعمل في المتصفح. 🎮</p>
-            <time datetime="2026-09">سبتمبر 2026</time>
-@@
-<p>My <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">RFC</a> on object property writes on constants was <a href="https://github.com/php/php-src/commit/b16cab7da8e5748b173542da42fc8b602ae59dea" target="_blank" rel="noopener">merged into PHP 8.6</a>!</p>
-            <time datetime="2026-08">Aug, 2026</time>
-==
-<p><a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترحي (RFC)</a> للكتابة على خصائص الكائنات المرتبطة بالثوابت <a href="https://github.com/php/php-src/commit/b16cab7da8e5748b173542da42fc8b602ae59dea" target="_blank" rel="noopener">دُمج في PHP 8.6</a>!</p>
-            <time datetime="2026-08">أغسطس 2026</time>
-@@
-<p>Added <a href="https://github.com/php/php-src/pull/20976" target="_blank" rel="noopener">zend_class_use_internal_traits()</a> to the Zend engine.</p>
-            <time datetime="2026-07">Jul, 2026</time>
-==
-<p>أضفت الدالة <a href="https://github.com/php/php-src/pull/20976" target="_blank" rel="noopener"><code>zend_class_use_internal_traits()</code></a> إلى محرك Zend.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-@@
-<p>Fixed a <a href="https://github.com/php/php-src/pull/22694" target="_blank" rel="noopener">NAN reflection bug</a> in PHP core. <a href="https://blog.khaledalam.net/contributing-to-php-core/">How it went</a>.</p>
-            <time datetime="2026-07">Jul, 2026</time>
-==
-<p>أصلحت <a href="https://github.com/php/php-src/pull/22694" target="_blank" rel="noopener">خللاً في Reflection مع قيمة NAN</a> في نواة PHP. <a href="https://blog.khaledalam.net/contributing-to-php-core/">كيف جرى ذلك</a>.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-@@
-<p>Released <a href="https://github.com/khaledalam/avatoon" target="_blank" rel="noopener">Avatoon</a>, a 3D talking avatar with lip-sync for React.</p>
-            <time datetime="2026-07">Jul, 2026</time>
-==
-<p>أطلقت <a href="https://github.com/khaledalam/avatoon" target="_blank" rel="noopener">Avatoon</a>، شخصية ثلاثية الأبعاد ناطقة بمزامنة الشفاه لـ React.</p>
-            <time datetime="2026-07">يوليو 2026</time>
-@@
-<p><a href="https://github.com/php/php-src/pull/20902" target="_blank" rel="noopener">ReflectionConstant::inNamespace()</a> merged into PHP core.</p>
-            <time datetime="2026-02">Feb, 2026</time>
-==
-<p>دُمجت <a href="https://github.com/php/php-src/pull/20902" target="_blank" rel="noopener"><code>ReflectionConstant::inNamespace()</code></a> في نواة PHP.</p>
-            <time datetime="2026-02">فبراير 2026</time>
-@@
-<p>A <a href="https://github.com/phpmyadmin/phpmyadmin/pull/19564" target="_blank" rel="noopener">fix</a> for the table comment field was merged into phpMyAdmin.</p>
-            <time datetime="2025-12">Dec, 2025</time>
-==
-<p>دُمج <a href="https://github.com/phpmyadmin/phpmyadmin/pull/19564" target="_blank" rel="noopener">إصلاح</a> لحقل تعليق الجدول في phpMyAdmin.</p>
-            <time datetime="2025-12">ديسمبر 2025</time>
-@@
-<p>Listed as a solver of IBM Research's <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> challenge.</p>
-            <time datetime="2025-10">Oct, 2025</time>
-==
-<p>أُدرج اسمي ضمن من حلّوا تحدي <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> من IBM Research.</p>
-            <time datetime="2025-10">أكتوبر 2025</time>
-@@
-<p>Won 1st place in the Catalysts Coding Contest, and placed in the top 15 in Egypt at ACM ICPC ECPC.</p>
-==
-<p>فزت بالمركز الأول في مسابقة Catalysts Coding Contest، وحللت ضمن أفضل 15 في مصر في مسابقة ACM ICPC ECPC.</p>
-@@
 <h2 id="projects">Projects</h2>
 ==
 <h2 id="projects">المشاريع</h2>
-@@
-<small>RFC · merged into</small><b>PHP 8.6</b>
-==
-<small>RFC · دُمج في</small><b>PHP 8.6</b>
 @@
 >PHP RFC: Allow Object Property Writes on Objects Referenced by Constants</a></h3>
 ==
@@ -215,14 +127,6 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 ==
 >عرض تجريبي</a>
 @@
-<div class="media tile"><small>Contributions to</small><b>php-src</b></div>
-        <div>
-          <h3>PHP core contributions</h3>
-==
-<div class="media tile"><small>مساهمات في</small><b>php-src</b></div>
-        <div>
-          <h3>مساهمات في نواة PHP</h3>
-@@
 <p class="tldr"><span class="tag">TLDR</span>Merged patches to the PHP engine and the Reflection extension: new APIs, a bug fix, and code clean-ups.</p>
 ==
 <p class="tldr"><span class="tag">باختصار</span>تعديلات مدموجة في محرك PHP وامتداد Reflection: واجهات برمجية جديدة، وإصلاح خلل، وتحسينات في الكود.</p>
@@ -235,10 +139,6 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 ==
 >#22694 إصلاح NAN</a>
 @@
-<div class="media tile"><small>Library</small><b>unit</b></div>
-==
-<div class="media tile"><small>مكتبة</small><b>unit</b></div>
-@@
 <p class="venue">Open source · PHP</p>
           <p class="tldr"><span class="tag">TLDR</span>A lightweight PHP library for physical quantities and unit conversions, with arithmetic, precision formatting and dimensional analysis.</p>
 ==
@@ -248,14 +148,6 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 >Docs</a>
 ==
 >التوثيق</a>
-@@
-<div class="media tile"><small>Open source</small><b>Contributions</b></div>
-        <div>
-          <h3>Other open-source contributions</h3>
-==
-<div class="media tile"><small>مفتوح المصدر</small><b>مساهمات</b></div>
-        <div>
-          <h3>مساهمات أخرى في مشاريع مفتوحة المصدر</h3>
 @@
 <p class="tldr"><span class="tag">TLDR</span>Merged contributions to phpMyAdmin, the Symfony Demo application (Arabic translation) and the AWS SDK for PHP. In review: a fix for Microsoft GraphRAG so mixed-case entities are no longer dropped from communities.</p>
 ==
@@ -344,3 +236,59 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 <span><a href="https://blog.khaledalam.net">Blog</a> · <a href="https://github.com
 ==
 <span><a href="https://blog.khaledalam.net">المدونة</a> · <a href="https://github.com
+@@
+<p class="cta">Open to senior engineering roles and consulting · 
+==
+<p class="cta">متاح لأدوار هندسية رفيعة وللاستشارات · 
+@@
+<h3>PHP core contributions</h3>
+==
+<h3>مساهمات في نواة PHP</h3>
+@@
+<h3>Other open-source contributions</h3>
+==
+<h3>مساهمات أخرى في مشاريع مفتوحة المصدر</h3>
+@@
+<h3><a href="https://khaledalam.net/inflation-rate/">Inflation Rate by Country</a></h3>
+==
+<h3><a href="https://khaledalam.net/inflation-rate/">معدل التضخم حسب الدولة</a></h3>
+@@
+<p class="venue">Free tool · open IMF, OECD, BIS and World Bank data</p>
+==
+<p class="venue">أداة مجانية · بيانات مفتوحة من صندوق النقد الدولي وOECD وBIS والبنك الدولي</p>
+@@
+<p class="tldr"><span class="tag">TLDR</span>Latest inflation for 200 countries, history back to 1960, IMF forecasts and a purchasing-power calculator. Updated daily from official data.</p>
+==
+<p class="tldr"><span class="tag">باختصار</span>أحدث أرقام التضخم لـ 200 دولة، وبيانات تاريخية منذ 1960، وتوقعات صندوق النقد الدولي، وحاسبة للقوة الشرائية. تُحدَّث يومياً من مصادر رسمية.</p>
+@@
+<a class="primary" href="https://khaledalam.net/inflation-rate/">Open</a>
+==
+<a class="primary" href="https://khaledalam.net/inflation-rate/">افتح الأداة</a>
+@@
+<a class="media" href="https://khaledalam.net/inflation-rate/">
+==
+<a class="media" href="https://khaledalam.net/inflation-rate/">
+@@
+alt="PHP RFC: object property writes on constants, shipping in PHP 8.6"
+==
+alt="مقترح PHP: الكتابة على خصائص الكائنات المرتبطة بالثوابت، ضمن PHP 8.6"
+@@
+alt="Contributing to PHP core: a merged php-src pull request"
+==
+alt="المساهمة في نواة PHP: طلب دمج مقبول في php-src"
+@@
+alt="unit, a PHP library for physical quantities and unit conversions"
+==
+alt="unit، مكتبة PHP للكميات الفيزيائية وتحويل الوحدات"
+@@
+alt="Open-source contributions to phpMyAdmin, Symfony, the AWS SDK for PHP and GraphRAG"
+==
+alt="مساهمات مفتوحة المصدر في phpMyAdmin وSymfony وحزمة AWS SDK لـ PHP وGraphRAG"
+@@
+alt="Inflation rate by country: what 100 pounds could buy over time"
+==
+alt="معدل التضخم حسب الدولة: ما كانت تشتريه 100 جنيه عبر السنين"
+@@
+<div class="t">Lead full-stack engineer · <span class="co">Consumer app</span></div><div class="d">Apr 2024 – Mar 2025 · Dubai <span class="note">Led a team of 7 · app reached #1 in the UAE App Store's Lifestyle chart</span></div>
+==
+<div class="t">مهندس Full-Stack رئيسي · <span class="co">تطبيق للمستهلكين</span></div><div class="d">أبريل 2024 – مارس 2025 · دبي <span class="note">قدت فريقاً من 7 أشخاص · تصدّر التطبيق فئة نمط الحياة في App Store الإمارات</span></div>
