@@ -57,15 +57,11 @@ aria-label="X (تويتر)"
 ==
 <h1>خالد علام</h1>
 @@
-        Software specialist in Dubai with 10+ years of experience shipping production SaaS, PropTech and FinTech products.
-        PHP core contributor and author of an <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">RFC</a>
-        accepted and merged into PHP 8.6. As lead full-stack engineer at <b>Makyee</b>, led a team of 7 that took the app
-        to #1 in the UAE App Store's Lifestyle chart. 1st place in the Catalysts Coding Contest and a Facebook Hacker Cup qualifier.
+        Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>
+        with 10+ years of turning ideas into products that scale, from the first line of code to production.
 ==
-        متخصص برمجيات في دبي، بخبرة تتجاوز 10 سنوات في بناء منتجات SaaS وPropTech وFinTech وإطلاقها في بيئات الإنتاج.
-        مساهم في نواة لغة PHP، وصاحب <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مقترح (RFC)</a>
-        اعتُمد ودُمج في PHP 8.6. قاد بصفته مهندس Full-Stack رئيسياً في <b>Makyee</b> فريقاً من 7 أشخاص أوصل التطبيق
-        إلى المركز الأول في فئة نمط الحياة في App Store الإمارات. حاز المركز الأول في مسابقة Catalysts Coding Contest، وتأهّل في Facebook Hacker Cup.
+        متخصص برمجيات و<a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مساهم في نواة لغة PHP</a>،
+        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق.
 @@
 <span class="tag">New book · Coming January 2027</span>
 ==
@@ -297,14 +293,6 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 ==
 <div class="t">مهندس واجهات أمامية أول ومتخصص في تكامل الواجهات البرمجية · <span class="co">Prepaire Labs</span></div><div class="d">أبريل – يونيو 2025 · أبوظبي</div>
 @@
-<div class="t">Lead full-stack engineer · <span class="co">Makyee</span></div><div class="d">Apr 2024 – Mar 2025 · Dubai <span class="note">Led a team of 7 · app reached #1 in the UAE App Store's Lifestyle chart</span></div>
-==
-<div class="t">مهندس Full-Stack رئيسي · <span class="co">Makyee</span></div><div class="d">أبريل 2024 – مارس 2025 · دبي <span class="note">قدت فريقاً من 7 أشخاص · تصدّر التطبيق فئة نمط الحياة في App Store الإمارات</span></div>
-@@
-<div class="t">GenAI C++ software engineer &amp; problem author · <span class="co">Cohere</span></div><div class="d">Mar – Aug 2024 · Toronto, remote</div>
-==
-<div class="t">مهندس برمجيات C++ للذكاء الاصطناعي التوليدي ومؤلف مسائل · <span class="co">Cohere</span></div><div class="d">مارس – أغسطس 2024 · تورونتو، عن بُعد</div>
-@@
 <div class="t">Senior full-stack engineer (contract) · <span class="co">9H Digital</span></div><div class="d">Nov 2022 – Mar 2024 · Malta, remote <span class="note">High-traffic event websites for Misk; 100+ websites modernised</span></div>
 ==
 <div class="t">مهندس Full-Stack أول (بعقد) · <span class="co">9H Digital</span></div><div class="d">نوفمبر 2022 – مارس 2024 · مالطا، عن بُعد <span class="note">مواقع فعاليات عالية الزيارات لمؤسسة مسك؛ وتحديث أكثر من 100 موقع</span></div>
@@ -316,10 +304,6 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 <div class="t">Software engineer &amp; AWS cloud solution architect · <span class="co">Lead Liaison</span></div><div class="d">Feb 2020 – Feb 2021 · Dallas <span class="note">2020 Stand Out Engineer Award</span></div>
 ==
 <div class="t">مهندس برمجيات ومعماري حلول سحابية على AWS · <span class="co">Lead Liaison</span></div><div class="d">فبراير 2020 – فبراير 2021 · دالاس <span class="note">جائزة المهندس المتميز لعام 2020</span></div>
-@@
-<div class="t">Software development engineer intern · <span class="co">Amazon</span></div><div class="d">Nov 2019 – Jan 2020 · Winnipeg, Canada</div>
-==
-<div class="t">متدرب في هندسة تطوير البرمجيات · <span class="co">Amazon</span></div><div class="d">نوفمبر 2019 – يناير 2020 · وينيبيغ، كندا</div>
 @@
 <div class="t">Full-stack developer · <span class="co">ABC Hosting</span></div><div class="d">Jan 2016 – Aug 2019 · Warsaw, remote <span class="note">Worked on MintMe.com</span></div>
 ==
