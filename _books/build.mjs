@@ -195,7 +195,7 @@ ${details}
     .join('');
   const about = `
     <section class="author" aria-labelledby="author-heading">
-      <img class="photo" src="/books/author.webp" alt="${esc(t.home)}" width="240" height="240" loading="lazy" decoding="async" />
+      <img class="photo" src="/books/author.webp" alt="${esc(t.home)}" width="480" height="600" loading="lazy" decoding="async" />
       <div>
         <h2 id="author-heading">${esc(t.aboutHeading)}</h2>
         <p>${esc(t.aboutText)} <a href="${t.homePath}">${esc(t.aboutMore)}</a></p>
@@ -335,8 +335,8 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     .more { font-weight: 500; font-size: .98rem; color: var(--ivory); text-decoration: none; border-bottom: 1px solid rgba(246, 241, 228, .35); padding-bottom: 2px; }
     .more:hover { border-color: var(--gold-light); color: var(--gold-light); }
 
-    .author { margin-top: 56px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-    .photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+    .author { margin-top: 56px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+    .photo { display: block; width: 132px; height: auto; aspect-ratio: 4 / 5; border-radius: 4px; object-fit: cover; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45); }
     .author h2 { margin: 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: 1.5rem; line-height: 1.4; color: var(--forest); }
     .author p { margin: 6px 0 0; font-size: 1rem; line-height: 1.85; color: var(--muted); }
     .author p a { color: var(--forest); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
@@ -357,8 +357,8 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     @media (max-width: 520px) {
       .wrap { padding: 20px 16px 48px; }
       header { margin: 36px 0 28px; }
-      .author { grid-template-columns: 64px minmax(0, 1fr); padding: 20px; gap: 16px; }
-      .photo { width: 64px; height: 64px; }
+      .author { grid-template-columns: 92px minmax(0, 1fr); padding: 20px; gap: 16px; }
+      .photo { width: 92px; }
       .btn { width: 100%; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -501,6 +501,32 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
       </section>`
     : '';
 
+  // A short video from the author, self-hosted (no third-party embed). Loads nothing until played.
+  const v = ed.video;
+  const video = v
+    ? `
+      <section class="reel" aria-labelledby="reel-heading">
+        <h2 id="reel-heading">${esc(t.videoHeading)}</h2>
+        <video controls playsinline preload="none" poster="${esc(v.poster)}" width="${v.width}" height="${v.height}">
+          <source src="${esc(v.src)}" type="video/mp4" />
+        </video>
+      </section>`
+    : '';
+  if (v) {
+    ld['@graph'].push({
+      '@type': 'VideoObject',
+      '@id': `${url}#video`,
+      name: v.name,
+      description: v.description,
+      thumbnailUrl: site + v.poster,
+      contentUrl: site + v.src,
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      inLanguage: lang,
+      author: { '@id': `${site}/#person` },
+    });
+  }
+
   return `<!doctype html>
 <html lang="${lang}" dir="${t.dir}">
 <head>
@@ -593,6 +619,10 @@ ${alternates}  ${socialMeta({
     @media (max-width: 520px) { .field button { flex-basis: 100%; } }
     .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+    .reel { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .reel h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
+    .reel video { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 9 / 16; background: var(--forest-deep); border-radius: 6px;
+      box-shadow: 0 24px 44px -22px rgba(0, 0, 0, .55); }
     .foot { width: 100%; max-width: 34rem; margin: 56px auto 0; font-size: 13px; color: var(--muted); display: flex; gap: 8px 18px; flex-wrap: wrap; }
     .foot a { text-decoration: none; }
     .foot a:hover { color: var(--forest); text-decoration: underline; }
@@ -627,7 +657,7 @@ ${ANALYTICS}
         <p class="announce">${esc(announce)}</p>
         <h1>${esc(ed.title)}</h1>
 ${ed.subtitle ? `        <p class="subtitle">${esc(ed.subtitle)}</p>\n` : ''}        <span class="rule" aria-hidden="true"></span>
-${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${buy}${signup}
+${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${buy}${signup}${video}
       </div>
       <footer class="foot">
         <a href="${t.homePath}">© ${esc(t.home)}</a>

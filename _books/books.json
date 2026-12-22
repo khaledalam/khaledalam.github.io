@@ -43,6 +43,16 @@
         "ar": {
           "path": "/books/freedom/",
           "waitlist": true,
+          "video": {
+            "src": "/books/freedom/media/reel.mp4",
+            "poster": "/books/freedom/media/reel-poster.webp",
+            "width": 1080,
+            "height": 1920,
+            "name": "خالد علام يتحدث عن كتاب «لا تكن عبداً لشيء»",
+            "description": "رسالة قصيرة من المؤلف عن كتابه الجديد «لا تكن عبداً لشيء».",
+            "uploadDate": "2026-12-22",
+            "duration": "PT46S"
+          },
           "title": "لا تكن عبداً لشيء",
           "subtitle": "لا للأشخاص، لا للأشياء، لا للأماكن",
           "teaser": "كتاب جديد عن الحرية التي تبدأ من الداخل.",

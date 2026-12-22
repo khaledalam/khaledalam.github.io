@@ -91,6 +91,20 @@
           "item": "https://khaledalam.net/books/freedom/"
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://khaledalam.net/books/freedom/#video",
+      "name": "خالد علام يتحدث عن كتاب «لا تكن عبداً لشيء»",
+      "description": "رسالة قصيرة من المؤلف عن كتابه الجديد «لا تكن عبداً لشيء».",
+      "thumbnailUrl": "https://khaledalam.net/books/freedom/media/reel-poster.webp",
+      "contentUrl": "https://khaledalam.net/books/freedom/media/reel.mp4",
+      "uploadDate": "2026-12-22",
+      "duration": "PT46S",
+      "inLanguage": "ar",
+      "author": {
+        "@id": "https://khaledalam.net/#person"
+      }
     }
   ]
 }
@@ -164,6 +178,10 @@
     @media (max-width: 520px) { .field button { flex-basis: 100%; } }
     .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+    .reel { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .reel h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
+    .reel video { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 9 / 16; background: var(--forest-deep); border-radius: 6px;
+      box-shadow: 0 24px 44px -22px rgba(0, 0, 0, .55); }
     .foot { width: 100%; max-width: 34rem; margin: 56px auto 0; font-size: 13px; color: var(--muted); display: flex; gap: 8px 18px; flex-wrap: wrap; }
     .foot a { text-decoration: none; }
     .foot a:hover { color: var(--forest); text-decoration: underline; }
@@ -231,6 +249,12 @@
           <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
         </form>
         <script type="application/json" id="waitlist-strings">{"empty":"يرجى كتابة بريدك الإلكتروني.","invalid_email":"يرجى إدخال بريد إلكتروني صحيح.","rate_limited":"محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد قليل.","server_error":"تعذّر التسجيل الآن. يرجى المحاولة لاحقاً.","success":"تم تسجيل بريدك بنجاح. سنخبرك فور صدور الكتاب.","successPending":"تحقّق من بريدك واضغط رابط التأكيد لإكمال التسجيل.","submitting":"جارٍ التسجيل…"}</script>
+      </section>
+      <section class="reel" aria-labelledby="reel-heading">
+        <h2 id="reel-heading">رسالة من المؤلف</h2>
+        <video controls playsinline preload="none" poster="/books/freedom/media/reel-poster.webp" width="1080" height="1920">
+          <source src="/books/freedom/media/reel.mp4" type="video/mp4" />
+        </video>
       </section>
       </div>
       <footer class="foot">

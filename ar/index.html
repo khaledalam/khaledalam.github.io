@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
 
-  <link rel="preload" as="image" href="/Khaled_Alam_DP.webp" type="image/webp" />
+  <link rel="preload" as="image" href="/Khaled_Alam_tea.webp" type="image/webp" />
 
   <!-- Open Graph / Facebook -->
   <!-- og.png is a purpose-built 1200x630 card. DP_Khaled.jpg is 1170x1464
@@ -172,6 +172,9 @@
       display: block; width: 280px; height: 280px; object-fit: cover;
       box-shadow: 0 10px 30px rgba(0,0,0,.18);
     }
+    .portrait { margin: 0; }
+    .portrait figcaption { margin: 10px 0 0; font-size: 12.5px; font-style: italic; color: var(--muted); }
+    .portrait figcaption [lang="ar"] { font-style: normal; }
     .side .name { margin: 20px 0 0; font-size: 24px; font-weight: 500; color: var(--heading); line-height: 1.2; }
     .side .role { margin: 4px 0 0; font-size: 15px; color: var(--fg); }
     .socials { display: flex; gap: 14px; margin: 14px 0 0; padding: 0; list-style: none; }
@@ -337,7 +340,10 @@
 
   <div class="page">
     <aside class="side">
-      <img class="photo" src="/Khaled_Alam_DP.webp" alt="خالد علام" width="280" height="280" fetchpriority="high" />
+      <figure class="portrait">
+        <img class="photo" src="/Khaled_Alam_tea.webp" alt="خالد علام" width="280" height="280" fetchpriority="high" />
+        <figcaption><span lang="ar" dir="rtl">شاي أخضر بالياسمين</span> · <span lang="en">Jasmine Green Tea</span></figcaption>
+      </figure>
       <p class="name">خالد علام</p>
       <p class="role">متخصص برمجيات</p>
       <ul class="socials">

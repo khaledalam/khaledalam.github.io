@@ -56,7 +56,8 @@
     "aboutHeading": "عن المؤلف",
     "aboutText": "خالد علام مختص في البرمجيات ومساهم في تطوير لغة PHP، ويكتب أيضاً عن الحرية والحياة الداخلية.",
     "aboutMore": "المزيد عن خالد",
-    "follow": "تابع لتصلك الإصدارات الجديدة"
+    "follow": "تابع لتصلك الإصدارات الجديدة",
+    "videoHeading": "رسالة من المؤلف"
   },
   "en": {
     "dir": "ltr",
@@ -111,6 +112,7 @@
     "aboutHeading": "About the author",
     "aboutText": "Khaled Alam is a software specialist and PHP core contributor who also writes about freedom and the inner life.",
     "aboutMore": "More about Khaled",
-    "follow": "Follow for new releases"
+    "follow": "Follow for new releases",
+    "videoHeading": "A word from the author"
   }
 }

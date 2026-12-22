@@ -23,9 +23,9 @@ aria-label="Toggle colour theme"
 ==
 aria-label="تبديل المظهر"
 @@
-<img class="photo" src="./Khaled_Alam_DP.webp" alt="Khaled Alam"
+<img class="photo" src="./Khaled_Alam_tea.webp" alt="Khaled Alam"
 ==
-<img class="photo" src="./Khaled_Alam_DP.webp" alt="خالد علام"
+<img class="photo" src="./Khaled_Alam_tea.webp" alt="خالد علام"
 @@
 <p class="name">Khaled Alam</p>
       <p class="role">Software Specialist</p>

@@ -144,8 +144,8 @@
     .more { font-weight: 500; font-size: .98rem; color: var(--ivory); text-decoration: none; border-bottom: 1px solid rgba(246, 241, 228, .35); padding-bottom: 2px; }
     .more:hover { border-color: var(--gold-light); color: var(--gold-light); }
 
-    .author { margin-top: 56px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-    .photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+    .author { margin-top: 56px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+    .photo { display: block; width: 132px; height: auto; aspect-ratio: 4 / 5; border-radius: 4px; object-fit: cover; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45); }
     .author h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.4; color: var(--forest); }
     .author p { margin: 6px 0 0; font-size: 1rem; line-height: 1.85; color: var(--muted); }
     .author p a { color: var(--forest); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
@@ -166,8 +166,8 @@
     @media (max-width: 520px) {
       .wrap { padding: 20px 16px 48px; }
       header { margin: 36px 0 28px; }
-      .author { grid-template-columns: 64px minmax(0, 1fr); padding: 20px; gap: 16px; }
-      .photo { width: 64px; height: 64px; }
+      .author { grid-template-columns: 92px minmax(0, 1fr); padding: 20px; gap: 16px; }
+      .photo { width: 92px; }
       .btn { width: 100%; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -217,7 +217,7 @@
       </ul>
 
     <section class="author" aria-labelledby="author-heading">
-      <img class="photo" src="/books/author.webp" alt="خالد علام" width="240" height="240" loading="lazy" decoding="async" />
+      <img class="photo" src="/books/author.webp" alt="خالد علام" width="480" height="600" loading="lazy" decoding="async" />
       <div>
         <h2 id="author-heading">عن المؤلف</h2>
         <p>خالد علام مختص في البرمجيات ومساهم في تطوير لغة PHP، ويكتب أيضاً عن الحرية والحياة الداخلية. <a href="/ar/">المزيد عن خالد</a></p>
