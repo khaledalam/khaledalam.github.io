@@ -2,6 +2,11 @@
   "site": "https://khaledalam.net",
   "waitlistEndpoint": "https://views.khaledalam.net/waitlist/subscribe",
   "storeCheckoutEndpoint": "https://views.khaledalam.net/store/checkout",
+  "social": [
+    { "name": "Instagram", "url": "https://www.instagram.com/khaledalamspace/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@khaledalamspace" },
+    { "name": "Facebook", "url": "https://www.facebook.com/khaledalamspace" }
+  ],
   "books": [
     {
       "slug": "freedom",
@@ -22,7 +27,13 @@
         }
       },
       "ogImage": { "src": "/books/freedom/og.jpg", "width": 1200, "height": 630 },
-      "shortDescription": { "ar": null, "en": null },
+      "tagline": { "ar": "أحب بصدق. عش بامتنان. واحتفظ بحريتك.", "en": "Love sincerely. Live with gratitude. And keep your freedom." },
+      "shortDescription": {
+        "ar": "كتاب عن الحرية التي تبدأ من الداخل: أن تحب الناس والأشياء والأماكن دون أن تصير عبداً لها.",
+        "en": "A book about the freedom that begins within: loving people, things and places without becoming a slave to them."
+      },
+      "format": "pdf",
+      "pages": 80,
       "publicationDate": "2027-01",
       "status": "coming-soon",
       "availableLanguages": ["ar"],
@@ -41,6 +52,8 @@
         "en": {
           "path": "/en/books/freedom/",
           "waitlist": true,
+          "coverImage": { "src": "/en/books/freedom/cover.webp", "srcSmall": "/en/books/freedom/cover-560.webp" },
+          "ogImage": { "src": "/en/books/freedom/og.jpg" },
           "title": "Do Not Be a Slave to Anything",
           "subtitle": "Not to people, not to things, not to places",
           "announce": "Arabic edition · January 2027 · English edition to follow",

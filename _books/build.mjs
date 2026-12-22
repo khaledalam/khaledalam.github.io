@@ -115,6 +115,10 @@ ${altLocales.map((l) => `  <meta property="og:locale:alternate" content="${l}" /
 const jsonLd = (obj) =>
   `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, '\\u003c')}\n  </script>`;
 
+// An edition can override the book's cover and social image (the English edition has its own cover).
+export const coverFor = (b, lang) => ({ ...b.coverImage, ...(b.editions?.[lang]?.coverImage || {}) });
+export const ogFor = (b, lang) => ({ ...b.ogImage, ...(b.editions?.[lang]?.ogImage || {}) });
+
 // ---------- /books ----------
 
 // One library page per UI language: /books/ (English) and /ar/books/ (Arabic).
@@ -136,35 +140,67 @@ export function renderLibrary(data, i18n, lang = 'en') {
 
   const cards = data.books
     .map((b, i) => {
-      const status = b.status === 'published' ? t.published : t.comingSoon;
+      const published = b.status === 'published';
+      const status = published ? t.published : t.comingSoon;
       const date = formatPublicationDate(b.publicationDate, t.locale);
       const langs = [
         ...b.availableLanguages.map((l) => t.languageNames[l] || l),
         ...(b.plannedLanguages || []).map((l) => t.plannedEdition.replace('{lang}', t.languageNames[l] || l)),
       ].join(' · ');
-      const c = b.coverImage;
+      const c = coverFor(b, lang);
+      const ed = b.editions?.[lang];
+      const href = bookPath(b);
       const enTitle = b.titleEn
-        ? `          <p class="title-en" lang="en" dir="ltr">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note" lang="${lang}" dir="${t.dir}">(${esc(t.workingTitle)})</span>` : ''}</p>\n`
+        ? `            <p class="title-en" lang="en" dir="ltr">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note" lang="${lang}" dir="${t.dir}">(${esc(t.workingTitle)})</span>` : ''}</p>\n`
         : '';
       const head = isAr
-        ? `          <h2><a href="${esc(bookPath(b))}">${esc(b.titleAr)}</a></h2>
-${b.subtitleAr ? `          <p class="subtitle-ar">${esc(b.subtitleAr)}</p>\n` : ''}${enTitle}`
-        : `          <h2><a href="${esc(bookPath(b))}">${esc(b.displayTitle)}</a></h2>
-          <p class="title-ar" lang="ar" dir="rtl">${esc(b.titleAr)}</p>
-${b.subtitleAr ? `          <p class="subtitle-ar" lang="ar" dir="rtl">${esc(b.subtitleAr)}</p>\n` : ''}${enTitle}${
-            b.subtitleEn ? `          <p class="subtitle-en">${esc(b.subtitleEn)}</p>\n` : ''
-          }`;
+        ? `            <h2><a href="${esc(href)}">${esc(b.titleAr)}</a></h2>
+${b.subtitleAr ? `            <p class="subtitle">${esc(b.subtitleAr)}</p>\n` : ''}${enTitle}`
+        : `            <h2><a href="${esc(href)}">${esc(b.displayTitle)}</a></h2>
+            <p class="title-ar" lang="ar" dir="rtl">${esc(b.titleAr)}</p>
+${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note">(${esc(t.workingTitle)})</span>` : ''}</p>\n` : ''}`;
+      const tagline = b.tagline?.[lang] ? `            <p class="tagline">${esc(b.tagline[lang])}</p>\n` : '';
+      const desc = b.shortDescription?.[lang] ? `            <p class="desc">${esc(b.shortDescription[lang])}</p>\n` : '';
+      const details = [
+        [t.detailRelease, `<time datetime="${esc(b.publicationDate)}">${published ? '' : esc(t.expected) + ' '}${esc(date)}</time>`],
+        [t.detailLanguage, esc(langs)],
+        ...(b.format ? [[t.detailFormat, esc(t.formatNames[b.format] || b.format)]] : []),
+        ...(b.pages ? [[t.detailPages, esc(t.pagesUnit.replace('{n}', b.pages))]] : []),
+      ]
+        .map(([k, v]) => `              <div><dt>${esc(k)}</dt><dd>${v}</dd></div>`)
+        .join('\n');
+      // The call to action follows the edition: buy once it is on sale, otherwise the waitlist.
+      const cta = published && ed?.buy
+        ? [t.ctaBuy, `${href}#buy-heading`]
+        : !published && ed?.waitlist
+          ? [t.ctaWaitlist, `${href}#signup-heading`]
+          : [t.ctaMore, href];
       return `      <li class="book">
-        <img class="cover" src="${esc(c.srcSmall || c.src)}" alt="${esc(c.alt?.[lang] || c.alt?.en || '')}" width="${c.width}" height="${c.height}"${i > 1 ? ' loading="lazy"' : ''} decoding="async" />
+        <a class="cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">
+          <img src="${esc(c.srcSmall || c.src)}" alt="" width="${c.width}" height="${c.height}"${i > 0 ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" />
+        </a>
         <div class="meta">
-          <p class="status"><span class="pill${b.status === 'published' ? ' live' : ''}">${esc(status)}</span> <span class="date">${b.status === 'published' ? '' : esc(t.expected) + ' '}<time datetime="${esc(b.publicationDate)}">${esc(date)}</time></span></p>
-${head}${
-        b.shortDescription?.[lang] ? `          <p class="desc">${esc(b.shortDescription[lang])}</p>\n` : ''
-      }          <p class="langs">${esc(langs)}</p>
+          <p class="status"><span class="pill${published ? ' live' : ''}">${esc(status)}</span></p>
+${head}${tagline}${desc}            <dl class="details">
+${details}
+            </dl>
+            <p class="actions"><a class="btn" href="${esc(cta[1])}">${esc(cta[0])}</a>${cta[0] !== t.ctaMore ? `<a class="more" href="${esc(href)}">${esc(t.ctaMore)} <span aria-hidden="true">${isAr ? '←' : '→'}</span></a>` : ''}</p>
         </div>
       </li>`;
     })
     .join('\n');
+
+  const social = (data.social || [])
+    .map((s) => `<li><a href="${esc(s.url)}" rel="me noopener" target="_blank">${esc(s.name)}</a></li>`)
+    .join('');
+  const about = `
+    <section class="author" aria-labelledby="author-heading">
+      <img class="photo" src="/books/author.webp" alt="${esc(t.home)}" width="240" height="240" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="author-heading">${esc(t.aboutHeading)}</h2>
+        <p>${esc(t.aboutText)} <a href="${t.homePath}">${esc(t.aboutMore)}</a></p>
+${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul class="social">${social}</ul>\n` : ''}      </div>
+    </section>`;
 
   const ld = {
     '@context': 'https://schema.org',
@@ -197,6 +233,8 @@ ${head}${
         image: site + b.coverImage.src,
         author: { '@id': `${site}/#person` },
         inLanguage: b.availableLanguages,
+        ...(b.format === 'pdf' ? { bookFormat: 'https://schema.org/EBook' } : {}),
+        ...(b.pages ? { numberOfPages: b.pages } : {}),
         ...(b.status === 'published' ? { datePublished: b.publicationDate } : {}),
       })),
     ],
@@ -204,6 +242,12 @@ ${head}${
 
   const alternates = LIBRARY_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site}${i18n[l].libraryPath}" />`).join('\n  ') +
     `\n  <link rel="alternate" hreflang="x-default" href="${site}${i18n.en.libraryPath}" />`;
+
+  const display = isAr ? "'Amiri', 'Noto Naskh Arabic', serif" : "'Cormorant Garamond', Georgia, serif";
+  const text = isAr ? "'Noto Naskh Arabic', 'Amiri', Tahoma, serif" : "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  const fonts = isAr
+    ? ['Amiri:wght@400;700', 'Noto+Naskh+Arabic:wght@400;500;600']
+    : ['Cormorant+Garamond:ital,wght@0,500;0,600;1,500', 'Montserrat:wght@400;500;600', 'Amiri:wght@400;700'];
 
   return `<!doctype html>
 <html lang="${lang}"${isAr ? ' dir="rtl"' : ''}>
@@ -217,8 +261,7 @@ ${head}${
   <meta name="description" content="${esc(t.booksSeoDescription)}" />
   <meta name="author" content="Khaled Alam" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f1e4" />
   ${socialMeta({
     site,
     url,
@@ -226,74 +269,99 @@ ${head}${
     description: t.booksSeoDescription,
     locale: t.ogLocale,
     altLocales: [i18n[other].ogLocale],
-    image: first ? first.ogImage : { src: '/og.png', width: 1200, height: 630 },
+    image: first ? ogFor(first, lang) : { src: '/og.png', width: 1200, height: 630 },
     imageAlt: first ? first.coverImage.alt[lang] || first.coverImage.alt.en : t.home,
   })}
   ${alternates}
   ${jsonLd(ld)}
 
-  ${fontLinks(isAr ? ['Montserrat:wght@400;500;600', 'Amiri:wght@400;700', 'IBM+Plex+Sans+Arabic:wght@400;500;600'] : ['Montserrat:wght@400;500;600', 'Amiri:wght@400;700'])}
-
-  <script>
-    try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  ${fontLinks(fonts)}
   <style>
-    :root { --bg: #fafafa; --card: #fff; --heading: #3d4451; --fg: #434343; --muted: #767676; --rule: #e8e8e8; --link: #0050b3; --pill: #bfbfbf; --forest: #1f3b2f; color-scheme: light; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b; --rule: #262a33; --link: #6aa9ff; --pill: #3a3f4a; --forest: #8fc0a6; color-scheme: dark; }
+    :root {
+      --forest: #1f3b2f; --forest-deep: #162a21; --ivory: #f6f1e4; --paper: #fbf8f0; --gold: #b39459; --gold-light: #d9c08a; --gold-text: #7a6230;
+      --charcoal: #23262a; --muted: #55584f; --line: #ddd2b8;
+      --display: ${display}; --text: ${text};
+      color-scheme: light;
     }
-    :root[data-theme="dark"] { --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b; --rule: #262a33; --link: #6aa9ff; --pill: #3a3f4a; --forest: #8fc0a6; color-scheme: dark; }
-
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: var(--link); text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
-    .back { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .back:hover { color: var(--heading); }
-    header { margin: 18px 0 36px; }
-    h1 { margin: 0; font-size: 40px; font-weight: 600; color: var(--heading); line-height: 1.1; }
-    .intro { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+    body { margin: 0; background: var(--ivory); color: var(--charcoal); font-family: var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
 
-    .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
-    .book { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; align-items: start; padding: 22px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; transition: box-shadow .2s, border-color .2s; }
-    .book:hover, .book:focus-within { border-color: var(--pill); box-shadow: 0 6px 22px rgba(77, 101, 130, 0.16); }
-    .cover { display: block; width: 128px; height: auto; border-radius: 2px; background: #1f3b2f; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .55); }
-    .meta p { margin: 0; }
-    .status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--muted); }
-    .pill { display: inline-block; padding: 2px 10px; border: 1px solid var(--pill); border-radius: 25px; font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--heading); }
-    .pill.live { border-color: var(--forest); color: var(--forest); }
-    h2 { margin: 12px 0 4px; font-size: 24px; font-weight: 600; color: var(--heading); line-height: 1.2; }
-    h2 a { color: inherit; }
-    /* The whole card is the link target; the title link carries the name for screen readers. */
-    h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
-    h2 a:focus-visible { outline: none; }
-    h2 a:focus-visible::after { outline: 2px solid var(--link); outline-offset: 2px; }
-    .title-ar { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 22px; line-height: 1.6; color: var(--forest); text-align: left; }
-    .subtitle-ar { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 16px; line-height: 1.7; color: var(--fg); text-align: left; }
-    .title-en { margin-top: 8px !important; font-size: 14px; font-style: italic; color: var(--fg); }
-    .note { font-style: normal; font-size: 12px; color: var(--muted); }
-    .desc { margin-top: 10px !important; font-size: 14px; line-height: 1.6; }
-    .langs { margin-top: 14px !important; font-size: 12.5px; color: var(--muted); }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .lang-switch { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--card); font-family: 'Montserrat', 'IBM Plex Sans Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
-    .lang-switch:hover { color: var(--heading); }
-    /* Arabic page */
-    [dir="rtl"] body { font-family: 'IBM Plex Sans Arabic', 'Montserrat', -apple-system, Tahoma, sans-serif; }
-    [dir="rtl"] h2 { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 28px; font-weight: 700; color: var(--forest); line-height: 1.5; }
-    [dir="rtl"] .subtitle-ar { text-align: right; }
-    [dir="rtl"] .title-en { text-align: right; }
-    [dir="rtl"] .pill { letter-spacing: 0; text-transform: none; font-size: 12px; }
-    [dir="rtl"] .intro, [dir="rtl"] .langs { line-height: 1.7; }
-    @media (max-width: 520px) {
-      .wrap { padding: 28px 16px 56px; }
-      h1 { font-size: 32px; }
-      .book { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px; }
-      .cover { width: 96px; }
-      h2 { font-size: 21px; }
-      .title-ar { font-size: 19px; }
+    .back { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--forest); }
+    .lang-switch { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
+      font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; }
+    .lang-switch:hover { color: var(--forest); border-color: var(--gold); }
+
+    header { margin: 56px 0 40px; max-width: 40rem; }
+    .eyebrow { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: ${isAr ? '15px' : '13px'}; font-weight: 600; letter-spacing: ${isAr ? '0' : '.14em'}; text-transform: uppercase; color: var(--gold-text); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 { margin: 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.2; color: var(--forest); }
+    .intro { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.8; color: var(--muted); }
+
+    .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+    .book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; padding: 40px 24px; border-radius: 6px; color: var(--ivory);
+      background: radial-gradient(120% 90% at ${isAr ? '85%' : '15%'} 0%, #2b4d3d 0%, var(--forest) 55%, var(--forest-deep) 100%);
+      box-shadow: 0 30px 60px -30px rgba(22, 42, 33, .55); }
+    .cover { display: block; width: min(62vw, 250px); }
+    .cover img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--forest-deep); transition: transform .3s ease;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 50px -18px rgba(0, 0, 0, .7), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+    .cover:hover img { transform: translateY(-4px); }
+    .meta { width: 100%; max-width: 34rem; }
+    .meta p { margin: 0; }
+    .pill { display: inline-block; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 25px; font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
+      font-weight: 600; font-size: ${isAr ? '13px' : '11px'}; letter-spacing: ${isAr ? '0' : '.08em'}; text-transform: uppercase; color: var(--gold-light); }
+    .pill.live { background: var(--gold); border-color: var(--gold); color: var(--forest-deep); }
+    .book h2 { margin: 16px 0 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.25; color: var(--ivory); }
+    .book h2 a { text-decoration: none; }
+    .book h2 a:hover { color: var(--gold-light); }
+    .title-ar { margin-top: 6px !important; font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.6rem; line-height: 1.6; color: var(--gold-light); text-align: ${isAr ? 'right' : 'left'}; }
+    .subtitle { margin-top: 4px !important; font-family: var(--display); font-size: ${isAr ? '1.3rem' : '1.2rem'}; line-height: 1.6; color: rgba(246, 241, 228, .8); }
+    .title-en { margin-top: 6px !important; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; color: rgba(246, 241, 228, .75); text-align: start; }
+    .note { white-space: nowrap; font-family: var(--text); font-style: normal; font-size: .75rem; color: rgba(246, 241, 228, .6); }
+    .tagline { margin-top: 22px !important; padding-${isAr ? 'right' : 'left'}: 16px; border-${isAr ? 'right' : 'left'}: 2px solid var(--gold); font-family: var(--display);
+      font-style: ${isAr ? 'normal' : 'italic'}; font-size: ${isAr ? '1.25rem' : '1.3rem'}; line-height: 1.7; color: var(--ivory); }
+    .desc { margin-top: 18px !important; font-size: 1rem; line-height: 1.9; color: rgba(246, 241, 228, .85); }
+    .details { margin: 26px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding-top: 22px; border-top: 1px solid rgba(217, 192, 138, .25); }
+    .details dt { font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif; font-size: ${isAr ? '13px' : '11px'}; font-weight: 600; letter-spacing: ${isAr ? '0' : '.1em'}; text-transform: uppercase; color: var(--gold-light); }
+    .details dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.6; color: var(--ivory); }
+    .actions { margin-top: 30px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+    .btn { display: inline-flex; align-items: center; height: 50px; padding: 0 28px; border-radius: 3px; background: var(--gold); color: var(--forest-deep);
+      font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .15s; }
+    .btn:hover { background: var(--gold-light); }
+    .more { font-weight: 500; font-size: .98rem; color: var(--ivory); text-decoration: none; border-bottom: 1px solid rgba(246, 241, 228, .35); padding-bottom: 2px; }
+    .more:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    .author { margin-top: 56px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+    .photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+    .author h2 { margin: 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: 1.5rem; line-height: 1.4; color: var(--forest); }
+    .author p { margin: 6px 0 0; font-size: 1rem; line-height: 1.85; color: var(--muted); }
+    .author p a { color: var(--forest); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+    .follow-label { margin-top: 16px !important; font-size: .85rem !important; font-weight: 600; color: var(--gold-text) !important; }
+    .social { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .social a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--ivory);
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; color: var(--charcoal); text-decoration: none; }
+    .social a:hover { border-color: var(--gold); color: var(--forest); }
+
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--forest); }
+
+    @media (min-width: 820px) {
+      .book { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: center; justify-items: start; padding: 56px; }
+      .cover { width: 300px; }
     }
-    @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+    @media (max-width: 520px) {
+      .wrap { padding: 20px 16px 48px; }
+      header { margin: 36px 0 28px; }
+      .author { grid-template-columns: 64px minmax(0, 1fr); padding: 20px; gap: 16px; }
+      .photo { width: 64px; height: 64px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 ${ANALYTICS}
 </head>
@@ -301,14 +369,17 @@ ${ANALYTICS}
   <div class="wrap">
     <div class="top"><a class="back" href="${t.homePath}">${isAr ? '→' : '←'} ${esc(t.home)}</a>${switchLink(i18n[other].libraryPath, other, i18n)}</div>
     <header>
-      <h1>${esc(t.books)}</h1>
+      <p class="eyebrow">${esc(t.booksEyebrow)}</p>
+      <h1>${esc(t.booksHeading)}</h1>
       <p class="intro">${esc(t.booksIntro)}</p>
     </header>
     <main>
       <ul class="shelf">
 ${cards}
       </ul>
+${about}
     </main>
+    <footer><a href="${t.homePath}">© ${esc(t.home)}</a></footer>
   </div>
 ${TAWK}
 </body>
@@ -326,7 +397,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
   const date = formatPublicationDate(book.publicationDate, t.locale);
   const status = book.status === 'published' ? t.published : t.comingSoon;
   const announce = ed.announce || (book.status === 'published' ? status : `${status} — ${date}`);
-  const c = book.coverImage;
+  const c = coverFor(book, lang);
   const editions = Object.entries(book.editions);
   const alternates =
     editions.length > 1
@@ -370,7 +441,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
         name: book.titleAr,
         ...(book.titleEn ? { alternateName: book.titleEn } : {}),
         url: site + book.landingPageUrl,
-        image: site + c.src,
+        image: site + book.coverImage.src,
         author: { '@id': `${site}/#person` },
         inLanguage: book.availableLanguages,
         ...(book.status === 'published' ? { datePublished: book.publicationDate } : {}),
@@ -450,7 +521,7 @@ ${alternates}  ${socialMeta({
     description: ed.seoDescription,
     locale: t.ogLocale,
     altLocales: editions.filter(([l]) => l !== lang).map(([l]) => i18n[l].ogLocale),
-    image: book.ogImage,
+    image: ogFor(book, lang),
     imageAlt: c.alt[lang] || c.alt.en,
     type: 'book',
   })}

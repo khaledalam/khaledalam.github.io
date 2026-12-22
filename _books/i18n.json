@@ -30,13 +30,33 @@
     "buyText": "نسخة إلكترونية بصيغة {format}، يصلك رابط تنزيلها فور إتمام الدفع.",
     "buyButton": "اشترِ الكتاب",
     "buyNote": "الدفع آمن عبر Stripe، ويصلك رابط التنزيل على بريدك الإلكتروني.",
-    "booksIntro": "كتب من تأليف خالد علام.",
+    "booksIntro": "كتابات عن الحرية والحياة الداخلية، بالعربية أولاً، وتتبعها النسخ الإنجليزية.",
     "booksSeoTitle": "الكتب — خالد علام",
     "booksSeoDescription": "كتب خالد علام بالعربية والإنجليزية.",
     "workingTitle": "عنوان مبدئي",
     "expected": "متوقع في",
-    "languageNames": { "ar": "العربية", "en": "الإنجليزية" },
-    "plannedEdition": "النسخة {lang} قادمة"
+    "languageNames": {
+      "ar": "العربية",
+      "en": "الإنجليزية"
+    },
+    "plannedEdition": "النسخة {lang} قادمة",
+    "booksEyebrow": "المكتبة",
+    "booksHeading": "كتب خالد علام",
+    "detailRelease": "الصدور",
+    "detailLanguage": "اللغة",
+    "detailFormat": "الصيغة",
+    "detailPages": "عدد الصفحات",
+    "pagesUnit": "{n} صفحة",
+    "formatNames": {
+      "pdf": "كتاب إلكتروني PDF"
+    },
+    "ctaWaitlist": "سجّل في قائمة الانتظار",
+    "ctaBuy": "اشترِ الكتاب",
+    "ctaMore": "عن الكتاب",
+    "aboutHeading": "عن المؤلف",
+    "aboutText": "خالد علام مختص في البرمجيات ومساهم في تطوير لغة PHP، ويكتب أيضاً عن الحرية والحياة الداخلية.",
+    "aboutMore": "المزيد عن خالد",
+    "follow": "تابع لتصلك الإصدارات الجديدة"
   },
   "en": {
     "dir": "ltr",
@@ -46,12 +66,15 @@
     "published": "Available now",
     "books": "Books",
     "home": "Khaled Alam",
-    "booksIntro": "A collection of books by Khaled Alam.",
+    "booksIntro": "Writing on freedom and the inner life. Arabic first, with English editions to follow.",
     "booksSeoTitle": "Books — Khaled Alam",
     "booksSeoDescription": "Books by Khaled Alam, in Arabic and English.",
     "workingTitle": "working title",
     "expected": "Expected",
-    "languageNames": { "ar": "Arabic", "en": "English" },
+    "languageNames": {
+      "ar": "Arabic",
+      "en": "English"
+    },
     "plannedEdition": "{lang} edition planned",
     "signupHeading": "Be the first to know",
     "signupText": "Leave your email address and we will tell you when the book is released.",
@@ -71,6 +94,23 @@
     "homePath": "/",
     "libraryPath": "/books/",
     "languageName": "English",
-    "navLabel": "Navigation"
+    "navLabel": "Navigation",
+    "booksEyebrow": "Library",
+    "booksHeading": "Books by Khaled Alam",
+    "detailRelease": "Release",
+    "detailLanguage": "Language",
+    "detailFormat": "Format",
+    "detailPages": "Length",
+    "pagesUnit": "{n} pages",
+    "formatNames": {
+      "pdf": "PDF eBook"
+    },
+    "ctaWaitlist": "Join the waitlist",
+    "ctaBuy": "Get the book",
+    "ctaMore": "About the book",
+    "aboutHeading": "About the author",
+    "aboutText": "Khaled Alam is a software specialist and PHP core contributor who also writes about freedom and the inner life.",
+    "aboutMore": "More about Khaled",
+    "follow": "Follow for new releases"
   }
 }
