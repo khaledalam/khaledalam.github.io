@@ -1,0 +1,91 @@
+title	Khaled Alam — Spécialiste logiciel
+desc	Khaled Alam, spécialiste logiciel à Dubaï : plus de 10 ans à créer des produits SaaS, PropTech et FinTech avec PHP/Laravel, React et l’IA. Auteur d’une RFC de PHP 8.6.
+theme	Changer le thème de couleur
+role	Spécialiste logiciel
+dubai	Dubaï, EAU
+cv	CV
+books	Livres
+blog	Blog
+coding	Code
+ideas	Idées
+bio	Spécialiste logiciel et <a>contributeur au cœur de PHP</a>, avec plus de 10 ans d’expérience à transformer des idées en produits capables de grandir, de la première ligne de code à la mise en production. Ma RFC est intégrée à PHP 8.6.
+cta	Ouvert aux postes d’ingénieur senior et aux missions de conseil
+booktag	Nouveau livre · Janvier 2027
+bookdesc	Un nouveau livre en arabe, suivi d’une édition en anglais. Laissez votre e-mail pour être prévenu le jour de sa sortie.
+arrow	→
+projects	Projets
+tldr	En bref
+rfc	RFC PHP : autoriser l’écriture des propriétés d’objets référencés par des constantes
+rfcalt	RFC PHP : écriture des propriétés d’objets dans les constantes, disponible dans PHP 8.6
+merged	Intégré à php-src
+rfctext	Une RFC que j’ai rédigée et implémentée : <code>1</code> est désormais valide pour les constantes globales et de classe. La liaison de la constante reste immuable, mais l’objet qu’elle contient a toujours été modifiable. Adoptée par 17–2, elle est livrée avec PHP 8.6.
+commit	Commit
+post	Article
+play	Jouer
+demo	Démo
+docs	Documentation
+open	Ouvrir
+rtsalt	Mini Command, un jeu de stratégie en temps réel dans le navigateur
+rtsvenue	Jeu de navigateur
+rtstext	Un jeu de stratégie en temps réel gratuit, en 1 contre 1, qui se joue dans le navigateur avec un mode multijoueur en ligne en direct.
+avalt	Avatoon, avatar 3D parlant
+oss	Open source
+avtext	Un composant Three Fiber pour React et React Native qui affiche des avatars 3D animés, avec synchronisation labiale et mouvements de tête.
+corename	Contributions au cœur de PHP
+corealt	Contribuer au cœur de PHP : une pull request intégrée à php-src
+coretext	Des correctifs intégrés au moteur PHP et à l’extension Reflection : nouvelles API, correction d’un bug et nettoyage du code.
+traits	traits internes
+nan	correction de NAN
+unitalt	unit, une bibliothèque PHP pour les grandeurs physiques et la conversion d’unités
+unittext	Une bibliothèque PHP légère pour les grandeurs physiques et la conversion d’unités, avec calculs, mise en forme de la précision et analyse dimensionnelle.
+othername	Autres contributions open source
+otheralt	Contributions open source à phpMyAdmin, Symfony, l’AWS SDK pour PHP et GraphRAG
+othertext	Contributions intégrées à phpMyAdmin, à l’application Symfony Demo (traduction arabe) et à l’AWS SDK pour PHP. En cours de relecture : un correctif pour Microsoft GraphRAG, afin que les entités mêlant majuscules et minuscules ne disparaissent plus des communautés.
+awssdk	AWS SDK pour PHP
+review	en relecture
+inflname	Taux d’inflation par pays
+inflalt	Taux d’inflation par pays : ce que 100 livres permettaient d’acheter au fil du temps
+inflvenue	Outil gratuit · données ouvertes du FMI, de l’OCDE, de la BRI et de la Banque mondiale
+infltext	La dernière inflation de 200 pays, l’historique depuis 1960, les prévisions du FMI et un calculateur de pouvoir d’achat. Mis à jour chaque jour à partir de données officielles.
+cfalt	Codeforces Green Dot, qui montre quels amis Codeforces sont en ligne
+cfvenue	Open source · depuis 2017 · JavaScript, sans backend
+cftext	Voyez quels amis Codeforces sont en ligne, ce qu’ils résolvent et quand commence le prochain concours. Comparez les profils et les courbes de classement, et recevez des suggestions de problèmes. Gratuit, sans compte, installable sur votre téléphone.
+writing	Articles
+allposts	Tous les articles →
+experience	Expérience
+j1	Contributeur au cœur de PHP et à l’open source
+d1	nov. 2025 – aujourd’hui
+n1	RFC intégrée à PHP 8.6
+j2	Fondateur et propriétaire
+d2	févr. 2025 – févr. 2026 · Dubaï
+n2	Plus de 500 commandes · fournisseur principal de l’opération Gillette au Dubai Festival City Mall
+j3	Ingénieur full-stack principal
+c3	Application grand public
+d3	avr. 2024 – mars 2025 · Dubaï
+n3	Direction d’une équipe de 7 personnes · application classée n° 1 de la catégorie Style de vie sur l’App Store des EAU
+j4	Ingénieur frontend senior et spécialiste de l’intégration d’API
+d4	avr. – juin 2025 · Abou Dabi
+j5	Ingénieur full-stack senior (contrat)
+d5	nov. 2022 – mars 2024 · Malte, à distance
+n5	Sites d’événements à fort trafic pour Misk ; plus de 100 sites web modernisés
+j6	Ingénieur full-stack senior
+d6	févr. 2021 – oct. 2022 · Dubaï
+n6	Parmi les clients : Victoria’s Secret PINK, STC et Arla Foods
+j7	Ingénieur logiciel et architecte de solutions cloud AWS
+d7	févr. 2020 – févr. 2021 · Dallas
+n7	Prix Stand Out Engineer 2020
+j8	Développeur full-stack
+d8	janv. 2016 – août 2019 · Varsovie, à distance
+n8	Travail sur MintMe.com
+earlier	Auparavant : Vola Solutions (ingénieur full-stack senior, 2020) et Kolega Kapital Indonesia (stagiaire ingénieur mobile, 2019).
+recog	Distinctions
+r1	Cité parmi ceux qui ont résolu le défi <a>« Ponder This »</a> d’IBM Research
+r1d	oct. 2025
+r2	Signalement d’un plantage de pyecm sous Ubuntu lors de la factorisation de RSA-260, confirmé par les mainteneurs (<a>Launchpad #1899312</a>)
+r3	Qualifié à la Facebook Hacker Cup
+r4	1re place, Catalysts Coding Contest
+r5	Parmi les 15 premiers d’Égypte, ACM ICPC ECPC
+edu	Formation
+e1	Master en ingénierie financière, Washington, États-Unis
+e1d	2027 (prévu)
+e2	Licence en informatique, Faculté d’informatique et d’information, Mansourah, Égypte

@@ -7,6 +7,17 @@ The English pages are the source. `node _i18n/build.mjs` writes their Arabic cop
 | `index.html` | `ar/index.html` | `_i18n/ar/home.txt` (+ `home.css`) |
 | `cv/index.html` | `ar/cv/index.html` | `_i18n/ar/cv.txt` (+ `cv.css`) |
 
+## The homepage in the other languages
+
+`/zh/ /hi/ /es/ /fr/ /bn/ /pt/ /id/ /ur/ /ru/` are built from `index.html` by the same command (`home.mjs`):
+
+- `languages.json`: the list of languages. It also drives the language menu and the hreflang tags on every homepage.
+- `home/keys.txt`: each text on the English homepage, marked with `⟦ ⟧`, and its key.
+- `home/<lang>.txt`: the translation of each key.
+
+New or changed English text makes the build fail until `keys.txt`, `ar/home.txt` and every `home/<lang>.txt` are updated.
+To add a language: add it to `languages.json` and write `home/<lang>.txt`.
+
 The books pages (`/ar/books/`, `/en/books/freedom/`) come from `_books/build.mjs` instead.
 
 ## Editing a page

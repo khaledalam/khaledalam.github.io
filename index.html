@@ -39,9 +39,20 @@
   <meta name="twitter:image:alt" content="Khaled Alam — Software Specialist" />
 
   <link rel="canonical" href="https://khaledalam.net/" />
+  <!-- hreflang -->
   <link rel="alternate" hreflang="en" href="https://khaledalam.net/" />
+  <link rel="alternate" hreflang="zh" href="https://khaledalam.net/zh/" />
+  <link rel="alternate" hreflang="hi" href="https://khaledalam.net/hi/" />
+  <link rel="alternate" hreflang="es" href="https://khaledalam.net/es/" />
   <link rel="alternate" hreflang="ar" href="https://khaledalam.net/ar/" />
+  <link rel="alternate" hreflang="fr" href="https://khaledalam.net/fr/" />
+  <link rel="alternate" hreflang="bn" href="https://khaledalam.net/bn/" />
+  <link rel="alternate" hreflang="pt" href="https://khaledalam.net/pt/" />
+  <link rel="alternate" hreflang="id" href="https://khaledalam.net/id/" />
+  <link rel="alternate" hreflang="ur" href="https://khaledalam.net/ur/" />
+  <link rel="alternate" hreflang="ru" href="https://khaledalam.net/ru/" />
   <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/" />
+  <!-- /hreflang -->
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -322,12 +333,23 @@
       display: inline-flex; align-items: center; justify-content: center; line-height: 0; z-index: 10;
     }
     .theme-toggle:hover { color: var(--heading); }
-    .lang-switch {
-      position: fixed; top: 16px; right: 60px; height: 36px; padding: 0 14px; border-radius: 18px;
-      background: var(--card); border: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 500;
-      display: inline-flex; align-items: center; z-index: 10;
+    .lang-menu { position: fixed; top: 16px; inset-inline-end: 60px; z-index: 11; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .lang-menu summary {
+      height: 36px; padding: 0 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; float: inline-end;
     }
-    .lang-switch:hover { color: var(--heading); text-decoration: none; }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .lang-menu summary:hover, .lang-menu[open] summary { color: var(--heading); }
+    .lang-menu ul {
+      position: absolute; top: 42px; inset-inline-end: 0; margin: 0; padding: 6px; list-style: none; min-width: 170px;
+      max-height: calc(100vh - 80px); overflow-y: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+    .lang-menu li { margin: 0; padding: 0; }
+    .lang-menu li a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--heading); text-align: start; }
+    .lang-menu li a:hover { background: var(--rule); text-decoration: none; }
+    .lang-menu li a[aria-current] { color: var(--link); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     @media (max-width: 1000px) {
       .page { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 48px 28px 64px; }
@@ -359,7 +381,25 @@
   <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle colour theme">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
   </button>
-  <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+  <!-- languages -->
+  <details class="lang-menu">
+    <summary><span class="sr-only" lang="en">Language: </span>English</summary>
+    <ul>
+      <li><a href="/" hreflang="en" lang="en" aria-current="page">English</a></li>
+      <li><a href="/zh/" hreflang="zh" lang="zh-Hans">中文</a></li>
+      <li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+      <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/bn/" hreflang="bn" lang="bn">বাংলা</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt-BR">Português</a></li>
+      <li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+      <li><a href="/ur/" hreflang="ur" lang="ur">اردو</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li>
+    </ul>
+  </details>
+  <script>document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&!d.contains(e.target))d.open=false})</script>
+  <!-- /languages -->
 
   <div class="page">
     <aside class="side">

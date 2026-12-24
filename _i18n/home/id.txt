@@ -1,0 +1,91 @@
+title	Khaled Alam — Spesialis Perangkat Lunak
+desc	Khaled Alam, spesialis perangkat lunak di Dubai: lebih dari 10 tahun membangun produk SaaS, PropTech, dan FinTech dengan PHP/Laravel, React, dan AI. Penulis RFC PHP 8.6.
+theme	Ganti tema warna
+role	Spesialis Perangkat Lunak
+dubai	Dubai, UEA
+cv	CV
+books	Buku
+blog	Blog
+coding	Pemrograman
+ideas	Gagasan
+bio	Spesialis perangkat lunak dan <a>kontributor inti PHP</a> dengan pengalaman lebih dari 10 tahun mengubah ide menjadi produk yang siap berkembang, dari baris kode pertama hingga produksi. RFC saya dirilis di PHP 8.6.
+cta	Terbuka untuk posisi engineering senior dan konsultasi
+booktag	Buku baru · Terbit Januari 2027
+bookdesc	Buku baru dalam bahasa Arab, disusul edisi bahasa Inggris. Tinggalkan email Anda untuk mendapat kabar pada hari terbitnya.
+arrow	→
+projects	Proyek
+tldr	Singkatnya
+rfc	RFC PHP: Mengizinkan Penulisan Properti pada Objek yang Dirujuk Konstanta
+rfcalt	RFC PHP: penulisan properti objek pada konstanta, dirilis di PHP 8.6
+merged	Digabungkan ke php-src
+rfctext	RFC yang saya tulis dan implementasikan: <code>1</code> kini sah untuk konstanta global dan konstanta kelas. Ikatan konstanta tetap tidak bisa diubah, tetapi objek di dalamnya memang selalu bisa diubah. Lolos pemungutan suara 17–2 dan dirilis di PHP 8.6.
+commit	Commit
+post	Artikel
+play	Main
+demo	Demo
+docs	Dokumentasi
+open	Buka
+rtsalt	Mini Command, gim strategi waktu nyata di peramban
+rtsvenue	Gim peramban
+rtstext	Gim strategi waktu nyata 1 lawan 1 gratis yang berjalan di peramban, dengan mode multipemain daring langsung.
+avalt	Avatoon, avatar 3D yang bisa berbicara
+oss	Sumber terbuka
+avtext	Komponen Three Fiber untuk React dan React Native yang menampilkan avatar 3D animasi dengan sinkronisasi bibir dan gerakan kepala.
+corename	Kontribusi inti PHP
+corealt	Berkontribusi ke inti PHP: pull request yang digabungkan ke php-src
+coretext	Patch yang digabungkan ke mesin PHP dan ekstensi Reflection: API baru, perbaikan bug, dan perapian kode.
+traits	trait internal
+nan	perbaikan NAN
+unitalt	unit, pustaka PHP untuk besaran fisika dan konversi satuan
+unittext	Pustaka PHP ringan untuk besaran fisika dan konversi satuan, lengkap dengan aritmetika, format presisi, dan analisis dimensi.
+othername	Kontribusi sumber terbuka lainnya
+otheralt	Kontribusi sumber terbuka ke phpMyAdmin, Symfony, AWS SDK untuk PHP, dan GraphRAG
+othertext	Kontribusi yang digabungkan ke phpMyAdmin, aplikasi Symfony Demo (terjemahan bahasa Arab), dan AWS SDK untuk PHP. Sedang ditinjau: perbaikan untuk Microsoft GraphRAG agar entitas dengan campuran huruf besar dan kecil tidak lagi hilang dari komunitas.
+awssdk	AWS SDK untuk PHP
+review	sedang ditinjau
+inflname	Tingkat Inflasi per Negara
+inflalt	Tingkat inflasi per negara: apa yang bisa dibeli dengan 100 pound dari waktu ke waktu
+inflvenue	Alat gratis · data terbuka IMF, OECD, BIS, dan Bank Dunia
+infltext	Inflasi terbaru 200 negara, riwayat sejak 1960, proyeksi IMF, dan kalkulator daya beli. Diperbarui setiap hari dari data resmi.
+cfalt	Codeforces Green Dot, menampilkan teman Codeforces yang sedang online
+cfvenue	Sumber terbuka · sejak 2017 · JavaScript, tanpa backend
+cftext	Lihat teman Codeforces yang sedang online, soal yang mereka kerjakan, dan kapan kontes berikutnya dimulai. Bandingkan profil dan grafik rating, serta dapatkan saran soal. Gratis, tanpa akun, bisa dipasang di ponsel.
+writing	Tulisan
+allposts	Semua artikel →
+experience	Pengalaman
+j1	Kontributor inti PHP dan sumber terbuka
+d1	Nov 2025 – sekarang
+n1	RFC digabungkan ke PHP 8.6
+j2	Pendiri dan pemilik
+d2	Feb 2025 – Feb 2026 · Dubai
+n2	Lebih dari 500 pesanan · vendor utama aktivasi Gillette di Dubai Festival City Mall
+j3	Lead full-stack engineer
+c3	Aplikasi konsumen
+d3	Apr 2024 – Mar 2025 · Dubai
+n3	Memimpin tim beranggotakan 7 orang · aplikasi mencapai peringkat 1 kategori Gaya Hidup di App Store UEA
+j4	Senior frontend engineer dan spesialis integrasi API
+d4	Apr – Jun 2025 · Abu Dhabi
+j5	Senior full-stack engineer (kontrak)
+d5	Nov 2022 – Mar 2024 · Malta, jarak jauh
+n5	Situs acara bertrafik tinggi untuk Misk; lebih dari 100 situs web diperbarui
+j6	Senior full-stack engineer
+d6	Feb 2021 – Okt 2022 · Dubai
+n6	Klien antara lain Victoria’s Secret PINK, STC, dan Arla Foods
+j7	Software engineer dan arsitek solusi cloud AWS
+d7	Feb 2020 – Feb 2021 · Dallas
+n7	Penghargaan Stand Out Engineer 2020
+j8	Pengembang full-stack
+d8	Jan 2016 – Agu 2019 · Warsawa, jarak jauh
+n8	Mengerjakan MintMe.com
+earlier	Sebelumnya: Vola Solutions (senior full-stack engineer, 2020) dan Kolega Kapital Indonesia (magang mobile engineer, 2019).
+recog	Penghargaan
+r1	Tercantum sebagai pemecah tantangan <a>“Ponder This”</a> dari IBM Research
+r1d	Okt 2025
+r2	Melaporkan crash pada pyecm di Ubuntu saat memfaktorkan RSA-260, dikonfirmasi oleh pengelolanya (<a>Launchpad #1899312</a>)
+r3	Lolos kualifikasi Facebook Hacker Cup
+r4	Juara 1, Catalysts Coding Contest
+r5	15 besar di Mesir, ACM ICPC ECPC
+edu	Pendidikan
+e1	Magister Rekayasa Keuangan, Washington, D.C., Amerika Serikat
+e1d	2027 (perkiraan)
+e2	Sarjana Ilmu Komputer, Fakultas Komputer dan Informasi, Mansoura, Mesir

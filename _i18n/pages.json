@@ -131,7 +131,8 @@
       "en": "/",
       "ar": "/ar/",
       "strings": "_i18n/ar/home.txt",
-      "css": "_i18n/ar/home.css"
+      "css": "_i18n/ar/home.css",
+      "menu": true
     },
     {
       "src": "cv/index.html",
