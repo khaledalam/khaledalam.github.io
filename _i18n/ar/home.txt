@@ -23,9 +23,9 @@ aria-label="Toggle colour theme"
 ==
 aria-label="تبديل المظهر"
 @@
-<img class="photo" src="./Khaled_Alam_tea.webp" alt="Khaled Alam"
+<img class="photo" src="./Khaled_Alam_tea.webp?v=2" alt="Khaled Alam"
 ==
-<img class="photo" src="./Khaled_Alam_tea.webp" alt="خالد علام"
+<img class="photo" src="./Khaled_Alam_tea.webp?v=2" alt="خالد علام"
 @@
 <p class="name">Khaled Alam</p>
       <p class="role">Software Specialist</p>
@@ -312,3 +312,19 @@ alt="Codeforces Green Dot، يعرض أصدقاءك المتصلين الآن ع
 <a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">Open</a>
 ==
 <a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">افتح</a>
+@@
+aria-label="Coding – YouTube: NinjoCoding"
+==
+aria-label="برمجة – YouTube: NinjoCoding"
+@@
+</svg><span>Coding</span></a></li>
+==
+</svg><span>برمجة</span></a></li>
+@@
+aria-label="Ideas – YouTube: KhaledAlamSpace"
+==
+aria-label="أفكار – YouTube: KhaledAlamSpace"
+@@
+</svg><span>Ideas</span></a></li>
+==
+</svg><span>أفكار</span></a></li>
