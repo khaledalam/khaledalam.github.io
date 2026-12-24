@@ -44,14 +44,15 @@
           "path": "/books/freedom/",
           "waitlist": true,
           "video": {
-            "src": "/books/freedom/media/reel.mp4",
-            "poster": "/books/freedom/media/reel-poster.webp",
+            "src": "/books/freedom/media/announcement-en.mp4",
+            "poster": "/books/freedom/media/announcement-en-poster.webp",
             "width": 1080,
             "height": 1920,
-            "name": "خالد علام يتحدث عن كتاب «لا تكن عبداً لشيء»",
-            "description": "رسالة قصيرة من المؤلف عن كتابه الجديد «لا تكن عبداً لشيء».",
-            "uploadDate": "2026-12-22",
-            "duration": "PT46S"
+            "name": "خالد علام يعلن عن كتابه الجديد «لا تكن عبداً لشيء»",
+            "description": "إعلان قصير من المؤلف، بالإنجليزية، عن كتابه الجديد وموعد صدوره في يناير 2027.",
+            "inLanguage": "en",
+            "uploadDate": "2026-12-24",
+            "duration": "PT45S"
           },
           "title": "لا تكن عبداً لشيء",
           "subtitle": "لا للأشخاص، لا للأشياء، لا للأماكن",
@@ -62,6 +63,16 @@
         "en": {
           "path": "/en/books/freedom/",
           "waitlist": true,
+          "video": {
+            "src": "/books/freedom/media/announcement-en.mp4",
+            "poster": "/books/freedom/media/announcement-en-poster.webp",
+            "width": 1080,
+            "height": 1920,
+            "name": "Khaled Alam announces a new book",
+            "description": "A short announcement from the author about the new book, coming in January 2027.",
+            "uploadDate": "2026-12-24",
+            "duration": "PT45S"
+          },
           "coverImage": { "src": "/en/books/freedom/cover.webp", "srcSmall": "/en/books/freedom/cover-560.webp" },
           "ogImage": { "src": "/en/books/freedom/og.jpg" },
           "title": "Do Not Be a Slave to Anything",

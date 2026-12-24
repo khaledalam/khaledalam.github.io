@@ -522,7 +522,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
       contentUrl: site + v.src,
       uploadDate: v.uploadDate,
       duration: v.duration,
-      inLanguage: lang,
+      inLanguage: v.inLanguage ?? lang,
       author: { '@id': `${site}/#person` },
     });
   }
