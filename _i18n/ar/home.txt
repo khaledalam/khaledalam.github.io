@@ -223,11 +223,11 @@ alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
 @@
 <div><dt>Education</dt><dd><ul>
           <li><span>M.Sc. Financial Engineering, Washington, D.C., United States</span><span class="yr">2027 (exp.)</span></li>
-          <li><span>B.S. Computer Science, Faculty of Computers and Information, Mansoura</span><span class="yr">2015 – 2019</span></li>
+          <li><span>B.S. Computer Science, Faculty of Computers and Information, Mansoura, Egypt</span><span class="yr">2015 – 2019</span></li>
 ==
 <div><dt>التعليم</dt><dd><ul>
           <li><span>ماجستير الهندسة المالية، واشنطن العاصمة، الولايات المتحدة</span><span class="yr">2027 (متوقع)</span></li>
-          <li><span>بكالوريوس علوم الحاسب، كلية الحاسبات والمعلومات، المنصورة</span><span class="yr">2015 – 2019</span></li>
+          <li><span>بكالوريوس علوم الحاسب، كلية الحاسبات والمعلومات، المنصورة، مصر</span><span class="yr">2015 – 2019</span></li>
 @@
 <span>© 2014–<span id="year">2026</span> Khaled Alam</span>
 ==
