@@ -115,11 +115,11 @@ test('Arabic library: RTL, Arabic titles, links to the Arabic edition', () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/ar\/books\/" \/>/);
   for (const s of ['<h1>كتب خالد علام</h1>', 'عن المؤلف', 'href="/books/freedom/#signup-heading">سجّل في قائمة الانتظار</a>', '<a href="/books/freedom/">لا تكن عبداً لشيء</a>', 'متوقع في', 'يناير 2027', 'النسخة الإنجليزية قادمة',
-    'hreflang="en" href="https://khaledalam.net/books/"', '<a class="lang-switch" href="/books/" hreflang="en" lang="en">English</a>', 'href="/ar/">→ خالد علام'])
+    'hreflang="en" href="https://khaledalam.net/books/"', '<a href="/books/" hreflang="en" lang="en">English</a>', 'href="/ar/">→ خالد علام'])
     assert.ok(html.includes(s), s);
   const en = renderLibrary(data, i18n, 'en');
   assert.ok(en.includes('href="/en/books/freedom/">Freedom</a>'), 'English library links to the English edition');
-  assert.ok(en.includes('<a class="lang-switch" href="/ar/books/" hreflang="ar" lang="ar">العربية</a>'));
+  assert.ok(en.includes('<a href="/ar/books/" hreflang="ar" lang="ar">العربية</a>'));
 });
 
 test('buy section: hidden before release, shown once published with a price label', () => {
@@ -156,4 +156,15 @@ test('Both landing pages carry the self-hosted author video', () => {
   const en = renderLanding(data, i18n, freedom, 'en', 'v');
   assert.ok(en.includes('<source src="/books/freedom/media/announcement-en.mp4" type="video/mp4" />'));
   assert.ok(ld(en)[0]['@graph'].some((n) => n['@type'] === 'VideoObject' && n.inLanguage === 'en'));
+});
+
+test('the library exists in every language and leads to an edition the reader can use', () => {
+  const langs = JSON.parse(readFileSync(new URL('../_i18n/languages.json', import.meta.url), 'utf8'));
+  for (const [lang, L] of Object.entries(langs)) {
+    const html = renderLibrary(data, i18n, lang);
+    assert.ok(html.includes(`<link rel="canonical" href="https://khaledalam.net${L.path}books/" />`), lang);
+    assert.ok(!html.includes('undefined'), `${lang} has a missing string`);
+    assert.ok(html.includes(`href="${lang === 'ar' ? '/books/freedom/' : '/en/books/freedom/'}"`), `${lang} book link`);
+    for (const b of data.books) assert.ok(b.tagline[lang] && b.shortDescription[lang] && b.coverImage.alt[lang], `${lang} ${b.slug}`);
+  }
 });

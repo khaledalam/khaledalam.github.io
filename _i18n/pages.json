@@ -16,7 +16,7 @@
     "https://blog.khaledalam.net/php-8-6-object-property-writes-on-constants/": "https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/",
     "https://blog.khaledalam.net/semantic-search-from-scratch/": "https://blog.khaledalam.net/ar/semantic-search-from-scratch/"
   },
-  "translated": ["", "cv/", "inflation-rate/"],
+  "translated": ["", "cv/", "inflation-rate/", "books/"],
   "translatedPages": [
     { "src": "index.html", "sub": "", "dir": "home" },
     { "src": "cv/index.html", "sub": "cv/", "dir": "cv" },

@@ -7,18 +7,22 @@ The English pages are the source. `node _i18n/build.mjs` writes their Arabic cop
 | `index.html` | `ar/index.html` | `_i18n/ar/home.txt` (+ `home.css`) |
 | `cv/index.html` | `ar/cv/index.html` | `_i18n/ar/cv.txt` (+ `cv.css`) |
 
-## The homepage in the other languages
+## The other languages
 
-`/zh/ /hi/ /es/ /fr/ /bn/ /pt/ /id/ /ur/ /ru/` are built from `index.html` by the same command (`home.mjs`):
+`/zh/ /hi/ /es/ /fr/ /bn/ /pt/ /id/ /ur/ /ru/` are built from the English homepage, CV page and inflation page by the
+same command (`home.mjs`; the list of pages is `translatedPages` in `pages.json`):
 
-- `languages.json`: the list of languages. It also drives the language menu and the hreflang tags on every homepage.
-- `home/keys.txt`: each text on the English homepage, marked with `⟦ ⟧`, and its key.
-- `home/<lang>.txt`: the translation of each key.
+- `languages.json`: the list of languages. It also drives the language menu and the hreflang tags.
+- `<page>/keys.txt` (`home`, `cv`, `inflation`): each text on the English page, marked with `⟦ ⟧`, and its key.
+- `<page>/<lang>.txt`: the translation of each key.
+- `inflation/en.txt`: reference for the strings the inflation page's script uses (`{0}` `{1}` are slots, `|` separates lists).
+  Country names come from Unicode data through `inflation/iso.json`; `inflation/overrides.json` changes single names.
 
-New or changed English text makes the build fail until `keys.txt`, `ar/home.txt` and every `home/<lang>.txt` are updated.
-To add a language: add it to `languages.json` and write `home/<lang>.txt`.
+New or changed English text makes the build fail until `keys.txt`, the Arabic file and every `<lang>.txt` are updated.
+To add a language: add it to `languages.json`, write the three `<lang>.txt` files, and add it to `_books/i18n.json` and `_books/books.json`.
 
-The books pages (`/ar/books/`, `/en/books/freedom/`) come from `_books/build.mjs` instead.
+The books pages (`/<lang>/books/`, `/en/books/freedom/`) come from `_books/build.mjs` instead.
+The privacy and terms pages are in English only.
 
 ## Editing a page
 

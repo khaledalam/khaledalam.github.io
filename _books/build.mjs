@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hreflang, menu } from '../_i18n/home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -48,7 +49,8 @@ export function validate(data, i18n) {
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(b.publicationDate || '')) errors.push(`${at}: publicationDate must be YYYY, YYYY-MM or YYYY-MM-DD`);
     if (b.coverImage && !(b.coverImage.width && b.coverImage.height)) errors.push(`${at}: coverImage needs width and height`);
     for (const [lang, ed] of Object.entries(b.editions || {})) {
-      if (!i18n[lang]) errors.push(`${at}: no i18n strings for edition language "${lang}"`);
+      // Most languages only have the library strings; a landing page also needs the signup ones.
+      if (!i18n[lang]?.signupHeading) errors.push(`${at}: no i18n strings for edition language "${lang}"`);
       if (!/^\/.*\/$/.test(ed.path || '')) errors.push(`${at}: edition ${lang} path must start and end with /`);
       for (const k of ['title', 'seoTitle', 'seoDescription']) if (!ed[k]) errors.push(`${at}: edition ${lang} missing ${k}`);
     }
@@ -122,21 +124,24 @@ export const ogFor = (b, lang) => ({ ...b.ogImage, ...(b.editions?.[lang]?.ogIma
 // ---------- /books ----------
 
 // One library page per UI language: /books/ (English) and /ar/books/ (Arabic).
-export const LIBRARY_LANGS = ['en', 'ar'];
-
-function switchLink(href, lang, i18n) {
-  return `<a class="lang-switch" href="${esc(href)}" hreflang="${lang}" lang="${lang}">${esc(i18n[lang].languageName)}</a>`;
-}
+// The library page exists in every language of the site; a book's own page only in its editions.
+const LANGUAGES = JSON.parse(read('_i18n/languages.json'));
+export const LIBRARY_LANGS = Object.keys(LANGUAGES);
 
 export function renderLibrary(data, i18n, lang = 'en') {
   const t = i18n[lang];
   const isAr = lang === 'ar';
+  const rtl = t.dir === 'rtl';
+  // Scripts where letter-spacing, capitals and slanted type do not work.
+  const plain = ['ar', 'ur', 'hi', 'bn', 'zh'].includes(lang);
+  const family = LANGUAGES[lang].family;
   const { site } = data;
   const url = site + t.libraryPath;
   const first = data.books[0];
-  const other = isAr ? 'en' : 'ar';
   // A book's link goes to the edition in this page's language when there is one.
-  const bookPath = (b) => (b.editions?.[lang]?.path) || b.landingPageUrl;
+  // Readers of the other languages get the English edition.
+  const editionFor = (b) => b.editions?.[lang] || (isAr ? undefined : b.editions?.en);
+  const bookPath = (b) => editionFor(b)?.path || b.landingPageUrl;
 
   const cards = data.books
     .map((b, i) => {
@@ -148,7 +153,7 @@ export function renderLibrary(data, i18n, lang = 'en') {
         ...(b.plannedLanguages || []).map((l) => t.plannedEdition.replace('{lang}', t.languageNames[l] || l)),
       ].join(' · ');
       const c = coverFor(b, lang);
-      const ed = b.editions?.[lang];
+      const ed = editionFor(b);
       const href = bookPath(b);
       const enTitle = b.titleEn
         ? `            <p class="title-en" lang="en" dir="ltr">${esc(b.titleEn)}${b.titleEnIsWorking ? ` <span class="note" lang="${lang}" dir="${t.dir}">(${esc(t.workingTitle)})</span>` : ''}</p>\n`
@@ -184,7 +189,7 @@ ${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWor
 ${head}${tagline}${desc}            <dl class="details">
 ${details}
             </dl>
-            <p class="actions"><a class="btn" href="${esc(cta[1])}">${esc(cta[0])}</a>${cta[0] !== t.ctaMore ? `<a class="more" href="${esc(href)}">${esc(t.ctaMore)} <span aria-hidden="true">${isAr ? '←' : '→'}</span></a>` : ''}</p>
+            <p class="actions"><a class="btn" href="${esc(cta[1])}">${esc(cta[0])}</a>${cta[0] !== t.ctaMore ? `<a class="more" href="${esc(href)}">${esc(t.ctaMore)} <span aria-hidden="true">${rtl ? '←' : '→'}</span></a>` : ''}</p>
         </div>
       </li>`;
     })
@@ -211,7 +216,7 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
         url,
         name: t.books,
         description: t.booksSeoDescription,
-        inLanguage: lang,
+        inLanguage: LANGUAGES[lang].tag,
         isPartOf: { '@id': `${site}/#website` },
         author: { '@id': `${site}/#person` },
         mainEntity: {
@@ -240,17 +245,16 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     ],
   };
 
-  const alternates = LIBRARY_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site}${i18n[l].libraryPath}" />`).join('\n  ') +
-    `\n  <link rel="alternate" hreflang="x-default" href="${site}${i18n.en.libraryPath}" />`;
+  const alternates = hreflang(LANGUAGES, site, 'books/');
 
-  const display = isAr ? "'Amiri', 'Noto Naskh Arabic', serif" : "'Cormorant Garamond', Georgia, serif";
-  const text = isAr ? "'Noto Naskh Arabic', 'Amiri', Tahoma, serif" : "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  const display = isAr ? "'Amiri', 'Noto Naskh Arabic', serif" : `'Cormorant Garamond', ${family ? `'${family}', ` : ''}Georgia, serif`;
+  const text = isAr ? "'Noto Naskh Arabic', 'Amiri', Tahoma, serif" : `'Montserrat', ${family ? `'${family}', ` : ''}-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif`;
   const fonts = isAr
     ? ['Amiri:wght@400;700', 'Noto+Naskh+Arabic:wght@400;500;600']
-    : ['Cormorant+Garamond:ital,wght@0,500;0,600;1,500', 'Montserrat:wght@400;500;600', 'Amiri:wght@400;700'];
+    : ['Cormorant+Garamond:ital,wght@0,500;0,600;1,500', 'Montserrat:wght@400;500;600', 'Amiri:wght@400;700', ...(LANGUAGES[lang].font ? [LANGUAGES[lang].font] : [])];
 
   return `<!doctype html>
-<html lang="${lang}"${isAr ? ' dir="rtl"' : ''}>
+<html lang="${LANGUAGES[lang].tag}"${rtl ? ' dir="rtl"' : ''}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -268,7 +272,7 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     title: t.booksSeoTitle,
     description: t.booksSeoDescription,
     locale: t.ogLocale,
-    altLocales: [i18n[other].ogLocale],
+    altLocales: LIBRARY_LANGS.filter((l) => l !== lang).map((l) => i18n[l].ogLocale),
     image: first ? ogFor(first, lang) : { src: '/og.png', width: 1200, height: 630 },
     imageAlt: first ? first.coverImage.alt[lang] || first.coverImage.alt.en : t.home,
   })}
@@ -292,19 +296,33 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .back { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
     .back:hover { color: var(--forest); }
-    .lang-switch { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
-      font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; }
-    .lang-switch:hover { color: var(--forest); border-color: var(--gold); }
+    .lang-menu { --card: var(--paper); --rule: var(--line); --heading: var(--charcoal); --link: var(--forest); position: relative; font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; z-index: 11; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .lang-menu summary {
+      height: 30px; padding: 0 12px; border-radius: 15px; background: var(--card); border: 1px solid var(--rule); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; float: inline-end;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .lang-menu summary:hover, .lang-menu[open] summary { color: var(--heading); }
+    .lang-menu ul {
+      position: absolute; top: 36px; inset-inline-end: 0; margin: 0; padding: 6px; list-style: none; min-width: 170px;
+      max-height: calc(100vh - 80px); overflow-y: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+    .lang-menu li { margin: 0; padding: 0; }
+    .lang-menu li a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--heading); text-align: start; }
+    .lang-menu li a:hover { background: var(--rule); text-decoration: none; }
+    .lang-menu li a[aria-current] { color: var(--link); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    header { margin: 56px 0 40px; max-width: 40rem; }
-    .eyebrow { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: ${isAr ? '15px' : '13px'}; font-weight: 600; letter-spacing: ${isAr ? '0' : '.14em'}; text-transform: uppercase; color: var(--gold-text); }
+${lang === 'ur' ? '    h1, .book h2, .intro, .meta p, .author p, .author h2 { line-height: 2.1 !important; }\n' : ''}    header { margin: 56px 0 40px; max-width: 40rem; }
+    .eyebrow { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: ${isAr ? '15px' : '13px'}; font-weight: 600; letter-spacing: ${plain ? '0' : '.14em'}; text-transform: uppercase; color: var(--gold-text); }
     .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
     h1 { margin: 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.2; color: var(--forest); }
     .intro { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.8; color: var(--muted); }
 
     .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
     .book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; padding: 40px 24px; border-radius: 6px; color: var(--ivory);
-      background: radial-gradient(120% 90% at ${isAr ? '85%' : '15%'} 0%, #2b4d3d 0%, var(--forest) 55%, var(--forest-deep) 100%);
+      background: radial-gradient(120% 90% at ${rtl ? '85%' : '15%'} 0%, #2b4d3d 0%, var(--forest) 55%, var(--forest-deep) 100%);
       box-shadow: 0 30px 60px -30px rgba(22, 42, 33, .55); }
     .cover { display: block; width: min(62vw, 250px); }
     .cover img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--forest-deep); transition: transform .3s ease;
@@ -313,20 +331,20 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     .meta { width: 100%; max-width: 34rem; }
     .meta p { margin: 0; }
     .pill { display: inline-block; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 25px; font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
-      font-weight: 600; font-size: ${isAr ? '13px' : '11px'}; letter-spacing: ${isAr ? '0' : '.08em'}; text-transform: uppercase; color: var(--gold-light); }
+      font-weight: 600; font-size: ${isAr ? '13px' : '11px'}; letter-spacing: ${plain ? '0' : '.08em'}; text-transform: uppercase; color: var(--gold-light); }
     .pill.live { background: var(--gold); border-color: var(--gold); color: var(--forest-deep); }
     .book h2 { margin: 16px 0 0; font-family: var(--display); font-weight: ${isAr ? 700 : 600}; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.25; color: var(--ivory); }
     .book h2 a { text-decoration: none; }
     .book h2 a:hover { color: var(--gold-light); }
-    .title-ar { margin-top: 6px !important; font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.6rem; line-height: 1.6; color: var(--gold-light); text-align: ${isAr ? 'right' : 'left'}; }
+    .title-ar { margin-top: 6px !important; font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.6rem; line-height: 1.6; color: var(--gold-light); text-align: ${rtl ? 'right' : 'left'}; }
     .subtitle { margin-top: 4px !important; font-family: var(--display); font-size: ${isAr ? '1.3rem' : '1.2rem'}; line-height: 1.6; color: rgba(246, 241, 228, .8); }
     .title-en { margin-top: 6px !important; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; color: rgba(246, 241, 228, .75); text-align: start; }
     .note { white-space: nowrap; font-family: var(--text); font-style: normal; font-size: .75rem; color: rgba(246, 241, 228, .6); }
-    .tagline { margin-top: 22px !important; padding-${isAr ? 'right' : 'left'}: 16px; border-${isAr ? 'right' : 'left'}: 2px solid var(--gold); font-family: var(--display);
-      font-style: ${isAr ? 'normal' : 'italic'}; font-size: ${isAr ? '1.25rem' : '1.3rem'}; line-height: 1.7; color: var(--ivory); }
+    .tagline { margin-top: 22px !important; padding-inline-start: 16px; border-inline-start: 2px solid var(--gold); font-family: var(--display);
+      font-style: ${plain ? 'normal' : 'italic'}; font-size: ${isAr ? '1.25rem' : '1.3rem'}; line-height: 1.7; color: var(--ivory); }
     .desc { margin-top: 18px !important; font-size: 1rem; line-height: 1.9; color: rgba(246, 241, 228, .85); }
     .details { margin: 26px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding-top: 22px; border-top: 1px solid rgba(217, 192, 138, .25); }
-    .details dt { font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif; font-size: ${isAr ? '13px' : '11px'}; font-weight: 600; letter-spacing: ${isAr ? '0' : '.1em'}; text-transform: uppercase; color: var(--gold-light); }
+    .details dt { font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif; font-size: ${isAr ? '13px' : '11px'}; font-weight: 600; letter-spacing: ${plain ? '0' : '.1em'}; text-transform: uppercase; color: var(--gold-light); }
     .details dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.6; color: var(--ivory); }
     .actions { margin-top: 30px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
     .btn { display: inline-flex; align-items: center; height: 50px; padding: 0 28px; border-radius: 3px; background: var(--gold); color: var(--forest-deep);
@@ -367,7 +385,7 @@ ${ANALYTICS}
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><a class="back" href="${t.homePath}">${isAr ? '→' : '←'} ${esc(t.home)}</a>${switchLink(i18n[other].libraryPath, other, i18n)}</div>
+    <div class="top"><a class="back" href="${t.homePath}">${rtl ? '→' : '←'} ${esc(t.home)}</a>${menu(LANGUAGES, lang, 'books/')}</div>
     <header>
       <p class="eyebrow">${esc(t.booksEyebrow)}</p>
       <h1>${esc(t.booksHeading)}</h1>

@@ -16,6 +16,15 @@
   <meta property="og:site_name" content="Khaled Alam" />
   <meta property="og:locale" content="ar_AR" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="bn_BD" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="ur_PK" />
+  <meta property="og:locale:alternate" content="ru_RU" />
   <meta property="og:url" content="https://khaledalam.net/ar/books/" />
   <meta property="og:title" content="الكتب — خالد علام" />
   <meta property="og:description" content="كتب خالد علام بالعربية والإنجليزية. «لا تكن عبداً لشيء»: كتاب جديد عن الحرية التي تبدأ من الداخل، يصدر في يناير 2027." />
@@ -29,9 +38,20 @@
   <meta name="twitter:title" content="الكتب — خالد علام" />
   <meta name="twitter:description" content="كتب خالد علام بالعربية والإنجليزية. «لا تكن عبداً لشيء»: كتاب جديد عن الحرية التي تبدأ من الداخل، يصدر في يناير 2027." />
   <meta name="twitter:image" content="https://khaledalam.net/books/freedom/og.jpg" />
+  <!-- hreflang -->
   <link rel="alternate" hreflang="en" href="https://khaledalam.net/books/" />
+  <link rel="alternate" hreflang="zh" href="https://khaledalam.net/zh/books/" />
+  <link rel="alternate" hreflang="hi" href="https://khaledalam.net/hi/books/" />
+  <link rel="alternate" hreflang="es" href="https://khaledalam.net/es/books/" />
   <link rel="alternate" hreflang="ar" href="https://khaledalam.net/ar/books/" />
+  <link rel="alternate" hreflang="fr" href="https://khaledalam.net/fr/books/" />
+  <link rel="alternate" hreflang="bn" href="https://khaledalam.net/bn/books/" />
+  <link rel="alternate" hreflang="pt" href="https://khaledalam.net/pt/books/" />
+  <link rel="alternate" hreflang="id" href="https://khaledalam.net/id/books/" />
+  <link rel="alternate" hreflang="ur" href="https://khaledalam.net/ur/books/" />
+  <link rel="alternate" hreflang="ru" href="https://khaledalam.net/ru/books/" />
   <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/books/" />
+  <!-- /hreflang -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,9 +121,23 @@
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .back { font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
     .back:hover { color: var(--forest); }
-    .lang-switch { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
-      font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; }
-    .lang-switch:hover { color: var(--forest); border-color: var(--gold); }
+    .lang-menu { --card: var(--paper); --rule: var(--line); --heading: var(--charcoal); --link: var(--forest); position: relative; font-family: 'Montserrat', 'Noto Naskh Arabic', -apple-system, sans-serif; z-index: 11; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .lang-menu summary {
+      height: 30px; padding: 0 12px; border-radius: 15px; background: var(--card); border: 1px solid var(--rule); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; float: inline-end;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .lang-menu summary:hover, .lang-menu[open] summary { color: var(--heading); }
+    .lang-menu ul {
+      position: absolute; top: 36px; inset-inline-end: 0; margin: 0; padding: 6px; list-style: none; min-width: 170px;
+      max-height: calc(100vh - 80px); overflow-y: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+    .lang-menu li { margin: 0; padding: 0; }
+    .lang-menu li a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--heading); text-align: start; }
+    .lang-menu li a:hover { background: var(--rule); text-decoration: none; }
+    .lang-menu li a[aria-current] { color: var(--link); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     header { margin: 56px 0 40px; max-width: 40rem; }
     .eyebrow { margin: 0 0 14px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: uppercase; color: var(--gold-text); }
@@ -131,7 +165,7 @@
     .subtitle { margin-top: 4px !important; font-family: var(--display); font-size: 1.3rem; line-height: 1.6; color: rgba(246, 241, 228, .8); }
     .title-en { margin-top: 6px !important; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; color: rgba(246, 241, 228, .75); text-align: start; }
     .note { white-space: nowrap; font-family: var(--text); font-style: normal; font-size: .75rem; color: rgba(246, 241, 228, .6); }
-    .tagline { margin-top: 22px !important; padding-right: 16px; border-right: 2px solid var(--gold); font-family: var(--display);
+    .tagline { margin-top: 22px !important; padding-inline-start: 16px; border-inline-start: 2px solid var(--gold); font-family: var(--display);
       font-style: normal; font-size: 1.25rem; line-height: 1.7; color: var(--ivory); }
     .desc { margin-top: 18px !important; font-size: 1rem; line-height: 1.9; color: rgba(246, 241, 228, .85); }
     .details { margin: 26px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding-top: 22px; border-top: 1px solid rgba(217, 192, 138, .25); }
@@ -186,7 +220,25 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><a class="back" href="/ar/">→ خالد علام</a><a class="lang-switch" href="/books/" hreflang="en" lang="en">English</a></div>
+    <div class="top"><a class="back" href="/ar/">→ خالد علام</a><!-- languages -->
+  <details class="lang-menu">
+    <summary><span class="sr-only" lang="en">Language: </span>العربية</summary>
+    <ul>
+      <li><a href="/books/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh/books/" hreflang="zh" lang="zh-Hans">中文</a></li>
+      <li><a href="/hi/books/" hreflang="hi" lang="hi">हिन्दी</a></li>
+      <li><a href="/es/books/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/ar/books/" hreflang="ar" lang="ar" aria-current="page">العربية</a></li>
+      <li><a href="/fr/books/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/bn/books/" hreflang="bn" lang="bn">বাংলা</a></li>
+      <li><a href="/pt/books/" hreflang="pt" lang="pt-BR">Português</a></li>
+      <li><a href="/id/books/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+      <li><a href="/ur/books/" hreflang="ur" lang="ur">اردو</a></li>
+      <li><a href="/ru/books/" hreflang="ru" lang="ru">Русский</a></li>
+    </ul>
+  </details>
+  <script>document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&!d.contains(e.target))d.open=false})</script>
+  <!-- /languages --></div>
     <header>
       <p class="eyebrow">المكتبة</p>
       <h1>كتب خالد علام</h1>

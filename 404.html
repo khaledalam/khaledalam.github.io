@@ -42,9 +42,19 @@
       <p>لا توجد صفحة على هذا العنوان.</p>
       <p><a href="/ar/">خالد علام</a><a href="/ar/books/">الكتب</a><a href="https://blog.khaledalam.net">المدونة</a></p>
     </div>
+    <p class="tr" lang="zh-Hans" data-path="/zh/" hidden>此地址没有任何页面。 <a href="/zh/">Khaled Alam</a></p>
+    <p class="tr" lang="hi" data-path="/hi/" hidden>इस पते पर कोई पेज नहीं है। <a href="/hi/">Khaled Alam</a></p>
+    <p class="tr" lang="es" data-path="/es/" hidden>No hay ninguna página en esta dirección. <a href="/es/">Khaled Alam</a></p>
+    <p class="tr" lang="fr" data-path="/fr/" hidden>Il n’y a aucune page à cette adresse. <a href="/fr/">Khaled Alam</a></p>
+    <p class="tr" lang="bn" data-path="/bn/" hidden>এই ঠিকানায় কোনো পেজ নেই। <a href="/bn/">Khaled Alam</a></p>
+    <p class="tr" lang="pt-BR" data-path="/pt/" hidden>Não há nenhuma página neste endereço. <a href="/pt/">Khaled Alam</a></p>
+    <p class="tr" lang="id" data-path="/id/" hidden>Tidak ada halaman di alamat ini. <a href="/id/">Khaled Alam</a></p>
+    <p class="tr" lang="ur" dir="rtl" data-path="/ur/" hidden>اس پتے پر کوئی صفحہ نہیں ہے۔ <a href="/ur/">Khaled Alam</a></p>
+    <p class="tr" lang="ru" data-path="/ru/" hidden>По этому адресу ничего нет. <a href="/ru/">Khaled Alam</a></p>
   </main>
   <script>
     // Arabic first for visitors who came from an Arabic page.
+    document.querySelectorAll(".tr").forEach(function (p) { if (location.pathname.indexOf(p.dataset.path) === 0) { p.hidden = false; p.style.color = "var(--fg)"; document.querySelector("h1").after(p); } });
     if (location.pathname.indexOf("/ar/") === 0) { var m = document.querySelector("main"), a = document.querySelector(".ar"); a.classList.remove("ar"); a.style.marginBottom = "2rem"; m.insertBefore(a, m.querySelector("p")); }
   </script>
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
