@@ -304,9 +304,9 @@ alt="Codeforces Green Dot، يعرض أصدقاءك المتصلين الآن ع
 <p class="venue">مفتوح المصدر · منذ 2017 · JavaScript، بلا خادم</p>
 
 @@
-See which Codeforces friends are online, what they are solving, and when the next contest starts. Rebuilt in 2026 to run entirely in the browser.
+<span class="tag">TLDR</span>See which Codeforces friends are online, what they are solving, and when the next contest starts. Compare profiles and rating charts, and get problem suggestions. Free, no account, installs on your phone.
 ==
-اعرف أيّ أصدقائك متصل الآن على Codeforces، وماذا يحلّون، ومتى تبدأ المسابقة القادمة. أُعيد بناؤه في 2026 ليعمل بالكامل داخل المتصفح.
+<span class="tag">باختصار</span>اعرف أيّ أصدقائك متصل الآن على Codeforces، وماذا يحلّون، ومتى تبدأ المسابقة القادمة. قارن الملفات الشخصية ومنحنيات التقييم، واحصل على اقتراحات لمسائل تحلّها. مجاني، بلا حساب، ويمكن تثبيته على هاتفك.
 
 @@
 <a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">Open</a>

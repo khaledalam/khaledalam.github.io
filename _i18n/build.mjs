@@ -117,10 +117,15 @@ export function buildPage(cfg, page) {
   html = html.replace(`<meta property="og:url" content="${enUrl}" />`, `<meta property="og:url" content="${arUrl}" />`);
   html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ar_AR" />\n  <meta property="og:locale:alternate" content="en_US" />');
   if (!html.includes(`hreflang="ar" href="${arUrl}"`)) errors.push(`${page.src} is missing <link rel="alternate" hreflang="ar" href="${arUrl}" />`);
+  // Visible links only: the hreflang tags in <head> must keep naming the English page.
+  const bodyAt = html.indexOf('</head>');
+  const head = html.slice(0, bodyAt);
+  let body = html.slice(bodyAt);
   for (const [from, to] of Object.entries(cfg.linkMap)) {
-    html = html.split(`href="${from}"`).join(`href="${to}"`);
-    html = html.split(`href="${site}${from}"`).join(`href="${to}"`);
+    body = body.split(`href="${from}"`).join(`href="${to}"`);
+    body = body.split(`href="${site}${from}"`).join(`href="${to}"`);
   }
+  html = head + body;
   // After the link map, so the switch keeps pointing at the English page.
   html = html.replace(/<a class="lang-switch" href="[^"]*" hreflang="ar" lang="ar">العربية<\/a>/, `<a class="lang-switch" href="${page.en}" hreflang="en" lang="en">English</a>`);
   if (!html.includes('class="lang-switch" href="' + page.en + '"')) errors.push(`${page.src} has no language switch`);

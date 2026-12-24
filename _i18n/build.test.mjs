@@ -21,6 +21,7 @@ test('every English page links to its Arabic twin and back', () => {
     assert.match(ar, /<html lang="ar" dir="rtl">/);
     assert.match(ar, new RegExp(`<link rel="canonical" href="${cfg.site}${pg.ar}" />`));
     assert.match(ar, new RegExp(`class="lang-switch" href="${pg.en}" hreflang="en"`));
+    for (const lang of ['en', 'x-default']) assert.ok(ar.includes(`hreflang="${lang}" href="${cfg.site}${pg.en}"`), `${pg.out} hreflang ${lang}`);
     assert.ok(!/first book|كتابي الأول/i.test(ar));
   }
 });

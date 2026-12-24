@@ -51,7 +51,7 @@
             "name": "خالد علام يعلن عن كتابه الجديد «لا تكن عبداً لشيء»",
             "description": "إعلان قصير من المؤلف، بالإنجليزية، عن كتابه الجديد وموعد صدوره في يناير 2027.",
             "inLanguage": "en",
-            "uploadDate": "2026-12-24",
+            "uploadDate": "2026-12-24T14:38:27+02:00",
             "duration": "PT45S"
           },
           "title": "لا تكن عبداً لشيء",
@@ -70,7 +70,7 @@
             "height": 1920,
             "name": "Khaled Alam announces a new book",
             "description": "A short announcement from the author about the new book, coming in January 2027.",
-            "uploadDate": "2026-12-24",
+            "uploadDate": "2026-12-24T14:38:27+02:00",
             "duration": "PT45S"
           },
           "coverImage": { "src": "/en/books/freedom/cover.webp", "srcSmall": "/en/books/freedom/cover-560.webp" },
@@ -81,7 +81,7 @@
           "teaser": "A new book about the freedom that begins within.",
           "signupText": "Leave your email address and we will tell you when the English edition is released.",
           "seoTitle": "Do Not Be a Slave to Anything | Coming soon",
-          "seoDescription": "A new book by Khaled Alam. The Arabic edition is out in January 2027; an English edition will follow."
+          "seoDescription": "A new book by Khaled Alam about the freedom that begins within. The Arabic edition is out in January 2027; an English edition will follow."
         }
       }
     }
