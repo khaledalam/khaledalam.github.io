@@ -292,3 +292,23 @@ alt="معدل التضخم حسب الدولة: ما كانت تشتريه 100 �
 <div class="t">Lead full-stack engineer · <span class="co">Consumer app</span></div><div class="d">Apr 2024 – Mar 2025 · Dubai <span class="note">Led a team of 7 · app reached #1 in the UAE App Store's Lifestyle chart</span></div>
 ==
 <div class="t">مهندس Full-Stack رئيسي · <span class="co">تطبيق للمستهلكين</span></div><div class="d">أبريل 2024 – مارس 2025 · دبي <span class="note">قدت فريقاً من 7 أشخاص · تصدّر التطبيق فئة نمط الحياة في App Store الإمارات</span></div>
+
+@@
+alt="Codeforces Green Dot, showing which Codeforces friends are online"
+==
+alt="Codeforces Green Dot، يعرض أصدقاءك المتصلين الآن على Codeforces"
+
+@@
+<p class="venue">Open source · since 2017 · JavaScript, no backend</p>
+==
+<p class="venue">مفتوح المصدر · منذ 2017 · JavaScript، بلا خادم</p>
+
+@@
+See which Codeforces friends are online, what they are solving, and when the next contest starts. Rebuilt in 2026 to run entirely in the browser.
+==
+اعرف أيّ أصدقائك متصل الآن على Codeforces، وماذا يحلّون، ومتى تبدأ المسابقة القادمة. أُعيد بناؤه في 2026 ليعمل بالكامل داخل المتصفح.
+
+@@
+<a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">Open</a>
+==
+<a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">افتح</a>
