@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addToSitemap } from '../_books/build.mjs';
-import { buildHome, parseKeys, withLanguages, withoutMenu } from './home.mjs';
+import { buildTranslated, inflationHead, parseKeys, withLanguages, withoutMenu } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -148,7 +148,7 @@ export function buildPage(cfg, page) {
   const left = untranslated(html, cfg.allow);
   for (const [line, words] of left) errors.push(`untranslated in ${page.out}: ${words.join(', ')}  ←  "${line}"`);
   // The language menu goes in last: its names are not Arabic, and its links must not be remapped.
-  if (page.menu) html = withLanguages(html, JSON.parse(read('_i18n/languages.json')), site, 'ar');
+  if (page.menu) html = withLanguages(html, JSON.parse(read('_i18n/languages.json')), site, 'ar', page.en.slice(1));
   return { html, errors };
 }
 
@@ -159,18 +159,27 @@ export function build({ write = true, only } = {}) {
   const langs = JSON.parse(read('_i18n/languages.json'));
   const urls = cfg.pages.map((pg) => ({ loc: cfg.site + pg.ar, priority: pg.ar === '/ar/' ? '1.0' : '0.8' }));
   if (!only) {
-    // The English homepage carries the same generated language menu and hreflang tags.
-    const english = withLanguages(read('index.html'), langs, cfg.site, 'en');
-    out['index.html'] = english;
-    const keys = parseKeys(read('_i18n/home/keys.txt'));
     const opt = (p) => (existsSync(join(ROOT, p)) ? read(p) : '');
-    for (const lang of Object.keys(langs)) {
-      if (lang === 'en' || lang === 'ar') continue;
-      const rtl = langs[lang].dir === 'rtl' ? read('_i18n/rtl.css') + read('_i18n/ar/home.css') : '';
-      const r = buildHome({ english, keys, strings: read(`_i18n/home/${lang}.txt`), lang, langs, cfg, css: rtl + opt(`_i18n/home/${lang}.css`) });
-      errors.push(...r.errors);
-      out[langs[lang].path.slice(1) + 'index.html'] = r.html;
-      urls.push({ loc: cfg.site + langs[lang].path, priority: '0.9' });
+    for (const page of cfg.translatedPages) {
+      // The English page carries the same generated language menu and hreflang tags.
+      const english = withLanguages(read(page.src), langs, cfg.site, 'en', page.sub);
+      out[page.src] = english;
+      const keys = parseKeys(read(`_i18n/${page.dir}/keys.txt`));
+      for (const lang of Object.keys(langs)) {
+        if (lang === 'en' || lang === 'ar') continue;
+        const strings = read(`_i18n/${page.dir}/${lang}.txt`);
+        const rtl = langs[lang].dir === 'rtl' ? read('_i18n/rtl.css') + read(`_i18n/ar/${page.dir}.css`) : '';
+        let head = '';
+        if (page.dir === 'inflation') {
+          const h = inflationHead({ strings, english: read('_i18n/inflation/en.txt'), lang, langs, iso: JSON.parse(read('_i18n/inflation/iso.json')), regions: page.regions, overrides: JSON.parse(read('_i18n/inflation/overrides.json')) });
+          head = h.head;
+          errors.push(...h.errors);
+        }
+        const r = buildTranslated({ page, english, keys, strings, lang, langs, cfg, head, css: rtl + opt(`_i18n/home/${lang}.css`) });
+        errors.push(...r.errors);
+        out[langs[lang].path.slice(1) + page.sub + 'index.html'] = r.html;
+        urls.push({ loc: cfg.site + langs[lang].path + page.sub, priority: page.sub ? '0.7' : '0.9' });
+      }
     }
   }
   for (const page of cfg.pages) {

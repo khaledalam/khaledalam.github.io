@@ -1,0 +1,11 @@
+title	Currículo — Khaled Alam
+desc	Currículo de Khaled Alam, especialista em software em Dubai: engenheiro full-stack líder e colaborador do núcleo do PHP, autor de uma RFC incluída no PHP 8.6.
+ogdesc	Engenheiro full-stack líder e colaborador do núcleo do PHP, autor de uma RFC incluída no PHP 8.6.
+ogalt	Khaled Alam — Especialista em software
+h1	Currículo
+line	Engenheiro full-stack líder · Colaborador do núcleo do PHP · Atualizado em setembro de 2026 · O currículo está em inglês
+download	Baixar PDF
+email	Escreva para mim
+frame	Currículo de Khaled Alam (PDF, em inglês)
+p1	Currículo de Khaled Alam, página 1
+p2	Currículo de Khaled Alam, página 2

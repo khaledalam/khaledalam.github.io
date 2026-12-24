@@ -12,9 +12,20 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://khaledalam.net/inflation-rate/" />
+  <!-- hreflang -->
   <link rel="alternate" hreflang="en" href="https://khaledalam.net/inflation-rate/" />
+  <link rel="alternate" hreflang="zh" href="https://khaledalam.net/zh/inflation-rate/" />
+  <link rel="alternate" hreflang="hi" href="https://khaledalam.net/hi/inflation-rate/" />
+  <link rel="alternate" hreflang="es" href="https://khaledalam.net/es/inflation-rate/" />
   <link rel="alternate" hreflang="ar" href="https://khaledalam.net/ar/inflation-rate/" />
+  <link rel="alternate" hreflang="fr" href="https://khaledalam.net/fr/inflation-rate/" />
+  <link rel="alternate" hreflang="bn" href="https://khaledalam.net/bn/inflation-rate/" />
+  <link rel="alternate" hreflang="pt" href="https://khaledalam.net/pt/inflation-rate/" />
+  <link rel="alternate" hreflang="id" href="https://khaledalam.net/id/inflation-rate/" />
+  <link rel="alternate" hreflang="ur" href="https://khaledalam.net/ur/inflation-rate/" />
+  <link rel="alternate" hreflang="ru" href="https://khaledalam.net/ru/inflation-rate/" />
   <link rel="alternate" hreflang="x-default" href="https://khaledalam.net/inflation-rate/" />
+  <!-- /hreflang -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Khaled Alam" />
   <meta property="og:locale" content="en_US" />
@@ -105,8 +116,23 @@
     .back { font-size: 14px; font-weight: 500; color: var(--muted); }
     .back:hover { color: var(--heading); text-decoration: none; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-right: 48px; }
-    .lang-switch { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 500; color: var(--muted); }
-    .lang-switch:hover { color: var(--heading); text-decoration: none; }
+    .lang-menu { position: relative; z-index: 11; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .lang-menu summary {
+      height: 30px; padding: 0 12px; border-radius: 15px; background: var(--card); border: 1px solid var(--rule); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; float: inline-end;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .lang-menu summary:hover, .lang-menu[open] summary { color: var(--heading); }
+    .lang-menu ul {
+      position: absolute; top: 36px; inset-inline-end: 0; margin: 0; padding: 6px; list-style: none; min-width: 170px;
+      max-height: calc(100vh - 80px); overflow-y: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+    .lang-menu li { margin: 0; padding: 0; }
+    .lang-menu li a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--heading); text-align: start; }
+    .lang-menu li a:hover { background: var(--rule); text-decoration: none; }
+    .lang-menu li a[aria-current] { color: var(--link); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .theme-toggle {
       position: fixed; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
       background: var(--card); border: 1px solid var(--rule); color: var(--muted); cursor: pointer;
@@ -244,7 +270,25 @@
   </button>
 
   <div class="wrap">
-    <div class="top"><a class="back" href="/">← Khaled Alam</a><a class="lang-switch" href="/ar/inflation-rate/" hreflang="ar" lang="ar">العربية</a></div>
+    <div class="top"><a class="back" href="/">← Khaled Alam</a><!-- languages -->
+  <details class="lang-menu">
+    <summary><span class="sr-only" lang="en">Language: </span>English</summary>
+    <ul>
+      <li><a href="/inflation-rate/" hreflang="en" lang="en" aria-current="page">English</a></li>
+      <li><a href="/zh/inflation-rate/" hreflang="zh" lang="zh-Hans">中文</a></li>
+      <li><a href="/hi/inflation-rate/" hreflang="hi" lang="hi">हिन्दी</a></li>
+      <li><a href="/es/inflation-rate/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/ar/inflation-rate/" hreflang="ar" lang="ar">العربية</a></li>
+      <li><a href="/fr/inflation-rate/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/bn/inflation-rate/" hreflang="bn" lang="bn">বাংলা</a></li>
+      <li><a href="/pt/inflation-rate/" hreflang="pt" lang="pt-BR">Português</a></li>
+      <li><a href="/id/inflation-rate/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+      <li><a href="/ur/inflation-rate/" hreflang="ur" lang="ur">اردو</a></li>
+      <li><a href="/ru/inflation-rate/" hreflang="ru" lang="ru">Русский</a></li>
+    </ul>
+  </details>
+  <script>document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&!d.contains(e.target))d.open=false})</script>
+  <!-- /languages --></div>
 
     <section id="list" aria-labelledby="title">
       <header>
@@ -293,9 +337,40 @@
     "use strict";
     // One script serves /inflation-rate/ and /ar/inflation-rate/ (generated by _i18n/build.mjs):
     // <html lang> picks the strings below; Arabic names come from names-ar.json.
+    // Other languages (/es/inflation-rate/ and so on) bring theirs in window.I18N, from _i18n/inflation/.
+    var I = window.I18N;
     var AR = document.documentElement.lang === "ar";
-    var LRM = AR ? "\u200E" : ""; // keeps "-1.2%" in order inside right-to-left text
-    var T = AR ? {
+    var RTL = document.documentElement.dir === "rtl";
+    var LOC = I ? I.lang : AR ? "ar" : undefined;
+    var LRM = RTL ? "\u200E" : ""; // keeps "-1.2%" in order inside right-to-left text
+    // Turns plain strings with {0} {1} slots into the same shape as the tables below.
+    function fromStrings(s) {
+      var t = {};
+      Object.keys(s).forEach(function (k) {
+        t[k] = /\{\d\}/.test(s[k]) ? function () { var a = arguments; return s[k].replace(/\{(\d)\}/g, function (m, i) { return a[i]; }); } : s[k];
+      });
+      function zip(keys, v) { var o = {}; v = v.split("|"); keys.forEach(function (k, i) { o[k] = v[i]; }); return o; }
+      t.cont = zip(["All", "Africa", "Asia", "Europe", "America", "Australia"], s.cont);
+      t.contLong = { Australia: s.contAus };
+      t.cols = zip(["name", "L", "P", "rk", "avg5", "spark"], s.cols);
+      t.mon = s.mon.split("|");
+      ["pp", "logNote", "imfOnly", "proj", "tipProj"].forEach(function (k) { t[k] = " " + s[k]; });
+      ["wbNote", "gapNote", "decTip", "usesProj"].forEach(function (k) { var f = t[k]; t[k] = function (a, b) { return " " + f(a, b); }; });
+      var fc = t.fcNote; t.fcNote = function (y, v) { return " · " + fc(y, v); };
+      t.count = function (n, cont, q) { return t.nCountries(n) + (cont ? " · " + cont : "") + (q ? " · “" + q + "”" : ""); };
+      t.lastN = function (n, q) { return (q ? t.lastQuarters : t.lastMonths)(n); };
+      t.moCap = function (q, src) { return (q ? t.moCapQuarter : t.moCapMonth)(src); };
+      t.macTitle = function (lur) { return lur ? s.macTitleU : s.macTitle; };
+      var mc = t.macCap; t.macCap = function (y, lur) { return mc(y) + (lur ? "" : " " + s.macNoU); };
+      var co = t.calcOut; t.calcOut = function (A, a, V, b, up, pct, lo, hi, f) { return co(A, a, V, b) + '<br><span class="muted">' + (up ? t.calcUp : t.calcDown)(pct, lo, hi, f); };
+      var src = t.src; t.src = function (a, b, c, d) {
+        return src(a, b, c, d).replace("<a1>", '<a href="https://www.imf.org/external/datamapper/PCPIPCH@WEO">').replace("<a2>", '<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG">').replace("<a3>", '<a href="/inflation-rate/data.json">');
+      };
+      t.listTitle = function () { return s.listTitle; };
+      t.dateLoc = I.lang + "-u-nu-latn";
+      return t;
+    }
+    var T = I ? fromStrings(I.t) : AR ? {
       cont: { All: "الكل", Africa: "أفريقيا", Asia: "آسيا", Europe: "أوروبا", America: "الأمريكتان", Australia: "أوقيانوسيا" },
       contLong: { Australia: "أستراليا وأوقيانوسيا" },
       below0: "أقل من 0",
@@ -500,14 +575,18 @@
       var size = p.q ? 3 : 1, k = p.k - steps * size, y = Math.floor(k / 12), m = k % 12 + 1;
       return p.q ? { q: true, y: y, n: m / 3, k: k } : { q: false, y: y, n: m, k: k };
     }
-    function plabel(p) { return p.q ? T.quarter(p.n, p.y) : MON[p.n - 1] + " " + p.y; }
+    function plabel(p) { return p.q ? T.quarter(p.n, p.y) : T.period ? T.period(MON[p.n - 1], p.y) : MON[p.n - 1] + " " + p.y; }
 
     function prep() {
       M = D.meta;
       if (NAMES) {
         Object.keys(D.regions).forEach(function (k) { if (NAMES.regions[k]) D.regions[k].n = NAMES.regions[k]; });
         Object.keys(M.sources || {}).forEach(function (k) { if (NAMES.sources[k]) M.sources[k] = NAMES.sources[k]; });
-        M.imf = M.imf.replace("World Economic Outlook", "آفاق الاقتصاد العالمي").replace(/January|February|March|April|May|June|July|August|September|October|November|December/, function (m) {
+        if (I) M.imf = M.imf.replace(/([A-Z][a-z]+) (\d{4})/, function (m, mo, y) {
+          var i = "January February March April May June July August September October November December".split(" ").indexOf(mo);
+          return i < 0 ? m : T.period(T.mon[i], y);
+        });
+        else M.imf = M.imf.replace("World Economic Outlook", "آفاق الاقتصاد العالمي").replace(/January|February|March|April|May|June|July|August|September|October|November|December/, function (m) {
           return T.mon["January February March April May June July August September October November December".split(" ").indexOf(m)];
         });
       }
@@ -601,12 +680,12 @@
       });
       var k = state.sort, d = state.dir;
       list.sort(function (a, b) {
-        if (k === "name") return d * a.n.localeCompare(b.n, AR ? "ar" : undefined);
+        if (k === "name") return d * a.n.localeCompare(b.n, LOC);
         var x = a[k], y = b[k];
-        if (x == null && y == null) return a.n.localeCompare(b.n, AR ? "ar" : undefined);
+        if (x == null && y == null) return a.n.localeCompare(b.n, LOC);
         if (x == null) return 1;
         if (y == null) return -1;
-        return d * (x - y) || a.n.localeCompare(b.n, AR ? "ar" : undefined);
+        return d * (x - y) || a.n.localeCompare(b.n, LOC);
       });
       $("count").textContent = T.count(list.length, state.cont === "All" ? "" : contName(state.cont), q ? state.q.trim() : "");
       $("tbody").innerHTML = list.length ? list.map(function (c) {
@@ -654,7 +733,7 @@
         function move(e) {
           var p = e.target; if (p.tagName !== "path") { tip.hidden = true; return; }
           var c = p._c, r = box.getBoundingClientRect();
-          tip.innerHTML = c ? "<b>" + esc(c.n) + "</b> " + fmt(c.L) + "% <span class=\"muted\">(" + c.per + ")</span>" : (AR ? "" : esc(p._name) + " ") + '<span class="muted">' + T.noData + "</span>";
+          tip.innerHTML = c ? "<b>" + esc(c.n) + "</b> " + fmt(c.L) + "% <span class=\"muted\">(" + c.per + ")</span>" : (AR || I ? "" : esc(p._name) + " ") + '<span class="muted">' + T.noData + "</span>";
           tip.hidden = false;
           var x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
           if (x + tip.offsetWidth > r.width - 4) x = e.clientX - r.left - tip.offsetWidth - 14;
@@ -665,7 +744,7 @@
         svg.addEventListener("click", function (e) { var c = e.target._c; if (c) location.hash = c.code; });
         $("maplegend").innerHTML = '<span class="ttl">' + T.legend + "</span>" +
           BIN_LABELS.map(function (l, i) { return '<span><i style="background:var(--m' + i + ')"></i>' + l + "</span>"; }).join("") +
-          '<span><i class="hatch" style="border:1px solid var(--nodata)"></i>' + (AR ? T.noData : "No data") + "</span>";
+          '<span><i class="hatch" style="border:1px solid var(--nodata)"></i>' + (AR || I ? T.noData : "No data") + "</span>";
         $("map").hidden = false;
         mapReady = true;
         mapDim();
@@ -789,7 +868,7 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            rtl: AR, textDirection: AR ? "rtl" : "ltr",
+            rtl: RTL, textDirection: RTL ? "rtl" : "ltr",
             backgroundColor: css("--card"), titleColor: css("--heading"), bodyColor: fg, borderColor: rule, borderWidth: 1,
             padding: 10, boxPadding: 4, usePointStyle: true,
             callbacks: {
@@ -957,7 +1036,7 @@
       // Canvas text does not wait for web fonts, so give Montserrat a moment before the first chart.
       var font = document.fonts && document.fonts.load ? Promise.race([document.fonts.load("500 11px Montserrat"), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {}) : Promise.resolve();
       var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-      Promise.all([get("/inflation-rate/data.json"), font, AR ? get("/inflation-rate/names-ar.json") : null]).then(function (v) { D = v[0]; NAMES = v[2]; init(); })
+      Promise.all([get("/inflation-rate/data.json"), font, AR ? get("/inflation-rate/names-ar.json") : null]).then(function (v) { D = v[0]; NAMES = v[2] || (I && I.names); init(); })
         .catch(function () { $("tbody").innerHTML = '<tr><td colspan="7" class="muted">' + T.loadErr + "</td></tr>"; });
     });
   })();

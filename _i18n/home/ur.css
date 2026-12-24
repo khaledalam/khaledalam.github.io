@@ -2,3 +2,4 @@
     .bio, .tldr, .spotlight span.desc { line-height: 2.2; }
     html[dir="rtl"] [lang="en"] { line-height: 1.6; }
     h1, h2, h3, .xp .t, .xp .d { line-height: 2 !important; }
+    .lede { line-height: 2.1; }

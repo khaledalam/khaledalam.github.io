@@ -1,0 +1,11 @@
+title	Резюме — Khaled Alam
+desc	Резюме Khaled Alam, специалиста по разработке ПО в Дубае: ведущий full-stack инженер и контрибьютор ядра PHP, автор RFC, вошедшего в PHP 8.6.
+ogdesc	Ведущий full-stack инженер и контрибьютор ядра PHP, автор RFC, вошедшего в PHP 8.6.
+ogalt	Khaled Alam — специалист по разработке ПО
+h1	Резюме
+line	Ведущий full-stack инженер · Контрибьютор ядра PHP · Обновлено в сентябре 2026 · Резюме на английском языке
+download	Скачать PDF
+email	Написать мне
+frame	Резюме Khaled Alam (PDF, на английском)
+p1	Резюме Khaled Alam, страница 1
+p2	Резюме Khaled Alam, страница 2

@@ -1,0 +1,102 @@
+cont	All|Africa|Asia|Europe|America|Australia
+contAus	Australia & Oceania
+below0	Below 0
+mon	Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec
+period	{0} {1}
+quarter	Q{0} {1}
+avgOf	{0} avg
+worldY	World, {0}
+worldF	World, {0} forecast
+imfWorld	IMF world aggregate
+imfProj	IMF projection
+median	Median country, {0}
+reporting	{0} countries reporting
+dd	Double-digit inflation, {0}
+nCountries	{0} countries
+highest	Highest: {0} {1}
+cols	Country|Last, %|Previous, %|Reference|5-yr avg, %|Trend, annual
+fcCol	{0} IMF forecast, %
+trend	Trend {0}–{1}, from {2}% to {3}%
+up	up
+down	down
+same	unchanged
+noMatch	No countries match.
+noData	no data
+legend	Latest inflation, %
+allCountries	← All countries
+rateOf	{0} inflation rate
+annualCpi	Annual average CPI inflation, {0}–{1}
+latest	Latest ({0})
+yoy	Year-on-year
+annualImf	Annual average · IMF WEO
+previous	Previous ({0})
+annualAvg	{0} annual average: {1}
+change	Change
+pp	pp
+vs	vs {0}
+fcNote	{0} IMF forecast {1}
+nYearAvg	{0}-year average
+peak	All-time peak
+lowest	Lowest
+inYear	in {0}
+vol	Volatility
+sd	standard deviation, {0}–{1}
+ddYears	Double-digit years
+ofYears	of {0} years with data
+lastMonths	Latest {0} months, year-on-year
+lastQuarters	Latest {0} quarters, year-on-year
+moAria	Line chart of {0} recent year-on-year inflation.
+moCapMonth	Consumer prices compared with the same month a year earlier, %. Source: {0}.
+moCapQuarter	Consumer prices compared with the same quarter a year earlier, %. Source: {0}.
+history	Inflation history, {0}–{1}
+actual	Actual
+estProj	IMF estimate / projection ({0}+)
+histAria	Line chart of {0} annual inflation by year. Values are in the year-by-year table below.
+histCap	Annual average consumer price inflation, %.
+logNote	Logarithmic scale, so each gridline is ten times the one below.
+wbNote	{0}: World Bank; other years: IMF WEO.
+imfOnly	IMF WEO.
+gapNote	Neither source has a figure for {0}, so the line is broken there.
+cmpTitle	Compared with {0} and the world
+world	World
+cmpAria	Line chart comparing {0} with {1} and the world average.
+cmpCap	IMF regional and world aggregates, 1980–{0}. Dashed: projections.
+decTitle	Average inflation by decade
+decAria	Bar chart of average inflation per decade for {0}.
+decCap	Mean of the years with data in each decade, actual years only. The {0}s are incomplete.
+decLabel	{0}s
+macTitle	Inflation vs real GDP growth
+macTitleU	Inflation vs real GDP growth and unemployment
+infl	Inflation
+gdp	Real GDP growth
+lurRate	Unemployment rate
+lur	Unemployment
+macAria	Line chart of inflation and real GDP growth for {0}.
+macCap	All in percent, IMF WEO, 1980–{0}. Dashed: projections.
+macNoU	The IMF publishes no unemployment series for this country.
+calc	Purchasing-power calculator
+amount	Amount
+inY	In year
+worthIn	Worth in
+yby	Year-by-year data
+ybyCap	{0} annual data, percent
+year	Year
+gdpShort	GDP growth
+proj	(proj.)
+pageTitle	{0} Inflation Rate, {1}–{2} — Khaled Alam
+listTitle	Inflation Rate by Country, 1960–2031 — Khaled Alam
+tipProj	(IMF projection)
+decTip	Average: {0}% ({1} yrs)
+avg	Average
+enterAmt	Enter an amount.
+twoYears	Pick two different years.
+noFig	No inflation figure for {0}, so this period can't be calculated.
+usesProj	This uses IMF projections for {0}.
+calcOut	{0} units in {1} had the same purchasing power as <b>{2}</b> units in {3}.
+calcUp	Prices rose {0} between {1} and {2} ({3}×), compounding each year's average inflation.
+calcDown	Prices fell {0} between {1} and {2} ({3}×), compounding each year's average inflation.
+meta	Source: IMF WEO / World Bank · Last updated {0}
+src	Source: <a1>IMF {0}</a> (inflation, GDP growth, unemployment, regional aggregates) and <a2>World Bank</a> (data updated {1}); latest figures from {2}. Last updated {3}. <a3>Download the data (JSON)</a>.
+loadErr	Could not load the data. Please reload the page.
+regions	World|North Africa|Sub-Saharan Africa|Africa|Middle East|Central Asia and the Caucasus|Asia and Pacific|Europe|Western Hemisphere|Australia and New Zealand|Pacific Islands
+income	High income|Upper middle income|Lower middle income|Low income

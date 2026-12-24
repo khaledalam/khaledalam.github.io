@@ -16,6 +16,13 @@
     "https://blog.khaledalam.net/php-8-6-object-property-writes-on-constants/": "https://blog.khaledalam.net/ar/php-8-6-object-property-writes-on-constants/",
     "https://blog.khaledalam.net/semantic-search-from-scratch/": "https://blog.khaledalam.net/ar/semantic-search-from-scratch/"
   },
+  "translated": ["", "cv/", "inflation-rate/"],
+  "translatedPages": [
+    { "src": "index.html", "sub": "", "dir": "home" },
+    { "src": "cv/index.html", "sub": "cv/", "dir": "cv" },
+    { "src": "inflation-rate/index.html", "sub": "inflation-rate/", "dir": "inflation",
+      "regions": ["WEOWORLD", "NAQ", "SSQ", "AFQ", "MEQ", "CAQ", "APQ", "EUQ", "WHQ", "AZQ", "PIQ"] }
+  ],
   "allow": [
     "Codeforces",
     "Green",
@@ -140,7 +147,8 @@
       "en": "/cv/",
       "ar": "/ar/cv/",
       "strings": "_i18n/ar/cv.txt",
-      "css": "_i18n/ar/cv.css"
+      "css": "_i18n/ar/cv.css",
+      "menu": true
     },
     {
       "src": "inflation-rate/index.html",
@@ -148,7 +156,8 @@
       "en": "/inflation-rate/",
       "ar": "/ar/inflation-rate/",
       "strings": "_i18n/ar/inflation.txt",
-      "css": "_i18n/ar/inflation.css"
+      "css": "_i18n/ar/inflation.css",
+      "menu": true
     }
   ]
 }

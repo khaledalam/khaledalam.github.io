@@ -1,0 +1,11 @@
+title	简历 — Khaled Alam
+desc	Khaled Alam 的简历，常驻迪拜的软件专家：首席全栈工程师、PHP 核心贡献者，PHP 8.6 一项 RFC 的作者。
+ogdesc	首席全栈工程师、PHP 核心贡献者，PHP 8.6 一项 RFC 的作者。
+ogalt	Khaled Alam — 软件专家
+h1	简历
+line	首席全栈工程师 · PHP 核心贡献者 · 更新于 2026 年 9 月 · 简历为英文版
+download	下载 PDF
+email	给我发邮件
+frame	Khaled Alam 简历（PDF，英文）
+p1	Khaled Alam 简历，第 1 页
+p2	Khaled Alam 简历，第 2 页
