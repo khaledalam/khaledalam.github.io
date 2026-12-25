@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addToSitemap } from '../_books/build.mjs';
-import { buildTranslated, inflationHead, parseKeys, withLanguages, withoutMenu } from './home.mjs';
+import { buildTranslated, inflationHead, parseKeys, withLanguages, withoutMenu, postList } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -149,7 +149,9 @@ export function buildPage(cfg, page) {
   for (const [line, words] of left) errors.push(`untranslated in ${page.out}: ${words.join(', ')}  ←  "${line}"`);
   // The language menu goes in last: its names are not Arabic, and its links must not be remapped.
   if (page.menu) html = withLanguages(html, JSON.parse(read('_i18n/languages.json')), site, 'ar', page.en.slice(1));
-  return { html, errors };
+  const list = postList(html, 'ar', 'ar', JSON.parse(read('_i18n/home/posts.json')));
+  errors.push(...list.errors);
+  return { html: list.html, errors };
 }
 
 export function build({ write = true, only } = {}) {
@@ -175,7 +177,7 @@ export function build({ write = true, only } = {}) {
           head = h.head;
           errors.push(...h.errors);
         }
-        const r = buildTranslated({ page, english, keys, strings, lang, langs, cfg, head, css: rtl + opt(`_i18n/home/${lang}.css`) });
+        const r = buildTranslated({ page, english, keys, strings, lang, langs, cfg, titles: JSON.parse(read('_i18n/home/posts.json')), head, css: rtl + opt(`_i18n/home/${lang}.css`) });
         errors.push(...r.errors);
         out[langs[lang].path.slice(1) + page.sub + 'index.html'] = r.html;
         urls.push({ loc: cfg.site + langs[lang].path + page.sub, priority: page.sub ? '0.7' : '0.9' });

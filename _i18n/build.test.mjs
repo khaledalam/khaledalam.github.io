@@ -55,6 +55,20 @@ test('every page exists in every language, and all versions point at each other'
   }
 });
 
+test('translated homepages link to the blog in their own language', () => {
+  const langs = JSON.parse(readFileSync(new URL('_i18n/languages.json', root), 'utf8'));
+  for (const [lang, L] of Object.entries(langs)) {
+    if (lang === 'en') continue;
+    const html = readFileSync(new URL('.' + L.path + 'index.html', root), 'utf8');
+    const links = [...html.matchAll(/(?:href|data-feed)="https:\/\/blog\.khaledalam\.net([^"]*)"/g)].map((m) => m[1]);
+    assert.ok(links.length > 10, lang);
+    for (const l of links) assert.ok(l.startsWith(`/${lang}/`), `${lang}: ${l}`);
+    const list = html.match(/<ul class="posts"[\s\S]*?<\/ul>/)[0];
+    assert.equal(list.match(/<li>/g).length, 5, lang);
+    assert.ok(!list.includes('undefined') && !list.includes('lang="en"'), lang);
+  }
+});
+
 test('the inflation page has every country name in every language', () => {
   const langs = JSON.parse(readFileSync(new URL('_i18n/languages.json', root), 'utf8'));
   const codes = Object.keys(JSON.parse(readFileSync(new URL('inflation-rate/data.json', root), 'utf8')).countries);

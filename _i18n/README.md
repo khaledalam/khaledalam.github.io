@@ -15,6 +15,8 @@ same command (`home.mjs`; the list of pages is `translatedPages` in `pages.json`
 - `languages.json`: the list of languages. It also drives the language menu and the hreflang tags.
 - `<page>/keys.txt` (`home`, `cv`, `inflation`): each text on the English page, marked with `⟦ ⟧`, and its key.
 - `<page>/<lang>.txt`: the translation of each key.
+- `home/posts.json`: titles of the five posts in the homepage's static list, per language (Arabic too). Changing that list in
+  `index.html` needs the new titles here. Links to the blog are pointed at `/<lang>/` by the build.
 - `inflation/en.txt`: reference for the strings the inflation page's script uses (`{0}` `{1}` are slots, `|` separates lists).
   Country names come from Unicode data through `inflation/iso.json`; `inflation/overrides.json` changes single names.
 

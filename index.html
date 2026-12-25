@@ -618,7 +618,7 @@
         a.href = it.querySelector('link').textContent;
         a.textContent = it.querySelector('title').textContent;
         t.dateTime = d.toISOString().slice(0, 10);
-        t.textContent = d.toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-u-nu-latn' : 'en-US', { month: 'short', year: 'numeric' });
+        t.textContent = d.toLocaleDateString(({ ar: 'ar-u-nu-latn', en: 'en-US' })[document.documentElement.lang] || document.documentElement.lang, { month: 'short', year: 'numeric' });
         li.append(a, t);
         return li;
       }));

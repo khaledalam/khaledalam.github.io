@@ -41,7 +41,25 @@ export function withLanguages(html, langs, site, current, sub = '') {
 }
 export const withoutMenu = (html) => html.replace(MENU, '<!-- languages --><!-- /languages -->');
 
-export function buildTranslated({ page, english, keys, strings, lang, langs, cfg, css, head = '' }) {
+const BLOG = 'https://blog.khaledalam.net/';
+
+// The blog has every post in every language at /<lang>/<slug>/: link there, never to the English post.
+export const blogLinks = (body, lang) => body.replace(/href="https:\/\/blog\.khaledalam\.net\/?((?:[a-z0-9-]+\/)?)"/g, (_, slug) => `href="${BLOG}${lang}/${slug}"`);
+
+// The post list: translated titles (posts.json), local dates and the feed of this language.
+export function postList(html, lang, tag, titles) {
+  const errors = [];
+  const out = html.replace(/<ul class="posts"[^>]*>([\s\S]*?)<\/ul>/, (_, items) => `<ul class="posts" data-feed="${BLOG}${lang}/feed.xml">` +
+    items.replace(/<li><a href="[^"]*\/([a-z0-9-]+)\/">[\s\S]*?<\/a><time datetime="([^"]*)">[^<]*<\/time>/g, (_, slug, date) => {
+      const title = titles[slug]?.[lang];
+      if (!title) errors.push(`${lang}: _i18n/home/posts.json has no title for ${slug}`);
+      const when = new Date(date).toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : tag, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+      return `<li><a href="${BLOG}${lang}/${slug}/">${String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a><time datetime="${date}">${when}</time>`;
+    }) + '</ul>');
+  return { html: out, errors };
+}
+
+export function buildTranslated({ page, english, keys, strings, lang, langs, cfg, css, titles, head = '' }) {
   const sub = page.sub;
   const L = langs[lang];
   const errors = [];
@@ -65,10 +83,7 @@ export function buildTranslated({ page, english, keys, strings, lang, langs, cfg
     html = html.split(en).join(f.replace(/⟦[\s\S]*⟧/, () => t));
     blank = blank.split(en).join(f.replace(/⟦[\s\S]*⟧/, ' '));
   }
-  // The post list links to English posts, so it stays English and says so.
-  const posts = /<ul class="posts" data-feed=/;
-  if (!sub && !posts.test(html)) errors.push('index.html has no post list');
-  html = html.replace(posts, `<ul class="posts" lang="en" dir="ltr" data-feed=`);
+  if (!sub && !html.includes('<ul class="posts" data-feed=')) errors.push('index.html has no post list');
   blank = blank.replace(/<ul class="posts"[\s\S]*?<\/ul>/, ' ');
   for (const [line, words] of untranslated(blank, cfg.allow)) errors.push(`${page.src} has text without a key: ${words.join(', ')}  ←  "${line}"`);
 
@@ -87,7 +102,9 @@ export function buildTranslated({ page, english, keys, strings, lang, langs, cfg
   let body = html.slice(at);
   for (const to of cfg.translated) for (const from of [`/${to}`, `${cfg.site}/${to}`]) body = body.split(`href="${from}"`).join(`href="${L.path}${to}"`);
   if (L.dir === 'rtl') body = body.replace('>← Khaled Alam</a>', '>→ Khaled Alam</a>');
-  html = html.slice(0, at) + body;
+  const list = postList(blogLinks(body, lang), lang, L.tag, titles);
+  errors.push(...list.errors);
+  html = html.slice(0, at) + list.html;
   if (head) html = html.replace('</head>', () => head + '</head>');
   const font = L.font && `https://fonts.googleapis.com/css2?family=${L.font}&display=swap`;
   const fontTags = font ? `  <link rel="preload" as="style" href="${font}" onload="this.onload=null;this.rel='stylesheet'" />\n  <noscript><link rel="stylesheet" href="${font}" /></noscript>\n` : '';

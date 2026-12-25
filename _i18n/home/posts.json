@@ -1,0 +1,62 @@
+{
+  "mini-command-free-online-rts-browser-game": {
+    "zh": "Mini Command：浏览器里的免费在线即时战略游戏（以及我是怎么做的）",
+    "hi": "Mini Command: आपके ब्राउज़र में मुफ़्त ऑनलाइन RTS गेम (और मैंने इसे कैसे बनाया)",
+    "es": "Mini Command: un juego RTS online gratis en tu navegador (y cómo lo hice)",
+    "ar": "Mini Command: لعبة استراتيجية مجانية في الوقت الحقيقي داخل متصفحك (وكيف بنيتها)",
+    "fr": "Mini Command : un RTS en ligne gratuit dans votre navigateur (et comment je l’ai créé)",
+    "bn": "Mini Command: আপনার ব্রাউজারে ফ্রি অনলাইন RTS গেম (আর আমি যেভাবে বানালাম)",
+    "pt": "Mini Command: um jogo RTS online grátis no navegador (e como eu o criei)",
+    "id": "Mini Command: Game RTS Online Gratis di Browser (dan Cara Saya Membuatnya)",
+    "ur": "Mini Command: آپ کے براؤزر میں مفت آن لائن RTS گیم (اور میں نے اسے کیسے بنایا)",
+    "ru": "Mini Command: бесплатная онлайн-RTS в браузере (и как я её сделал)"
+  },
+  "php-8-6-object-property-writes-on-constants": {
+    "zh": "RFC 已合并进 PHP 核心：写入常量中对象的属性（PHP 8.6）",
+    "hi": "RFC PHP कोर में शामिल: स्थिरांकों में रखे ऑब्जेक्ट की प्रॉपर्टी में लिखना (PHP 8.6)",
+    "es": "RFC integrado en el núcleo de PHP: escribir propiedades de objetos en constantes (PHP 8.6)",
+    "ar": "دمج مقترح RFC في نواة PHP: الكتابة في خصائص الكائنات المخزّنة في الثوابت (PHP 8.6)",
+    "fr": "RFC intégrée au cœur de PHP : écrire dans les propriétés d’objets en constante (PHP 8.6)",
+    "bn": "RFC যুক্ত হলো PHP কোরে: ধ্রুবকে রাখা অবজেক্টের প্রপার্টিতে লেখা (PHP 8.6)",
+    "pt": "RFC integrada ao núcleo do PHP: escrita em propriedades de objetos em constantes (PHP 8.6)",
+    "id": "RFC Digabungkan ke Inti PHP: Menulis Properti Objek pada Konstanta (PHP 8.6)",
+    "ur": "RFC پی ایچ پی کور میں شامل: کانسٹنٹس میں رکھے آبجیکٹ کی پراپرٹی میں لکھنا (PHP 8.6)",
+    "ru": "RFC принят в ядро PHP: запись в свойства объектов, хранящихся в константах (PHP 8.6)"
+  },
+  "contributing-to-php-core": {
+    "zh": "为 PHP 核心做贡献：修复 Reflection 的 NAN bug",
+    "hi": "PHP कोर में योगदान: Reflection का NAN बग ठीक करना",
+    "es": "Contribuir al núcleo de PHP: corregir un error de Reflection con NAN",
+    "ar": "المساهمة في نواة PHP: إصلاح خطأ NAN في Reflection",
+    "fr": "Contribuer au cœur de PHP : corriger un bug NAN de Reflection",
+    "bn": "PHP কোরে অবদান: Reflection-এর একটি NAN বাগ সারানো",
+    "pt": "Contribuindo para o núcleo do PHP: corrigindo um bug de NAN na Reflection",
+    "id": "Berkontribusi ke Inti PHP: Memperbaiki Bug NAN di Reflection",
+    "ur": "PHP کور میں شراکت: Reflection کا NAN بگ ٹھیک کرنا",
+    "ru": "Вклад в ядро PHP: исправляем ошибку Reflection с NAN"
+  },
+  "avatoon-3d-talking-avatar-lip-sync-react": {
+    "zh": "Avatoon：React 中会说话、口型同步的 3D 虚拟形象",
+    "hi": "Avatoon: React में होंठों के तालमेल वाला बोलता 3D अवतार",
+    "es": "Avatoon: avatar 3D que habla con sincronización labial en React",
+    "ar": "Avatoon: شخصية ثلاثية الأبعاد ناطقة بمزامنة الشفاه في React",
+    "fr": "Avatoon : un avatar 3D parlant avec synchronisation labiale dans React",
+    "bn": "Avatoon: React-এ ঠোঁট মেলানো কথা বলা 3D অবতার",
+    "pt": "Avatoon: avatar 3D falante com sincronia labial no React",
+    "id": "Avatoon: Avatar 3D Berbicara dengan Sinkronisasi Bibir di React",
+    "ur": "Avatoon: React میں ہونٹوں کی ہم آہنگی والا بولتا 3D اوتار",
+    "ru": "Avatoon: говорящий 3D-аватар с синхронизацией губ в React"
+  },
+  "semantic-search-from-scratch": {
+    "zh": "从零实现语义搜索：构建理解含义的搜索",
+    "hi": "शुरू से सिमैंटिक सर्च: ऐसी खोज बनाएँ जो मतलब समझे",
+    "es": "Búsqueda semántica desde cero: crea un buscador que entiende el significado",
+    "ar": "البحث الدلالي من الصفر: ابنِ بحثاً يفهم المعنى",
+    "fr": "Recherche sémantique à partir de zéro : créer une recherche qui comprend le sens",
+    "bn": "শূন্য থেকে সিমান্টিক সার্চ: অর্থ বোঝে এমন সার্চ তৈরি",
+    "pt": "Busca semântica do zero: crie uma busca que entende o significado",
+    "id": "Pencarian Semantik dari Nol: Buat Pencarian yang Memahami Makna",
+    "ur": "شروع سے سیمینٹک سرچ: ایسی تلاش بنائیں جو مطلب سمجھے",
+    "ru": "Семантический поиск с нуля: поиск, который понимает смысл"
+  }
+}
