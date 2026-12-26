@@ -119,7 +119,28 @@ const jsonLd = (obj) =>
 
 // An edition can override the book's cover and social image (the English edition has its own cover).
 export const coverFor = (b, lang) => ({ ...b.coverImage, ...(b.editions?.[lang]?.coverImage || {}) });
-export const ogFor = (b, lang) => ({ ...b.ogImage, ...(b.editions?.[lang]?.ogImage || {}) });
+export const ogFor = (b, lang) => ({
+  ...b.ogImage,
+  ...(b.editions?.[lang]?.ogImage || {}),
+  ...(b.draft && b.draftOgImage ? { src: b.draftOgImage[lang] || b.draftOgImage.en } : {}),
+});
+
+// While a book is a draft its cover, length and format are not confirmed, so the pages show placeholders.
+const coverAlt = (b, lang, t) =>
+  b.draft ? `${lang === 'ar' ? b.titleAr : b.titleEn || b.titleAr}: ${t.coverSoon}` : b.coverImage.alt[lang] || b.coverImage.alt.en;
+
+const coverPlaceholder = (title, t, attrs = '') => `<div class="cover-soon"${attrs}>
+            <span class="cs-title">${esc(title)}</span>
+            <span class="cs-note">${esc(t.coverSoon)}</span>
+          </div>`;
+
+const COVER_SOON_CSS = `
+    .cover-soon { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 148 / 210; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 12%; text-align: center; background: var(--paper); color: var(--forest); border-radius: 2px;
+      box-shadow: 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+    .cover-soon::before { content: ""; position: absolute; inset: 5%; border: 1px dashed var(--gold); border-radius: 2px; }
+    .cs-title { font-family: var(--display); font-weight: 700; font-size: 1.6rem; font-size: 12cqi; line-height: 1.4; }
+    .cs-note { margin-top: 1.1em; padding-top: 1.1em; border-top: 1px solid var(--gold); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--gold-text); }`;
 
 // ---------- /books ----------
 
@@ -169,8 +190,9 @@ ${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWor
       const details = [
         [t.detailRelease, `<time datetime="${esc(b.publicationDate)}">${published ? '' : esc(t.expected) + ' '}${esc(date)}</time>`],
         [t.detailLanguage, esc(langs)],
-        ...(b.format ? [[t.detailFormat, esc(t.formatNames[b.format] || b.format)]] : []),
-        ...(b.pages ? [[t.detailPages, esc(t.pagesUnit.replace('{n}', b.pages))]] : []),
+        ...(b.draft ? [[t.detailFormat, esc(t.toBeAnnounced)], [t.detailPages, esc(t.toBeAnnounced)]] : []),
+        ...(!b.draft && b.format ? [[t.detailFormat, esc(t.formatNames[b.format] || b.format)]] : []),
+        ...(!b.draft && b.pages ? [[t.detailPages, esc(t.pagesUnit.replace('{n}', b.pages))]] : []),
       ]
         .map(([k, v]) => `              <div><dt>${esc(k)}</dt><dd>${v}</dd></div>`)
         .join('\n');
@@ -182,7 +204,9 @@ ${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWor
           : [t.ctaMore, href];
       return `      <li class="book">
         <a class="cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">
-          <img src="${esc(c.srcSmall || c.src)}" alt="" width="${c.width}" height="${c.height}"${i > 0 ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" />
+          ${b.draft
+            ? coverPlaceholder(ed?.title || (isAr ? b.titleAr : b.titleEn || b.titleAr), t, isAr ? '' : ' lang="en" dir="ltr"').replace('<span class="cs-note">', `<span class="cs-note" lang="${LANGUAGES[lang].tag}" dir="${t.dir}">`)
+            : `<img src="${esc(c.srcSmall || c.src)}" alt="" width="${c.width}" height="${c.height}"${i > 0 ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" />`}
         </a>
         <div class="meta">
           <p class="status"><span class="pill${published ? ' live' : ''}">${esc(status)}</span></p>
@@ -235,11 +259,11 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
         name: b.titleAr,
         ...(b.titleEn ? { alternateName: b.titleEn } : {}),
         url: site + b.landingPageUrl,
-        image: site + b.coverImage.src,
+        ...(b.draft ? {} : { image: site + b.coverImage.src }),
         author: { '@id': `${site}/#person` },
         inLanguage: b.availableLanguages,
-        ...(b.format === 'pdf' ? { bookFormat: 'https://schema.org/EBook' } : {}),
-        ...(b.pages ? { numberOfPages: b.pages } : {}),
+        ...(!b.draft && b.format === 'pdf' ? { bookFormat: 'https://schema.org/EBook' } : {}),
+        ...(!b.draft && b.pages ? { numberOfPages: b.pages } : {}),
         ...(b.status === 'published' ? { datePublished: b.publicationDate } : {}),
       })),
     ],
@@ -274,7 +298,7 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
     locale: t.ogLocale,
     altLocales: LIBRARY_LANGS.filter((l) => l !== lang).map((l) => i18n[l].ogLocale),
     image: first ? ogFor(first, lang) : { src: '/og.png', width: 1200, height: 630 },
-    imageAlt: first ? first.coverImage.alt[lang] || first.coverImage.alt.en : t.home,
+    imageAlt: first ? coverAlt(first, lang, t) : t.home,
   })}
   ${alternates}
   ${jsonLd(ld)}
@@ -328,6 +352,7 @@ ${lang === 'ur' ? '    h1, .book h2, .intro, .meta p, .author p, .author h2 { li
     .cover img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--forest-deep); transition: transform .3s ease;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 50px -18px rgba(0, 0, 0, .7), 0 10px 18px -10px rgba(0, 0, 0, .5); }
     .cover:hover img { transform: translateY(-4px); }
+    .cover { text-decoration: none; }${data.books.some((b) => b.draft) ? COVER_SOON_CSS : ''}
     .meta { width: 100%; max-width: 34rem; }
     .meta p { margin: 0; }
     .pill { display: inline-block; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 25px; font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
@@ -459,7 +484,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
         name: book.titleAr,
         ...(book.titleEn ? { alternateName: book.titleEn } : {}),
         url: site + book.landingPageUrl,
-        image: site + book.coverImage.src,
+        ...(book.draft ? {} : { image: site + book.coverImage.src }),
         author: { '@id': `${site}/#person` },
         inLanguage: book.availableLanguages,
         ...(book.status === 'published' ? { datePublished: book.publicationDate } : {}),
@@ -566,14 +591,13 @@ ${alternates}  ${socialMeta({
     locale: t.ogLocale,
     altLocales: editions.filter(([l]) => l !== lang).map(([l]) => i18n[l].ogLocale),
     image: ogFor(book, lang),
-    imageAlt: c.alt[lang] || c.alt.en,
+    imageAlt: coverAlt(book, lang, t),
     type: 'book',
   })}
   <meta property="book:author" content="${site}/" />
   ${jsonLd(ld)}
 
-  <link rel="preload" as="image" href="${esc(c.srcSmall)}" imagesrcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" imagesizes="(min-width: 900px) 380px, 62vw" fetchpriority="high" />
-  ${fontLinks(fonts)}
+${book.draft ? '' : `  <link rel="preload" as="image" href="${esc(c.srcSmall)}" imagesrcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" imagesizes="(min-width: 900px) 380px, 62vw" fetchpriority="high" />\n`}  ${fontLinks(fonts)}
   <style>
     :root {
       --forest: #1f3b2f; --forest-deep: #162a21; --ivory: #f6f1e4; --paper: #fbf8f0; --gold: #b39459; --gold-text: #7a6230;
@@ -601,6 +625,7 @@ ${alternates}  ${socialMeta({
     .cover { margin: 28px 0 0; width: min(62vw, 280px); }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: ${c.width} / ${c.height}; background: var(--forest-deep); border-radius: 2px;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+${book.draft ? COVER_SOON_CSS + '\n    .draft-note { margin: 18px 0 0; font-size: .95rem; line-height: 1.8; color: var(--muted); }' : ''}
 
     /* The words side. */
     .content { display: flex; flex-direction: column; padding: 48px 24px 32px; }
@@ -665,8 +690,10 @@ ${ANALYTICS}
         <span class="crumbs-end">${otherEditions}<a class="home" href="${t.homePath}">${esc(t.home)}</a></span>
       </nav>
       <figure class="cover">
-        <img src="${esc(c.srcSmall)}" srcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" sizes="(min-width: 900px) 380px, 62vw"
-          width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang] || c.alt.en)}" fetchpriority="high" decoding="async" />
+        ${book.draft
+          ? coverPlaceholder(ed.title, t, ` role="img" aria-label="${esc(coverAlt(book, lang, t))}"`)
+          : `<img src="${esc(c.srcSmall)}" srcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" sizes="(min-width: 900px) 380px, 62vw"
+          width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang] || c.alt.en)}" fetchpriority="high" decoding="async" />`}
       </figure>
     </div>
 
@@ -675,7 +702,7 @@ ${ANALYTICS}
         <p class="announce">${esc(announce)}</p>
         <h1>${esc(ed.title)}</h1>
 ${ed.subtitle ? `        <p class="subtitle">${esc(ed.subtitle)}</p>\n` : ''}        <span class="rule" aria-hidden="true"></span>
-${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${buy}${signup}${video}
+${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${book.draft && t.draftNote ? `        <p class="draft-note">${esc(t.draftNote)}</p>\n` : ''}${buy}${signup}${video}
       </div>
       <footer class="foot">
         <a href="${t.homePath}">© ${esc(t.home)}</a>

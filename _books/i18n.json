@@ -57,7 +57,10 @@
     "aboutText": "خالد علام مختص في البرمجيات ومساهم في تطوير لغة PHP، بخبرة تزيد على عشر سنوات في بناء المنتجات الرقمية.",
     "aboutMore": "المزيد عن خالد",
     "follow": "تابع لتصلك الإصدارات الجديدة",
-    "videoHeading": "رسالة من المؤلف"
+    "videoHeading": "رسالة من المؤلف",
+    "coverSoon": "الغلاف قريباً",
+    "toBeAnnounced": "يُعلن لاحقاً",
+    "draftNote": "الغلاف وعدد الصفحات والصيغة قيد المراجعة، وسنعلنها قريباً."
   },
   "en": {
     "dir": "ltr",
@@ -113,7 +116,10 @@
     "aboutText": "Khaled Alam is a software specialist and PHP core contributor with more than ten years of experience building digital products.",
     "aboutMore": "More about Khaled",
     "follow": "Follow for new releases",
-    "videoHeading": "A word from the author"
+    "videoHeading": "A word from the author",
+    "coverSoon": "Cover coming soon",
+    "toBeAnnounced": "To be announced",
+    "draftNote": "The cover, length and format are still being finalized and will be announced soon."
   },
   "es": {
     "dir": "ltr",
@@ -152,7 +158,9 @@
     },
     "formatNames": {
       "pdf": "Libro electrónico PDF"
-    }
+    },
+    "coverSoon": "Portada próximamente",
+    "toBeAnnounced": "Por anunciar"
   },
   "fr": {
     "dir": "ltr",
@@ -191,7 +199,9 @@
     },
     "formatNames": {
       "pdf": "Livre numérique PDF"
-    }
+    },
+    "coverSoon": "Couverture à venir",
+    "toBeAnnounced": "À annoncer"
   },
   "pt": {
     "dir": "ltr",
@@ -230,7 +240,9 @@
     },
     "formatNames": {
       "pdf": "E-book em PDF"
-    }
+    },
+    "coverSoon": "Capa em breve",
+    "toBeAnnounced": "A anunciar"
   },
   "id": {
     "dir": "ltr",
@@ -269,7 +281,9 @@
     },
     "formatNames": {
       "pdf": "Buku elektronik PDF"
-    }
+    },
+    "coverSoon": "Sampul segera hadir",
+    "toBeAnnounced": "Akan diumumkan"
   },
   "ru": {
     "dir": "ltr",
@@ -308,7 +322,9 @@
     },
     "formatNames": {
       "pdf": "Электронная книга PDF"
-    }
+    },
+    "coverSoon": "Обложка скоро появится",
+    "toBeAnnounced": "Будет объявлено позже"
   },
   "zh": {
     "dir": "ltr",
@@ -347,7 +363,9 @@
     },
     "formatNames": {
       "pdf": "PDF 电子书"
-    }
+    },
+    "coverSoon": "封面即将公布",
+    "toBeAnnounced": "待公布"
   },
   "hi": {
     "dir": "ltr",
@@ -386,7 +404,9 @@
     },
     "formatNames": {
       "pdf": "PDF ई-बुक"
-    }
+    },
+    "coverSoon": "आवरण जल्द आ रहा है",
+    "toBeAnnounced": "जल्द बताया जाएगा"
   },
   "bn": {
     "dir": "ltr",
@@ -425,7 +445,9 @@
     },
     "formatNames": {
       "pdf": "PDF ই-বুক"
-    }
+    },
+    "coverSoon": "প্রচ্ছদ শীঘ্রই আসছে",
+    "toBeAnnounced": "শীঘ্রই জানানো হবে"
   },
   "ur": {
     "dir": "rtl",
@@ -464,6 +486,8 @@
     },
     "formatNames": {
       "pdf": "PDF ای بک"
-    }
+    },
+    "coverSoon": "سرورق جلد آ رہا ہے",
+    "toBeAnnounced": "جلد اعلان کیا جائے گا"
   }
 }

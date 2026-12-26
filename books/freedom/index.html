@@ -22,16 +22,16 @@
   <meta property="og:url" content="https://khaledalam.net/books/freedom/" />
   <meta property="og:title" content="لا تكن عبداً لشيء | قريباً" />
   <meta property="og:description" content="كتاب جديد قريباً في يناير 2027." />
-  <meta property="og:image" content="https://khaledalam.net/books/freedom/og.jpg" />
+  <meta property="og:image" content="https://khaledalam.net/books/freedom/og-soon.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="غلاف كتاب «لا تكن عبداً لشيء»: مسافر وحيد تحت قوس حجري ضخم يواجه شروق الشمس فوق الجبال" />
+  <meta property="og:image:alt" content="لا تكن عبداً لشيء: الغلاف قريباً" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KhaledAlamXYZ" />
   <meta name="twitter:creator" content="@KhaledAlamXYZ" />
   <meta name="twitter:title" content="لا تكن عبداً لشيء | قريباً" />
   <meta name="twitter:description" content="كتاب جديد قريباً في يناير 2027." />
-  <meta name="twitter:image" content="https://khaledalam.net/books/freedom/og.jpg" />
+  <meta name="twitter:image" content="https://khaledalam.net/books/freedom/og-soon.jpg" />
   <meta property="book:author" content="https://khaledalam.net/" />
   <script type="application/ld+json">
 {
@@ -60,7 +60,6 @@
       "name": "لا تكن عبداً لشيء",
       "alternateName": "Do Not Be a Slave to Anything",
       "url": "https://khaledalam.net/books/freedom/",
-      "image": "https://khaledalam.net/books/freedom/cover.webp",
       "author": {
         "@id": "https://khaledalam.net/#person"
       },
@@ -110,7 +109,6 @@
 }
   </script>
 
-  <link rel="preload" as="image" href="/books/freedom/cover-560.webp" imagesrcset="/books/freedom/cover-560.webp 560w, /books/freedom/cover.webp 1000w" imagesizes="(min-width: 900px) 380px, 62vw" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -142,6 +140,14 @@
     .cover { margin: 28px 0 0; width: min(62vw, 280px); }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1419; background: var(--forest-deep); border-radius: 2px;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+
+    .cover-soon { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 148 / 210; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 12%; text-align: center; background: var(--paper); color: var(--forest); border-radius: 2px;
+      box-shadow: 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+    .cover-soon::before { content: ""; position: absolute; inset: 5%; border: 1px dashed var(--gold); border-radius: 2px; }
+    .cs-title { font-family: var(--display); font-weight: 700; font-size: 1.6rem; font-size: 12cqi; line-height: 1.4; }
+    .cs-note { margin-top: 1.1em; padding-top: 1.1em; border-top: 1px solid var(--gold); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--gold-text); }
+    .draft-note { margin: 18px 0 0; font-size: .95rem; line-height: 1.8; color: var(--muted); }
 
     /* The words side. */
     .content { display: flex; flex-direction: column; padding: 48px 24px 32px; }
@@ -216,8 +222,10 @@
         <span class="crumbs-end"><a class="edition" href="/en/books/freedom/" hreflang="en" lang="en">English</a><a class="home" href="/ar/">خالد علام</a></span>
       </nav>
       <figure class="cover">
-        <img src="/books/freedom/cover-560.webp" srcset="/books/freedom/cover-560.webp 560w, /books/freedom/cover.webp 1000w" sizes="(min-width: 900px) 380px, 62vw"
-          width="1000" height="1419" alt="غلاف كتاب «لا تكن عبداً لشيء»: مسافر وحيد تحت قوس حجري ضخم يواجه شروق الشمس فوق الجبال" fetchpriority="high" decoding="async" />
+        <div class="cover-soon" role="img" aria-label="لا تكن عبداً لشيء: الغلاف قريباً">
+            <span class="cs-title">لا تكن عبداً لشيء</span>
+            <span class="cs-note">الغلاف قريباً</span>
+          </div>
       </figure>
     </div>
 
@@ -228,6 +236,7 @@
         <p class="subtitle">لا للأشخاص، لا للأشياء، لا للأماكن</p>
         <span class="rule" aria-hidden="true"></span>
         <p class="teaser">كتاب جديد عن الحرية التي تبدأ من الداخل.</p>
+        <p class="draft-note">الغلاف وعدد الصفحات والصيغة قيد المراجعة، وسنعلنها قريباً.</p>
 
       <section class="signup" aria-labelledby="signup-heading">
         <h2 id="signup-heading">كن أول من يعرف</h2>

@@ -9,6 +9,9 @@ import {
 const data = JSON.parse(readFileSync(new URL('./books.json', import.meta.url), 'utf8'));
 const i18n = JSON.parse(readFileSync(new URL('./i18n.json', import.meta.url), 'utf8'));
 const freedom = data.books.find((b) => b.slug === 'freedom');
+// The same book once its cover, length and format are confirmed.
+const { draft, draftOgImage, ...confirmed } = { ...freedom, pages: 125 };
+const confirmedData = { ...data, books: [confirmed] };
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('books.json is valid', () => {
@@ -50,7 +53,7 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<meta name="description" content="كتاب جديد قريباً في يناير 2027." \/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/freedom\/" \/>/);
   assert.match(html, /<meta property="og:locale" content="ar_AR" \/>/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og.jpg" \/>/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og-soon.jpg" \/>/);
   assert.match(html, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
   assert.match(html, /<a class="edition" href="\/en\/books\/freedom\/" hreflang="en" lang="en">English<\/a>/);
   assert.match(html, /<a href="\/ar\/books\/">الكتب<\/a>/, 'Arabic crumbs go to the Arabic library');
@@ -63,13 +66,12 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /action="https:\/\/views.khaledalam.net\/waitlist\/subscribe"/);
   assert.match(html, /name="website" tabindex="-1"/);
   assert.match(html, /<label class="sr-only" for="waitlist-email">/);
-  assert.match(html, /width="1000" height="1419"/);
 });
 
 test('library: one card per record, from the data alone', () => {
   const html = renderLibrary(data, i18n);
   assert.equal((html.match(/<li class="book">/g) || []).length, data.books.length);
-  for (const s of ['<h1>Books by Khaled Alam</h1>', 'Arabic first, with English editions to follow.', 'Love sincerely.', 'href="/en/books/freedom/#signup-heading">Join the waitlist</a>', '80 pages', 'https://www.tiktok.com/@khaledalamspace', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/en/books/freedom/"', 'English edition planned'])
+  for (const s of ['<h1>Books by Khaled Alam</h1>', 'Arabic first, with English editions to follow.', 'Love sincerely.', 'href="/en/books/freedom/#signup-heading">Join the waitlist</a>', 'https://www.tiktok.com/@khaledalamspace', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/en/books/freedom/"', 'English edition planned'])
     assert.ok(html.includes(s), s);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/" \/>/);
   const graph = ld(html)[0]['@graph'];
@@ -140,11 +142,29 @@ test('sitemap update is idempotent', () => {
 });
 
 test('English pages show the English cover; Arabic pages the Arabic one', () => {
-  assert.ok(renderLanding(data, i18n, freedom, 'en', 'v').includes('src="/en/books/freedom/cover-560.webp"'));
-  assert.ok(renderLanding(data, i18n, freedom, 'en', 'v').includes('content="https://khaledalam.net/en/books/freedom/og.jpg"'));
-  assert.ok(renderLanding(data, i18n, freedom, 'ar', 'v').includes('src="/books/freedom/cover-560.webp"'));
-  assert.ok(renderLibrary(data, i18n, 'en').includes('src="/en/books/freedom/cover-560.webp"'));
-  assert.ok(renderLibrary(data, i18n, 'ar').includes('src="/books/freedom/cover-560.webp"'));
+  assert.ok(renderLanding(confirmedData, i18n, confirmed, 'en', 'v').includes('src="/en/books/freedom/cover-560.webp"'));
+  assert.ok(renderLanding(confirmedData, i18n, confirmed, 'en', 'v').includes('content="https://khaledalam.net/en/books/freedom/og.jpg"'));
+  assert.ok(renderLanding(confirmedData, i18n, confirmed, 'ar', 'v').includes('src="/books/freedom/cover-560.webp"'));
+  assert.ok(renderLibrary(confirmedData, i18n, 'en').includes('src="/en/books/freedom/cover-560.webp"'));
+  assert.ok(renderLibrary(confirmedData, i18n, 'ar').includes('src="/books/freedom/cover-560.webp"'));
+});
+
+test('a draft book shows placeholders, never the unconfirmed cover, length or format', () => {
+  const langs = Object.keys(JSON.parse(readFileSync(new URL('../_i18n/languages.json', import.meta.url), 'utf8')));
+  const d = { ...data, books: [{ ...confirmed, draft: true, draftOgImage: freedom.draftOgImage || { ar: '/a.jpg', en: '/e.jpg' } }] };
+  const pages = [...langs.map((l) => [l, renderLibrary(d, i18n, l)]), ...['ar', 'en'].map((l) => [l, renderLanding(d, i18n, d.books[0], l, 'v')])];
+  for (const [l, html] of pages) {
+    assert.ok(html.includes(`>${i18n[l].coverSoon}</span>`), `${l} cover placeholder`);
+    assert.ok(!/cover(-560)?\.webp|\/og\.jpg|numberOfPages|bookFormat|undefined/.test(html), `${l} leaks an unconfirmed detail`);
+  }
+  for (const l of langs) assert.equal(renderLibrary(d, i18n, l).split(`<dd>${i18n[l].toBeAnnounced}</dd>`).length - 1, 2, l);
+});
+
+test('a confirmed book shows its cover, length and format', () => {
+  const html = renderLibrary(confirmedData, i18n);
+  for (const s of ['125 pages', 'PDF eBook', '"numberOfPages": 125']) assert.ok(html.includes(s), s);
+  assert.ok(!html.includes('cover-soon'));
+  assert.match(renderLanding(confirmedData, i18n, confirmed, 'ar', 'v'), /width="1000" height="1419"/);
 });
 
 test('Both landing pages carry the self-hosted author video', () => {

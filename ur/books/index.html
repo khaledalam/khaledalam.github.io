@@ -28,16 +28,16 @@
   <meta property="og:url" content="https://khaledalam.net/ur/books/" />
   <meta property="og:title" content="کتابیں — Khaled Alam" />
   <meta property="og:description" content="Khaled Alam کی کتابیں، عربی اور انگریزی میں۔ جنوری 2027 میں: Do Not Be a Slave to Anything، اس آزادی کے بارے میں جو اندر سے شروع ہوتی ہے۔" />
-  <meta property="og:image" content="https://khaledalam.net/books/freedom/og.jpg" />
+  <meta property="og:image" content="https://khaledalam.net/en/books/freedom/og-soon.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="کتاب کا سرورق: پتھر کی ایک عظیم محراب کے نیچے تنہا مسافر، سامنے پہاڑوں پر طلوع ہوتا سورج" />
+  <meta property="og:image:alt" content="Do Not Be a Slave to Anything: سرورق جلد آ رہا ہے" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KhaledAlamXYZ" />
   <meta name="twitter:creator" content="@KhaledAlamXYZ" />
   <meta name="twitter:title" content="کتابیں — Khaled Alam" />
   <meta name="twitter:description" content="Khaled Alam کی کتابیں، عربی اور انگریزی میں۔ جنوری 2027 میں: Do Not Be a Slave to Anything، اس آزادی کے بارے میں جو اندر سے شروع ہوتی ہے۔" />
-  <meta name="twitter:image" content="https://khaledalam.net/books/freedom/og.jpg" />
+  <meta name="twitter:image" content="https://khaledalam.net/en/books/freedom/og-soon.jpg" />
   <!-- hreflang -->
   <link rel="alternate" hreflang="en" href="https://khaledalam.net/books/" />
   <link rel="alternate" hreflang="zh" href="https://khaledalam.net/zh/books/" />
@@ -87,15 +87,12 @@
       "name": "لا تكن عبداً لشيء",
       "alternateName": "Do Not Be a Slave to Anything",
       "url": "https://khaledalam.net/books/freedom/",
-      "image": "https://khaledalam.net/books/freedom/cover.webp",
       "author": {
         "@id": "https://khaledalam.net/#person"
       },
       "inLanguage": [
         "ar"
-      ],
-      "bookFormat": "https://schema.org/EBook",
-      "numberOfPages": 80
+      ]
     }
   ]
 }
@@ -154,6 +151,13 @@
     .cover img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--forest-deep); transition: transform .3s ease;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 50px -18px rgba(0, 0, 0, .7), 0 10px 18px -10px rgba(0, 0, 0, .5); }
     .cover:hover img { transform: translateY(-4px); }
+    .cover { text-decoration: none; }
+    .cover-soon { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 148 / 210; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 12%; text-align: center; background: var(--paper); color: var(--forest); border-radius: 2px;
+      box-shadow: 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
+    .cover-soon::before { content: ""; position: absolute; inset: 5%; border: 1px dashed var(--gold); border-radius: 2px; }
+    .cs-title { font-family: var(--display); font-weight: 700; font-size: 1.6rem; font-size: 12cqi; line-height: 1.4; }
+    .cs-note { margin-top: 1.1em; padding-top: 1.1em; border-top: 1px solid var(--gold); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--gold-text); }
     .meta { width: 100%; max-width: 34rem; }
     .meta p { margin: 0; }
     .pill { display: inline-block; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 25px; font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
@@ -249,7 +253,10 @@
       <ul class="shelf">
       <li class="book">
         <a class="cover" href="/en/books/freedom/" tabindex="-1" aria-hidden="true">
-          <img src="/books/freedom/cover-560.webp" alt="" width="1000" height="1419" fetchpriority="high" decoding="async" />
+          <div class="cover-soon" lang="en" dir="ltr">
+            <span class="cs-title">Do Not Be a Slave to Anything</span>
+            <span class="cs-note" lang="ur" dir="rtl">سرورق جلد آ رہا ہے</span>
+          </div>
         </a>
         <div class="meta">
           <p class="status"><span class="pill">جلد آ رہی ہے</span></p>
@@ -261,8 +268,8 @@
             <dl class="details">
               <div><dt>اشاعت</dt><dd><time datetime="2027-01">متوقع: جنوری 2027</time></dd></div>
               <div><dt>زبان</dt><dd>عربی · انگریزی ایڈیشن زیرِ منصوبہ</dd></div>
-              <div><dt>فارمیٹ</dt><dd>PDF ای بک</dd></div>
-              <div><dt>ضخامت</dt><dd>80 صفحات</dd></div>
+              <div><dt>فارمیٹ</dt><dd>جلد اعلان کیا جائے گا</dd></div>
+              <div><dt>ضخامت</dt><dd>جلد اعلان کیا جائے گا</dd></div>
             </dl>
             <p class="actions"><a class="btn" href="/en/books/freedom/#signup-heading">انتظار کی فہرست میں شامل ہوں</a><a class="more" href="/en/books/freedom/">کتاب کے بارے میں <span aria-hidden="true">←</span></a></p>
         </div>

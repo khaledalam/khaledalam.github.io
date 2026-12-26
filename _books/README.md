@@ -30,6 +30,13 @@ node --test _books/build.test.mjs   # checks the data and that generated pages a
    (`blog repo: counter/src/waitlist.js`) and deploy it, or signups are rejected.
 5. `node _books/build.mjs`, commit, push.
 
+## Draft books (cover, length and format not confirmed)
+
+`"draft": true` on a book replaces its cover with a "Cover coming soon" placeholder and shows
+"To be announced" for format and length on every page. When they are confirmed: replace the cover
+and `og.jpg` files, set the cover's width/height/alt and `pages` in `books.json`, delete `draft` and
+`draftOgImage`, then run `node _books/build.mjs`.
+
 ## Add the English edition of Freedom
 
 1. In `books.json` → `freedom.editions`, add

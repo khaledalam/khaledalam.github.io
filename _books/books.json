@@ -36,6 +36,7 @@
         }
       },
       "ogImage": { "src": "/books/freedom/og.jpg", "width": 1200, "height": 630 },
+      "draftOgImage": { "ar": "/books/freedom/og-soon.jpg", "en": "/en/books/freedom/og-soon.jpg" },
       "tagline": { "ar": "أحب بصدق. عش بامتنان. واحتفظ بحريتك.", "en": "Love sincerely. Live with gratitude. And keep your freedom.",
         "es": "Ama con sinceridad. Vive con gratitud. Y conserva tu libertad.",
         "fr": "Aimez sincèrement. Vivez avec gratitude. Et gardez votre liberté.",
@@ -60,7 +61,7 @@
         "ur": "اس آزادی کے بارے میں ایک کتاب جو اندر سے شروع ہوتی ہے: لوگوں، چیزوں اور جگہوں سے محبت کرنا، مگر ان کا غلام نہ بننا۔"
       },
       "format": "pdf",
-      "pages": 80,
+      "draft": true,
       "publicationDate": "2027-01",
       "status": "coming-soon",
       "availableLanguages": ["ar"],
