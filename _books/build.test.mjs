@@ -169,13 +169,13 @@ test('a confirmed book shows its cover, length and format', () => {
 
 test('Both landing pages carry the self-hosted author video', () => {
   const ar = renderLanding(data, i18n, freedom, 'ar', 'v');
-  assert.match(ar, /<video controls playsinline preload="none" poster="\/books\/freedom\/media\/announcement-en-poster.webp"/);
-  assert.ok(ar.includes('<source src="/books/freedom/media/announcement-en.mp4" type="video/mp4" />'));
-  assert.ok(ld(ar)[0]['@graph'].some((n) => n['@type'] === 'VideoObject' && n.duration === 'PT45S' && n.inLanguage === 'en'));
+  assert.match(ar, /<video controls playsinline preload="none" poster="\/books\/freedom\/media\/announcement-ar-poster.webp"/);
+  assert.ok(ar.includes('<source src="/books/freedom/media/announcement-ar.mp4" type="video/mp4" />'));
+  assert.ok(ld(ar)[0]['@graph'].some((n) => n['@type'] === 'VideoObject' && n.duration === 'PT11S' && n.inLanguage === 'ar'));
   assert.ok(!/tiktok\.com\/embed|instagram\.com\/embed/.test(ar), 'no third-party embed');
   const en = renderLanding(data, i18n, freedom, 'en', 'v');
-  assert.ok(en.includes('<source src="/books/freedom/media/announcement-en.mp4" type="video/mp4" />'));
-  assert.ok(ld(en)[0]['@graph'].some((n) => n['@type'] === 'VideoObject' && n.inLanguage === 'en'));
+  assert.ok(en.includes('<source src="/books/freedom/media/announcement-ar.mp4" type="video/mp4" />'));
+  assert.ok(ld(en)[0]['@graph'].some((n) => n['@type'] === 'VideoObject' && n.inLanguage === 'ar'));
 });
 
 test('the library exists in every language and leads to an edition the reader can use', () => {

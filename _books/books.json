@@ -71,15 +71,15 @@
         "ar": {
           "path": "/books/freedom/",
           "video": {
-            "src": "/books/freedom/media/announcement-en.mp4",
-            "poster": "/books/freedom/media/announcement-en-poster.webp",
+            "src": "/books/freedom/media/announcement-ar.mp4",
+            "poster": "/books/freedom/media/announcement-ar-poster.webp",
             "width": 1080,
             "height": 1920,
             "name": "خالد علام يعلن عن كتابه الجديد «لا تكن عبداً لشيء»",
-            "description": "إعلان قصير من المؤلف، بالإنجليزية، عن كتابه الجديد وموعد صدوره في يناير 2027.",
-            "inLanguage": "en",
-            "uploadDate": "2026-12-24T14:38:27+02:00",
-            "duration": "PT45S"
+            "description": "إعلان قصير من المؤلف عن كتابه الجديد وموعد صدوره في يناير 2027.",
+            "inLanguage": "ar",
+            "uploadDate": "2026-12-30T09:30:00+02:00",
+            "duration": "PT11S"
           },
           "title": "لا تكن عبداً لشيء",
           "subtitle": "لا للأشخاص، لا للأشياء، لا للأماكن",
@@ -90,14 +90,15 @@
         "en": {
           "path": "/en/books/freedom/",
           "video": {
-            "src": "/books/freedom/media/announcement-en.mp4",
-            "poster": "/books/freedom/media/announcement-en-poster.webp",
+            "src": "/books/freedom/media/announcement-ar.mp4",
+            "poster": "/books/freedom/media/announcement-ar-poster.webp",
             "width": 1080,
             "height": 1920,
             "name": "Khaled Alam announces a new book",
-            "description": "A short announcement from the author about the new book, coming in January 2027.",
-            "uploadDate": "2026-12-24T14:38:27+02:00",
-            "duration": "PT45S"
+            "description": "A short announcement from the author about the new book, coming in January 2027. In Arabic, with English captions.",
+            "inLanguage": "ar",
+            "uploadDate": "2026-12-30T09:30:00+02:00",
+            "duration": "PT11S"
           },
           "coverImage": { "src": "/en/books/freedom/cover.webp", "srcSmall": "/en/books/freedom/cover-560.webp" },
           "ogImage": { "src": "/en/books/freedom/og.jpg" },
