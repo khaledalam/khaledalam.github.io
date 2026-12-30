@@ -1,15 +1,14 @@
-// Book waitlist form (khaledalam.net/books/*). Posts to the Cloudflare Worker at
-// views.khaledalam.net/waitlist/subscribe. Without JavaScript the form still
-// posts there and the Worker redirects back with the result in the URL hash.
+// Newsletter form on the homepages. Posts to the Cloudflare Worker at views.khaledalam.net/waitlist/subscribe.
+// Without JavaScript the form still posts there and the Worker redirects back with the result in the URL hash.
+// Messages are data attributes on the form, so each language's page carries its own.
 (function () {
   "use strict";
-  var form = document.querySelector("form[data-waitlist]");
-  var stringsEl = document.getElementById("waitlist-strings");
-  if (!form || !stringsEl) return;
-  var t = JSON.parse(stringsEl.textContent);
+  var form = document.querySelector("form[data-newsletter]");
+  if (!form) return;
+  var t = form.dataset;
   var input = form.querySelector('input[name="email"]');
   var button = form.querySelector('button[type="submit"]');
-  var status = document.getElementById("waitlist-status");
+  var status = document.getElementById("newsletter-status");
   var buttonText = button.textContent;
 
   // Same rules as the server (counter/src/waitlist.js in the blog repo).
@@ -27,7 +26,7 @@
 
   function showError(key) {
     status.className = "form-status error";
-    status.textContent = t[key] || t.server_error;
+    status.textContent = { empty: t.empty, invalid_email: t.invalid, rate_limited: t.busy }[key] || t.failed;
     input.setAttribute("aria-invalid", key === "empty" || key === "invalid_email" ? "true" : "false");
     input.focus();
   }
@@ -36,7 +35,7 @@
     p.className = "done";
     p.setAttribute("role", "status");
     p.setAttribute("tabindex", "-1");
-    p.textContent = state === "pending" ? t.successPending : t.success;
+    p.textContent = state === "pending" ? t.pending : t.done;
     form.replaceWith(p);
     p.focus();
   }
@@ -57,7 +56,7 @@
     if (!valid(email)) return showError("invalid_email");
 
     button.disabled = true;
-    button.textContent = t.submitting;
+    button.textContent = t.sending;
     status.className = "form-status";
     status.textContent = "";
 
@@ -78,7 +77,7 @@
       })
       .then(function (res) {
         if (res.ok && res.d.ok) {
-          if (typeof gtag === "function") gtag("event", "sign_up", { method: "book_waitlist", book: form.elements.book.value });
+          if (typeof gtag === "function") gtag("event", "sign_up", { method: "newsletter" });
           return showDone(res.d.status);
         }
         showError(res.d.error === "invalid_email" || res.d.error === "rate_limited" ? res.d.error : "server_error");

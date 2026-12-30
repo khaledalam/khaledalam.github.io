@@ -48,9 +48,15 @@ export function validate(data, i18n) {
     if (!VALID_STATUS.has(b.status)) errors.push(`${at}: status must be coming-soon or published`);
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(b.publicationDate || '')) errors.push(`${at}: publicationDate must be YYYY, YYYY-MM or YYYY-MM-DD`);
     if (b.coverImage && !(b.coverImage.width && b.coverImage.height)) errors.push(`${at}: coverImage needs width and height`);
+    for (const s of b.whereToBuy?.shops || []) {
+      // The id is what the statistics are kept under, so it must not change later.
+      if (!/^[a-z0-9-]{1,40}$/.test(s.id || '')) errors.push(`${at}: shop id must be lowercase letters, digits and dashes`);
+      if (!s.name?.ar || !s.name?.en) errors.push(`${at}: shop ${s.id} needs a name in ar and en`);
+      if (s.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: shop ${s.id} link must start with https://`);
+    }
     for (const [lang, ed] of Object.entries(b.editions || {})) {
-      // Most languages only have the library strings; a landing page also needs the signup ones.
-      if (!i18n[lang]?.signupHeading) errors.push(`${at}: no i18n strings for edition language "${lang}"`);
+      // Most languages only have the library strings; a landing page also needs these.
+      if (!i18n[lang]?.whereHeading) errors.push(`${at}: no i18n strings for edition language "${lang}"`);
       if (!/^\/.*\/$/.test(ed.path || '')) errors.push(`${at}: edition ${lang} path must start and end with /`);
       for (const k of ['title', 'seoTitle', 'seoDescription']) if (!ed[k]) errors.push(`${at}: edition ${lang} missing ${k}`);
     }
@@ -196,12 +202,7 @@ ${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWor
       ]
         .map(([k, v]) => `              <div><dt>${esc(k)}</dt><dd>${v}</dd></div>`)
         .join('\n');
-      // The call to action follows the edition: buy once it is on sale, otherwise the waitlist.
-      const cta = published && ed?.buy
-        ? [t.ctaBuy, `${href}#buy-heading`]
-        : !published && ed?.waitlist
-          ? [t.ctaWaitlist, `${href}#signup-heading`]
-          : [t.ctaMore, href];
+      const cta = ed ? [t.ctaWhere, `${href}#where-to-buy`] : [t.ctaMore, href];
       return `      <li class="book">
         <a class="cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">
           ${b.draft
@@ -262,7 +263,7 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
         ...(b.draft ? {} : { image: site + b.coverImage.src }),
         author: { '@id': `${site}/#person` },
         inLanguage: b.availableLanguages,
-        ...(!b.draft && b.format === 'pdf' ? { bookFormat: 'https://schema.org/EBook' } : {}),
+        ...(!b.draft && b.format === 'print' ? { bookFormat: 'https://schema.org/Paperback' } : {}),
         ...(!b.draft && b.pages ? { numberOfPages: b.pages } : {}),
         ...(b.status === 'published' ? { datePublished: b.publicationDate } : {}),
       })),
@@ -453,17 +454,6 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
     .map(([l, e]) => `<a class="edition" href="${esc(e.path)}" hreflang="${l}" lang="${l}">${esc(i18n[l].languageName)}</a>`)
     .join('');
 
-  // Strings the browser script needs, in this page's language only.
-  const clientStrings = {
-    empty: t.errors.empty,
-    invalid_email: t.errors.invalid_email,
-    rate_limited: t.errors.rate_limited,
-    server_error: t.errors.server_error,
-    success: t.success,
-    successPending: t.successPending,
-    submitting: t.submitting,
-  };
-
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -505,44 +495,26 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
   const display = isAr ? "'Amiri', 'Noto Naskh Arabic', serif" : "'Cormorant Garamond', Georgia, serif";
   const text = isAr ? "'Noto Naskh Arabic', 'Amiri', Tahoma, serif" : "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
-  // Shown once the book is out and the edition has a price label (the price itself lives in Stripe).
-  const buy = book.status === 'published' && ed.buy && data.storeCheckoutEndpoint
-    ? `
-      <section class="signup buy" aria-labelledby="buy-heading">
-        <h2 id="buy-heading">${esc(t.buyHeading)}</h2>
-        <p class="signup-text">${esc(t.buyText.replace('{format}', ed.buy.format || 'PDF'))}</p>
-        <form action="${esc(data.storeCheckoutEndpoint)}" method="post" data-buy>
-          <input type="hidden" name="book" value="${esc(book.slug)}" />
-          <input type="hidden" name="lang" value="${esc(lang)}" />
-          <div class="field"><button type="submit">${esc(t.buyButton)}${ed.buy.priceLabel ? ` <span class="amount">${esc(ed.buy.priceLabel)}</span>` : ''}</button></div>
-          <p class="privacy">${esc(t.buyNote)}</p>
-        </form>
-      </section>`
-    : '';
-  const signup = ed.waitlist && book.status !== 'published'
-    ? `
-      <section class="signup" aria-labelledby="signup-heading">
-        <h2 id="signup-heading">${esc(t.signupHeading)}</h2>
-        <p class="signup-text" id="signup-text">${esc(ed.signupText || t.signupText)}</p>
-        <form class="waitlist" action="${esc(data.waitlistEndpoint)}" method="post" novalidate data-waitlist>
-          <input type="hidden" name="book" value="${esc(book.slug)}" />
-          <input type="hidden" name="lang" value="${esc(lang)}" />
-          <input type="hidden" name="source" value="${esc(url)}" />
-          <input type="hidden" name="consent" value="1" />
-          <!-- Honeypot: off-screen rather than display:none, which some bots skip. -->
-          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <div class="field">
-            <label class="sr-only" for="waitlist-email">${esc(t.emailLabel)}</label>
-            <input id="waitlist-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
-              required maxlength="254" dir="ltr" placeholder="${esc(t.emailPlaceholder)}" aria-describedby="signup-text waitlist-status" />
-            <button type="submit">${esc(t.submit)}</button>
+  // Where to buy: the shops come from books.json. Opening the details and pressing a shop are counted (books/interest.js).
+  const { publisher, shops = [] } = book.whereToBuy || {};
+  const shopList = shops
+    .map((s) => {
+      const name = esc(s.name[lang]);
+      const extra = [s.price?.[lang], s.note?.[lang]].filter(Boolean).map((x) => `<span class="shop-note">${esc(x)}</span>`).join('');
+      return `            <li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" data-shop="${esc(s.id)}">${name}</a>` : `<b>${name}</b>`}${extra}</li>`;
+    })
+    .join('\n');
+  const where = `
+      <section class="where" id="where-to-buy" aria-labelledby="where-heading">
+        <h2 id="where-heading">${esc(t.whereHeading)}</h2>
+        <details class="buying" data-interest data-endpoint="${esc(data.eventsEndpoint)}" data-book="${esc(book.slug)}" data-lang="${esc(lang)}">
+          <summary>${esc(t.whereButton)}</summary>
+          <div class="buying-body">
+${shops.length ? `            <p>${esc(t.whereList)}</p>\n            <ul class="shops">\n${shopList}\n            </ul>` : `            <p>${esc(t.whereSoon)}</p>`}${publisher ? `\n            <p class="publisher">${esc(t.publisher)}: ${esc(publisher[lang])}</p>` : ''}
           </div>
-          <p class="privacy">${esc(t.privacy)}</p>
-          <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
-        </form>
-        <script type="application/json" id="waitlist-strings">${JSON.stringify(clientStrings).replace(/</g, '\\u003c')}</script>
-      </section>`
-    : '';
+        </details>
+        <p class="news"><a href="${t.homePath}#newsletter">${esc(t.newsLink)}</a></p>
+      </section>`;
 
   // A short video from the author, self-hosted (no third-party embed). Loads nothing until played.
   const v = ed.video;
@@ -637,30 +609,24 @@ ${book.draft ? COVER_SOON_CSS + '\n    .draft-note { margin: 18px 0 0; font-size
     .rule { display: block; width: 56px; height: 1px; margin: 28px 0; background: var(--gold); }
     .teaser { margin: 0; font-size: clamp(1.1rem, 3.6vw, 1.28rem); line-height: 1.9; }
 
-    .signup { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-    .signup h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
-    .signup-text { margin: 6px 0 20px; font-size: 1.02rem; line-height: 1.9; color: var(--muted); }
-    .field { display: flex; flex-wrap: wrap; gap: 10px; }
-    .field input { flex: 1 1 15rem; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--charcoal); background: var(--paper);
-      border: 1px solid #c9bd9f; border-radius: 3px; transition: border-color .15s; }
-    /* Addresses are typed left-to-right; the placeholder still reads in the page's direction. */
-    .field input:placeholder-shown { direction: ${t.dir}; }
-    .field input::placeholder { color: #8a8676; opacity: 1; }
-    .field input:hover { border-color: #a99b78; }
-    .field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--forest); }
-    .field input[aria-invalid="true"] { border-color: var(--error); }
-    .field button { flex: 0 0 auto; height: 52px; padding: 0 24px; font: inherit; font-size: 1.02rem; font-weight: 600; color: var(--ivory); background: var(--forest);
-      border: 0; border-radius: 3px; cursor: pointer; transition: background .15s; }
-    .field button:hover { background: var(--forest-deep); }
-    .field button[disabled] { cursor: progress; opacity: .75; }
-    .buy .field button { padding: 0 32px; }
-    .buy .amount { margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(246, 241, 228, .35); font-weight: 500; }
-    .privacy { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
-    .form-status { margin: 12px 0 0; font-size: 1rem; line-height: 1.8; min-height: 1.8em; }
-    .form-status.error { color: var(--error); }
-    .done { margin: 0; padding: 18px 20px; font-size: 1.08rem; line-height: 1.9; color: var(--forest); background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 3px; }
-    @media (max-width: 520px) { .field button { flex-basis: 100%; } }
-    .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .where { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+    .where h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
+    .buying summary { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 24px; font-size: 1.02rem; font-weight: 600; color: var(--ivory); background: var(--forest);
+      border-radius: 3px; cursor: pointer; list-style: none; transition: background .15s; }
+    .buying summary::-webkit-details-marker { display: none; }
+    .buying summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    .buying[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .buying summary:hover { background: var(--forest-deep); }
+    .buying-body { margin-top: 14px; padding: 18px 20px; font-size: 1.05rem; line-height: 1.9; background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 3px; }
+    .buying-body p { margin: 0; }
+    .shops { list-style: none; margin: 10px 0 0; padding: 0; }
+    .shops li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .shops a { font-weight: 600; color: var(--forest); text-underline-offset: 4px; }
+    .shop-note { display: block; font-size: .92rem; color: var(--muted); }
+    .buying-body .publisher { margin-top: 12px; font-size: .95rem; color: var(--muted); }
+    .news { margin: 18px 0 0; font-size: 1rem; }
+    .news a { color: var(--forest); text-underline-offset: 4px; }
+    @media (max-width: 520px) { .buying summary { display: flex; justify-content: center; } }
 
     .reel { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
     .reel h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
@@ -702,7 +668,7 @@ ${ANALYTICS}
         <p class="announce">${esc(announce)}</p>
         <h1>${esc(ed.title)}</h1>
 ${ed.subtitle ? `        <p class="subtitle">${esc(ed.subtitle)}</p>\n` : ''}        <span class="rule" aria-hidden="true"></span>
-${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${book.draft && t.draftNote ? `        <p class="draft-note">${esc(t.draftNote)}</p>\n` : ''}${buy}${signup}${video}
+${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${book.draft && t.draftNote ? `        <p class="draft-note">${esc(t.draftNote)}</p>\n` : ''}${where}${video}
       </div>
       <footer class="foot">
         <a href="${t.homePath}">© ${esc(t.home)}</a>
@@ -710,7 +676,8 @@ ${ed.teaser ? `        <p class="teaser">${esc(ed.teaser)}</p>\n` : ''}${book.dr
       </footer>
     </main>
   </div>
-${signup ? `  <script src="/books/waitlist.js?v=${assetVersion}" defer></script>\n` : ''}${TAWK}
+  <script src="/books/interest.js?v=${assetVersion}" defer></script>
+${TAWK}
 </body>
 </html>
 `;
@@ -738,7 +705,7 @@ export function build({ write = true } = {}) {
   const errors = validate(data, i18n);
   if (errors.length) throw new Error('books.json is invalid:\n  ' + errors.join('\n  '));
 
-  const assetVersion = createHash('sha256').update(read('books/waitlist.js')).digest('hex').slice(0, 10);
+  const assetVersion = createHash('sha256').update(read('books/interest.js')).digest('hex').slice(0, 10);
   const files = {};
   const urls = [];
   for (const lang of LIBRARY_LANGS) {

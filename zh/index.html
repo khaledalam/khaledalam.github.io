@@ -259,6 +259,22 @@
     .posts a { color: var(--heading); font-weight: 500; font-size: 15.5px; }
     .posts time { color: var(--muted); font-size: 13.5px; flex-shrink: 0; }
 
+    /* Newsletter */
+    .newsletter { margin-top: 56px; padding: 26px 28px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); scroll-margin-top: 24px; }
+    .newsletter h2 { margin: 0 0 6px; font-size: 24px; }
+    .newsletter p { margin: 0; font-size: 15px; line-height: 1.6; }
+    .newsletter .field { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; max-width: 34rem; }
+    .newsletter input[type="email"] { flex: 1 1 15rem; min-width: 0; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--heading); background: var(--bg); border: 1px solid var(--pill-border); border-radius: 8px; }
+    .newsletter input::placeholder { color: var(--muted); opacity: 1; }
+    .newsletter input[aria-invalid="true"] { border-color: #cf1322; }
+    .newsletter button { flex: 0 0 auto; height: 46px; padding: 0 24px; font: inherit; font-size: 15px; font-weight: 600; color: var(--card); background: var(--link); border: 0; border-radius: 8px; cursor: pointer; }
+    .newsletter button:hover { opacity: .9; }
+    .newsletter button[disabled] { cursor: progress; opacity: .7; }
+    .newsletter .form-status { margin-top: 8px; min-height: 1.6em; font-size: 14.5px; }
+    .newsletter .form-status.error { color: var(--pdf); }
+    .newsletter .done { margin-top: 14px; font-weight: 500; color: var(--heading); }
+    .newsletter .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
     /* Experience */
     .xp { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
     .xp li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; line-height: 1.45; }
@@ -516,7 +532,7 @@
         <span>
           <span class="tag">新书 · 2027 年 1 月出版</span>
           <strong><bdi lang="ar">لا تكن عبداً لشيء</bdi></strong>
-          <span class="desc">一本阿拉伯语新书，英文版随后推出。留下邮箱，出版当天通知你。</span>
+          <span class="desc">一本阿拉伯语新书，英文版随后推出。购买渠道将在本书页面公布。</span>
         </span>
         <span class="go" aria-hidden="true">→</span>
       </a>
@@ -529,6 +545,32 @@
         <li><a href="https://blog.khaledalam.net/zh/avatoon-3d-talking-avatar-lip-sync-react/">Avatoon：React 中会说话、口型同步的 3D 虚拟形象</a><time datetime="2026-07-16">2026年7月</time></li>
         <li><a href="https://blog.khaledalam.net/zh/semantic-search-from-scratch/">从零实现语义搜索：构建理解含义的搜索</a><time datetime="2026-07-14">2026年7月</time></li>
       </ul>
+
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading">电子报</h2>
+        <p id="newsletter-text">通过邮件获取我的书籍、文章和项目的最新消息。没有垃圾邮件，可随时退订。邮件为英文。</p>
+        <form action="https://views.khaledalam.net/waitlist/subscribe" method="post" novalidate data-newsletter
+          data-sending="正在订阅…"
+          data-done="订阅成功，谢谢。"
+          data-pending="即将完成：请打开我们刚刚发送的邮件，确认您的邮箱地址。"
+          data-empty="请输入您的邮箱地址。"
+          data-invalid="请输入有效的邮箱地址。"
+          data-busy="尝试次数过多，请几分钟后再试。"
+          data-failed="暂时无法订阅，请稍后再试。">
+          <input type="hidden" name="book" value="newsletter" />
+          <input type="hidden" name="lang" value="en" />
+          <input type="hidden" name="source" value="https://khaledalam.net/zh/" />
+          <input type="hidden" name="consent" value="1" />
+          <!-- Honeypot: off-screen rather than display:none, which some bots skip. -->
+          <div class="hp" aria-hidden="true"><label><span lang="en">Website</span> <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field">
+            <label class="sr-only" for="newsletter-email">邮箱地址</label>
+            <input id="newsletter-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" dir="ltr" placeholder="您的邮箱地址" aria-describedby="newsletter-text newsletter-status" />
+            <button type="submit">订阅</button>
+          </div>
+          <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
 
       <h2 id="experience">工作经历</h2>
       <ul class="xp">
@@ -582,6 +624,7 @@
       }));
     }).catch(() => {});
   </script>
+  <script src="/newsletter.js?v=1" defer></script>
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
   <script>
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();

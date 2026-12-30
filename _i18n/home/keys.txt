@@ -14,7 +14,7 @@ ideas	</svg><span>⟦Ideas⟧</span></a></li>
 bio	⟦Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>\n        with 10+ years of turning ideas into products that scale, from the first line of code to production. My RFC ships in PHP 8.6.⟧
 cta	<p class="cta">⟦Open to senior engineering roles and consulting⟧ · 
 booktag	<span class="tag">⟦New book · Coming January 2027⟧</span>
-bookdesc	<span class="desc">⟦A new book, in Arabic, with an English edition to follow. Leave your email to hear the day it's out.⟧</span>
+bookdesc	<span class="desc">⟦A new book, in Arabic, with an English edition to follow. Where to buy it will be announced on its page.⟧</span>
 arrow	<span class="go" aria-hidden="true">⟦→⟧</span>
 projects	<h2 id="projects">⟦Projects⟧</h2>
 tldr	<span class="tag">⟦TLDR⟧</span>
@@ -57,6 +57,19 @@ cfvenue	<p class="venue">⟦Open source · since 2017 · JavaScript, no backend�
 cftext	</span>⟦See which Codeforces friends are online, what they are solving, and when the next contest starts. Compare profiles and rating charts, and get problem suggestions. Free, no account, installs on your phone.⟧
 writing	<h2 id="writing">⟦Writing⟧ <a
 allposts	>⟦All posts →⟧</a></h2>
+newshead	<h2 id="newsletter-heading">⟦Newsletter⟧</h2>
+newstext	<p id="newsletter-text">⟦News about my books, articles and projects, by email. No spam, and you can leave at any time.⟧</p>
+newssending	data-sending="⟦Signing you up…⟧"
+newsdone	data-done="⟦You’re subscribed. Thank you.⟧"
+newspending	data-pending="⟦Almost done: open the email we just sent you and confirm your address.⟧"
+newsempty	data-empty="⟦Please enter your email address.⟧"
+newsinvalid	data-invalid="⟦Please enter a valid email address.⟧"
+newsbusy	data-busy="⟦Too many attempts. Please try again in a few minutes.⟧"
+newsfailed	data-failed="⟦We couldn’t sign you up right now. Please try again later.⟧"
+newsurl	name="source" value="⟦https://khaledalam.net/⟧"
+newslabel	for="newsletter-email">⟦Email address⟧</label>
+newsholder	placeholder="⟦Your email address⟧"
+newsbutton	<button type="submit">⟦Subscribe⟧</button>
 experience	<h2 id="experience">⟦Experience⟧</h2>
 j1	<div class="t">⟦PHP core &amp; open-source contributor⟧ · 
 d1	<div class="d">⟦Nov 2025 – present⟧ <

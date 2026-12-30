@@ -11,7 +11,7 @@ ideas	Gagasan
 bio	Spesialis perangkat lunak dan <a>kontributor inti PHP</a> dengan pengalaman lebih dari 10 tahun mengubah ide menjadi produk yang siap berkembang, dari baris kode pertama hingga produksi. RFC saya dirilis di PHP 8.6.
 cta	Terbuka untuk posisi engineering senior dan konsultasi
 booktag	Buku baru · Terbit Januari 2027
-bookdesc	Buku baru dalam bahasa Arab, disusul edisi bahasa Inggris. Tinggalkan email Anda untuk mendapat kabar pada hari terbitnya.
+bookdesc	Buku baru berbahasa Arab, disusul edisi bahasa Inggris. Tempat membelinya akan diumumkan di halaman buku.
 arrow	→
 projects	Proyek
 tldr	Singkatnya
@@ -52,6 +52,19 @@ cfvenue	Sumber terbuka · sejak 2017 · JavaScript, tanpa backend
 cftext	Lihat teman Codeforces yang sedang online, soal yang mereka kerjakan, dan kapan kontes berikutnya dimulai. Bandingkan profil dan grafik rating, serta dapatkan saran soal. Gratis, tanpa akun, bisa dipasang di ponsel.
 writing	Tulisan
 allposts	Semua artikel →
+newshead	Buletin
+newstext	Kabar tentang buku, artikel, dan proyek saya, lewat email. Tanpa spam, dan Anda bisa berhenti kapan saja. Emailnya berbahasa Inggris.
+newssending	Mendaftarkan…
+newsdone	Anda sudah berlangganan. Terima kasih.
+newspending	Hampir selesai: buka email yang baru kami kirim dan konfirmasikan alamat Anda.
+newsempty	Masukkan alamat email Anda.
+newsinvalid	Masukkan alamat email yang valid.
+newsbusy	Terlalu banyak percobaan. Coba lagi beberapa menit lagi.
+newsfailed	Pendaftaran belum berhasil. Coba lagi nanti.
+newsurl	https://khaledalam.net/id/
+newslabel	Alamat email
+newsholder	Alamat email Anda
+newsbutton	Berlangganan
 experience	Pengalaman
 j1	Kontributor inti PHP dan sumber terbuka
 d1	Nov 2025 – sekarang

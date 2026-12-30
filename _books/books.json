@@ -1,7 +1,6 @@
 {
   "site": "https://khaledalam.net",
-  "waitlistEndpoint": "https://views.khaledalam.net/waitlist/subscribe",
-  "storeCheckoutEndpoint": "https://views.khaledalam.net/store/checkout",
+  "eventsEndpoint": "https://views.khaledalam.net/events",
   "social": [
     { "name": "Instagram", "url": "https://www.instagram.com/khaledalamspace/" },
     { "name": "TikTok", "url": "https://www.tiktok.com/@khaledalamspace" },
@@ -60,7 +59,8 @@
         "bn": "সেই স্বাধীনতা নিয়ে একটি বই যা ভেতর থেকে শুরু হয়: মানুষ, জিনিস ও জায়গাকে ভালোবাসা, কিন্তু তাদের দাস না হয়ে।",
         "ur": "اس آزادی کے بارے میں ایک کتاب جو اندر سے شروع ہوتی ہے: لوگوں، چیزوں اور جگہوں سے محبت کرنا، مگر ان کا غلام نہ بننا۔"
       },
-      "format": "pdf",
+      "format": "print",
+      "whereToBuy": { "publisher": null, "shops": [] },
       "draft": true,
       "publicationDate": "2027-01",
       "status": "coming-soon",
@@ -70,7 +70,6 @@
       "editions": {
         "ar": {
           "path": "/books/freedom/",
-          "waitlist": true,
           "video": {
             "src": "/books/freedom/media/announcement-en.mp4",
             "poster": "/books/freedom/media/announcement-en-poster.webp",
@@ -90,7 +89,6 @@
         },
         "en": {
           "path": "/en/books/freedom/",
-          "waitlist": true,
           "video": {
             "src": "/books/freedom/media/announcement-en.mp4",
             "poster": "/books/freedom/media/announcement-en-poster.webp",
@@ -107,7 +105,6 @@
           "subtitle": "Not to people, not to things, not to places",
           "announce": "Arabic edition · January 2027 · English edition to follow",
           "teaser": "A new book about the freedom that begins within.",
-          "signupText": "Leave your email address and we will tell you when the English edition is released.",
           "seoTitle": "Do Not Be a Slave to Anything | Coming soon",
           "seoDescription": "A new book by Khaled Alam about the freedom that begins within. The Arabic edition is out in January 2027; an English edition will follow."
         }

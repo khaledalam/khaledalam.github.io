@@ -9,7 +9,7 @@ _books/books.json    every book: one record per book
 _books/i18n.json     every user-facing string, per language (ar, en)
 _books/build.mjs     writes books/index.html, each edition's page, and sitemap entries
 _books/build.test.mjs
-books/waitlist.js    the signup form script (served)
+books/interest.js    counts views, "See buying details" and shop links (served)
 books/<slug>/        cover.webp (1000w), cover-560.webp, og.jpg (1200x630)
 ```
 
@@ -25,10 +25,30 @@ node --test _books/build.test.mjs   # checks the data and that generated pages a
 2. Append a record to `books.json` (copy `freedom`). `status` is `coming-soon` or
    `published`; `publicationDate` is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`.
 3. Under `editions`, add one entry per language that has a landing page.
-   `waitlist: true` shows the signup form (only while `coming-soon`).
-4. If it has a waitlist, add the slug to `BOOKS` in the Worker
-   (`blog repo: counter/src/waitlist.js`) and deploy it, or signups are rejected.
+4. Add the slug to `BOOKS` in the Worker (blog repo: `counter/src/waitlist.js`) and deploy it, or its views and
+   presses are not counted.
 5. `node _books/build.mjs`, commit, push.
+
+## Where to buy
+
+The book is sold by shops, not by this site. While `shops` is empty the page says the shops and price will be announced.
+
+```json
+"whereToBuy": {
+  "publisher": { "ar": "…", "en": "…" },
+  "shops": [
+    { "id": "shop-name", "name": { "ar": "…", "en": "…" }, "url": "https://…",
+      "price": { "ar": "…", "en": "…" }, "note": { "ar": "…", "en": "…" } }
+  ]
+}
+```
+
+- `url`, `price`, `note` and `publisher` are optional. A shop without `url` is shown as plain text.
+- `id` names the shop in the statistics. Never change it.
+- Views, "See buying details" and shop presses are counted by the Worker (`counter/src/events.js` in the blog repo) and shown
+  in the private dashboard. To label a link you share, add `?utm_source=instagram` (or tiktok, facebook, youtube, linkedin, x, whatsapp, telegram).
+
+The email newsletter is on the homepage (`#newsletter`, script `/newsletter.js`).
 
 ## Draft books (cover, length and format not confirmed)
 
@@ -37,19 +57,7 @@ node --test _books/build.test.mjs   # checks the data and that generated pages a
 and `og.jpg` files, set the cover's width/height/alt and `pages` in `books.json`, delete `draft` and
 `draftOgImage`, then run `node _books/build.mjs`.
 
-## Add the English edition of Freedom
-
-1. In `books.json` → `freedom.editions`, add
-   `"en": { "path": "/en/books/freedom/", "waitlist": true, "title": …, "subtitle": …, "teaser": …, "seoTitle": …, "seoDescription": … }`
-   and move `"en"` from `plannedLanguages` to `availableLanguages`. Update `titleEn` / `subtitleEn`
-   (and drop `titleEnIsWorking`) once the translation is final.
-2. Adjust the English strings in `i18n.json` if needed.
-3. In the Worker, set `BOOKS.freedom.langs` to `['ar', 'en']` and deploy.
-4. `node _books/build.mjs`: it writes `/en/books/freedom/index.html`, adds
-   `hreflang` alternates to both pages, and adds it to the sitemap.
-
 ## At launch
 
-Set `status` to `published` (the form disappears and the label becomes
-"Available now"), add where to buy or read in the edition copy, rebuild, push.
-Then send the announcement from the Worker admin page (see the counter README).
+Set `status` to `published` (the label becomes "Available now"), fill in `whereToBuy`, rebuild, push.
+Then send the launch email to the people who asked for it, from the Worker admin page (see the counter README).

@@ -159,30 +159,24 @@
     .rule { display: block; width: 56px; height: 1px; margin: 28px 0; background: var(--gold); }
     .teaser { margin: 0; font-size: clamp(1.1rem, 3.6vw, 1.28rem); line-height: 1.9; }
 
-    .signup { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-    .signup h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
-    .signup-text { margin: 6px 0 20px; font-size: 1.02rem; line-height: 1.9; color: var(--muted); }
-    .field { display: flex; flex-wrap: wrap; gap: 10px; }
-    .field input { flex: 1 1 15rem; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--charcoal); background: var(--paper);
-      border: 1px solid #c9bd9f; border-radius: 3px; transition: border-color .15s; }
-    /* Addresses are typed left-to-right; the placeholder still reads in the page's direction. */
-    .field input:placeholder-shown { direction: ltr; }
-    .field input::placeholder { color: #8a8676; opacity: 1; }
-    .field input:hover { border-color: #a99b78; }
-    .field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--forest); }
-    .field input[aria-invalid="true"] { border-color: var(--error); }
-    .field button { flex: 0 0 auto; height: 52px; padding: 0 24px; font: inherit; font-size: 1.02rem; font-weight: 600; color: var(--ivory); background: var(--forest);
-      border: 0; border-radius: 3px; cursor: pointer; transition: background .15s; }
-    .field button:hover { background: var(--forest-deep); }
-    .field button[disabled] { cursor: progress; opacity: .75; }
-    .buy .field button { padding: 0 32px; }
-    .buy .amount { margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(246, 241, 228, .35); font-weight: 500; }
-    .privacy { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
-    .form-status { margin: 12px 0 0; font-size: 1rem; line-height: 1.8; min-height: 1.8em; }
-    .form-status.error { color: var(--error); }
-    .done { margin: 0; padding: 18px 20px; font-size: 1.08rem; line-height: 1.9; color: var(--forest); background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 3px; }
-    @media (max-width: 520px) { .field button { flex-basis: 100%; } }
-    .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .where { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+    .where h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
+    .buying summary { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 24px; font-size: 1.02rem; font-weight: 600; color: var(--ivory); background: var(--forest);
+      border-radius: 3px; cursor: pointer; list-style: none; transition: background .15s; }
+    .buying summary::-webkit-details-marker { display: none; }
+    .buying summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    .buying[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .buying summary:hover { background: var(--forest-deep); }
+    .buying-body { margin-top: 14px; padding: 18px 20px; font-size: 1.05rem; line-height: 1.9; background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 3px; }
+    .buying-body p { margin: 0; }
+    .shops { list-style: none; margin: 10px 0 0; padding: 0; }
+    .shops li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .shops a { font-weight: 600; color: var(--forest); text-underline-offset: 4px; }
+    .shop-note { display: block; font-size: .92rem; color: var(--muted); }
+    .buying-body .publisher { margin-top: 12px; font-size: .95rem; color: var(--muted); }
+    .news { margin: 18px 0 0; font-size: 1rem; }
+    .news a { color: var(--forest); text-underline-offset: 4px; }
+    @media (max-width: 520px) { .buying summary { display: flex; justify-content: center; } }
 
     .reel { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
     .reel h2 { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.5; color: var(--forest); }
@@ -238,26 +232,15 @@
         <p class="teaser">A new book about the freedom that begins within.</p>
         <p class="draft-note">The cover, length and format are still being finalized and will be announced soon.</p>
 
-      <section class="signup" aria-labelledby="signup-heading">
-        <h2 id="signup-heading">Be the first to know</h2>
-        <p class="signup-text" id="signup-text">Leave your email address and we will tell you when the English edition is released.</p>
-        <form class="waitlist" action="https://views.khaledalam.net/waitlist/subscribe" method="post" novalidate data-waitlist>
-          <input type="hidden" name="book" value="freedom" />
-          <input type="hidden" name="lang" value="en" />
-          <input type="hidden" name="source" value="https://khaledalam.net/en/books/freedom/" />
-          <input type="hidden" name="consent" value="1" />
-          <!-- Honeypot: off-screen rather than display:none, which some bots skip. -->
-          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <div class="field">
-            <label class="sr-only" for="waitlist-email">Email address</label>
-            <input id="waitlist-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
-              required maxlength="254" dir="ltr" placeholder="Your email address" aria-describedby="signup-text waitlist-status" />
-            <button type="submit">Tell me when it’s out</button>
+      <section class="where" id="where-to-buy" aria-labelledby="where-heading">
+        <h2 id="where-heading">Where to buy</h2>
+        <details class="buying" data-interest data-endpoint="https://views.khaledalam.net/events" data-book="freedom" data-lang="en">
+          <summary>See buying details</summary>
+          <div class="buying-body">
+            <p>The shops and the price are not set yet. You will find the shops and their links here as soon as they are announced.</p>
           </div>
-          <p class="privacy">No spam.</p>
-          <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
-        </form>
-        <script type="application/json" id="waitlist-strings">{"empty":"Please enter your email address.","invalid_email":"Please enter a valid email address.","rate_limited":"Too many attempts. Please try again in a few minutes.","server_error":"We couldn’t sign you up right now. Please try again later.","success":"You’re on the list. We’ll tell you as soon as the book is out.","successPending":"Check your inbox and click the confirmation link to finish signing up.","submitting":"Signing you up…"}</script>
+        </details>
+        <p class="news"><a href="/#newsletter">Get news by email</a></p>
       </section>
       <section class="reel" aria-labelledby="reel-heading">
         <h2 id="reel-heading">A word from the author</h2>
@@ -272,7 +255,7 @@
       </footer>
     </main>
   </div>
-  <script src="/books/waitlist.js?v=d4c5d686b5" defer></script>
+  <script src="/books/interest.js?v=453b240ed4" defer></script>
 
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
   <script>

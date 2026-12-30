@@ -259,6 +259,22 @@
     .posts a { color: var(--heading); font-weight: 500; font-size: 15.5px; }
     .posts time { color: var(--muted); font-size: 13.5px; flex-shrink: 0; }
 
+    /* Newsletter */
+    .newsletter { margin-top: 56px; padding: 26px 28px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); scroll-margin-top: 24px; }
+    .newsletter h2 { margin: 0 0 6px; font-size: 24px; }
+    .newsletter p { margin: 0; font-size: 15px; line-height: 1.6; }
+    .newsletter .field { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; max-width: 34rem; }
+    .newsletter input[type="email"] { flex: 1 1 15rem; min-width: 0; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--heading); background: var(--bg); border: 1px solid var(--pill-border); border-radius: 8px; }
+    .newsletter input::placeholder { color: var(--muted); opacity: 1; }
+    .newsletter input[aria-invalid="true"] { border-color: #cf1322; }
+    .newsletter button { flex: 0 0 auto; height: 46px; padding: 0 24px; font: inherit; font-size: 15px; font-weight: 600; color: var(--card); background: var(--link); border: 0; border-radius: 8px; cursor: pointer; }
+    .newsletter button:hover { opacity: .9; }
+    .newsletter button[disabled] { cursor: progress; opacity: .7; }
+    .newsletter .form-status { margin-top: 8px; min-height: 1.6em; font-size: 14.5px; }
+    .newsletter .form-status.error { color: var(--pdf); }
+    .newsletter .done { margin-top: 14px; font-weight: 500; color: var(--heading); }
+    .newsletter .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
     /* Experience */
     .xp { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
     .xp li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; line-height: 1.45; }
@@ -511,7 +527,7 @@
         <span>
           <span class="tag">Buku baru · Terbit Januari 2027</span>
           <strong><bdi lang="ar">لا تكن عبداً لشيء</bdi></strong>
-          <span class="desc">Buku baru dalam bahasa Arab, disusul edisi bahasa Inggris. Tinggalkan email Anda untuk mendapat kabar pada hari terbitnya.</span>
+          <span class="desc">Buku baru berbahasa Arab, disusul edisi bahasa Inggris. Tempat membelinya akan diumumkan di halaman buku.</span>
         </span>
         <span class="go" aria-hidden="true">→</span>
       </a>
@@ -524,6 +540,32 @@
         <li><a href="https://blog.khaledalam.net/id/avatoon-3d-talking-avatar-lip-sync-react/">Avatoon: Avatar 3D Berbicara dengan Sinkronisasi Bibir di React</a><time datetime="2026-07-16">Jul 2026</time></li>
         <li><a href="https://blog.khaledalam.net/id/semantic-search-from-scratch/">Pencarian Semantik dari Nol: Buat Pencarian yang Memahami Makna</a><time datetime="2026-07-14">Jul 2026</time></li>
       </ul>
+
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading">Buletin</h2>
+        <p id="newsletter-text">Kabar tentang buku, artikel, dan proyek saya, lewat email. Tanpa spam, dan Anda bisa berhenti kapan saja. Emailnya berbahasa Inggris.</p>
+        <form action="https://views.khaledalam.net/waitlist/subscribe" method="post" novalidate data-newsletter
+          data-sending="Mendaftarkan…"
+          data-done="Anda sudah berlangganan. Terima kasih."
+          data-pending="Hampir selesai: buka email yang baru kami kirim dan konfirmasikan alamat Anda."
+          data-empty="Masukkan alamat email Anda."
+          data-invalid="Masukkan alamat email yang valid."
+          data-busy="Terlalu banyak percobaan. Coba lagi beberapa menit lagi."
+          data-failed="Pendaftaran belum berhasil. Coba lagi nanti.">
+          <input type="hidden" name="book" value="newsletter" />
+          <input type="hidden" name="lang" value="en" />
+          <input type="hidden" name="source" value="https://khaledalam.net/id/" />
+          <input type="hidden" name="consent" value="1" />
+          <!-- Honeypot: off-screen rather than display:none, which some bots skip. -->
+          <div class="hp" aria-hidden="true"><label><span lang="en">Website</span> <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field">
+            <label class="sr-only" for="newsletter-email">Alamat email</label>
+            <input id="newsletter-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" dir="ltr" placeholder="Alamat email Anda" aria-describedby="newsletter-text newsletter-status" />
+            <button type="submit">Berlangganan</button>
+          </div>
+          <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
 
       <h2 id="experience">Pengalaman</h2>
       <ul class="xp">
@@ -577,6 +619,7 @@
       }));
     }).catch(() => {});
   </script>
+  <script src="/newsletter.js?v=1" defer></script>
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
   <script>
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();

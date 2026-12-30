@@ -11,7 +11,7 @@ ideas	思考
 bio	软件专家、<a>PHP 核心贡献者</a>。10 余年来，我把想法变成可以持续扩展的产品，从第一行代码一直到上线。我的 RFC 将随 PHP 8.6 发布。
 cta	欢迎洽谈高级工程职位与咨询合作
 booktag	新书 · 2027 年 1 月出版
-bookdesc	一本阿拉伯语新书，英文版随后推出。留下邮箱，出版当天通知你。
+bookdesc	一本阿拉伯语新书，英文版随后推出。购买渠道将在本书页面公布。
 arrow	→
 projects	项目
 tldr	简介
@@ -52,6 +52,19 @@ cfvenue	开源 · 始于 2017 年 · JavaScript，无后端
 cftext	查看哪些 Codeforces 好友在线、他们在做什么题、下一场比赛何时开始。比较个人资料和评分曲线，并获取题目推荐。免费，无需账号，可安装到手机。
 writing	文章
 allposts	全部文章 →
+newshead	电子报
+newstext	通过邮件获取我的书籍、文章和项目的最新消息。没有垃圾邮件，可随时退订。邮件为英文。
+newssending	正在订阅…
+newsdone	订阅成功，谢谢。
+newspending	即将完成：请打开我们刚刚发送的邮件，确认您的邮箱地址。
+newsempty	请输入您的邮箱地址。
+newsinvalid	请输入有效的邮箱地址。
+newsbusy	尝试次数过多，请几分钟后再试。
+newsfailed	暂时无法订阅，请稍后再试。
+newsurl	https://khaledalam.net/zh/
+newslabel	邮箱地址
+newsholder	您的邮箱地址
+newsbutton	订阅
 experience	工作经历
 j1	PHP 核心与开源贡献者
 d1	2025 年 11 月 – 至今

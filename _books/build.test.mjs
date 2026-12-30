@@ -46,8 +46,7 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<html lang="ar" dir="rtl">/);
   for (const s of [
     'قريباً — يناير 2027', 'لا تكن عبداً لشيء', 'لا للأشخاص، لا للأشياء، لا للأماكن', 'كتاب جديد عن الحرية التي تبدأ من الداخل.',
-    'كن أول من يعرف', 'سجّل بريدك الإلكتروني ليصلك إشعار عند صدور الكتاب.', 'placeholder="بريدك الإلكتروني"',
-    'أخبرني عند صدوره', 'لن نرسل إليك رسائل مزعجة.', 'تم تسجيل بريدك بنجاح. سنخبرك فور صدور الكتاب.',
+    'أين تجد الكتاب؟', 'عرض تفاصيل الشراء', 'لم تُحدَّد أماكن البيع والسعر بعد.', 'href="/ar/#newsletter"',
   ]) assert.ok(html.includes(s), s);
   assert.match(html, /<title>لا تكن عبداً لشيء \| قريباً<\/title>/);
   assert.match(html, /<meta name="description" content="كتاب جديد قريباً في يناير 2027." \/>/);
@@ -59,19 +58,18 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<a href="\/ar\/books\/">الكتب<\/a>/, 'Arabic crumbs go to the Arabic library');
   assert.match(html, /<a class="home" href="\/ar\/">خالد علام<\/a>/);
   assert.ok(!html.includes('Khaled Alam</a>'), 'Arabic page names the author in Arabic');
-  assert.ok(!/price|سعر|\$|USD|AED/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'no price');
+  assert.ok(!/\$|USD|AED|EGP|جنيه/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'no price');
   assert.equal(ld(html).length, 1);
   assert.ok(ld(html)[0]['@graph'].some((n) => n['@type'] === 'Book' && n.author['@id'] === 'https://khaledalam.net/#person'));
-  // form wiring
-  assert.match(html, /action="https:\/\/views.khaledalam.net\/waitlist\/subscribe"/);
-  assert.match(html, /name="website" tabindex="-1"/);
-  assert.match(html, /<label class="sr-only" for="waitlist-email">/);
+  // nothing is sold or collected on the page itself
+  assert.ok(!/<form|stripe|checkout|type="email"/i.test(html));
+  assert.match(html, /<script src="\/books\/interest.js\?v=v" defer>/);
 });
 
 test('library: one card per record, from the data alone', () => {
   const html = renderLibrary(data, i18n);
   assert.equal((html.match(/<li class="book">/g) || []).length, data.books.length);
-  for (const s of ['<h1>Books by Khaled Alam</h1>', 'Arabic first, with English editions to follow.', 'Love sincerely.', 'href="/en/books/freedom/#signup-heading">Join the waitlist</a>', 'https://www.tiktok.com/@khaledalamspace', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/en/books/freedom/"', 'English edition planned'])
+  for (const s of ['<h1>Books by Khaled Alam</h1>', 'Arabic first, with English editions to follow.', 'Love sincerely.', 'href="/en/books/freedom/#where-to-buy">Where to buy</a>', 'https://www.tiktok.com/@khaledalamspace', 'Freedom', 'لا تكن عبداً لشيء', 'Do Not Be a Slave to Anything', 'Coming soon', 'January 2027', 'href="/en/books/freedom/"', 'English edition planned'])
     assert.ok(html.includes(s), s);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/" \/>/);
   const graph = ld(html)[0]['@graph'];
@@ -89,14 +87,14 @@ test('an English edition adds its own page and hreflang on both', () => {
     ...freedom,
     editions: {
       ...freedom.editions,
-      en: { path: '/en/books/freedom/', waitlist: true, title: 'Do Not Be a Slave to Anything', seoTitle: 'Do Not Be a Slave to Anything | Coming soon', seoDescription: 'A new book, coming January 2027.' },
+      en: { path: '/en/books/freedom/', title: 'Do Not Be a Slave to Anything', seoTitle: 'Do Not Be a Slave to Anything | Coming soon', seoDescription: 'A new book, coming January 2027.' },
     },
   };
   const ar = renderLanding(data, i18n, en, 'ar', 'v');
   const enHtml = renderLanding(data, i18n, en, 'en', 'v');
   assert.match(enHtml, /<html lang="en" dir="ltr">/);
   assert.match(enHtml, /<link rel="canonical" href="https:\/\/khaledalam.net\/en\/books\/freedom\/" \/>/);
-  assert.match(enHtml, /name="lang" value="en"/);
+  assert.match(enHtml, /data-book="freedom" data-lang="en"/);
   for (const h of [ar, enHtml]) {
     assert.match(h, /hreflang="ar" href="https:\/\/khaledalam.net\/books\/freedom\/"/);
     assert.match(h, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
@@ -106,7 +104,7 @@ test('an English edition adds its own page and hreflang on both', () => {
 test('English edition of Freedom: honest about which edition comes first', () => {
   const html = renderLanding(data, i18n, freedom, 'en', 'v');
   for (const s of ['Arabic edition · January 2027 · English edition to follow', 'Do Not Be a Slave to Anything', 'Not to people, not to things, not to places',
-    'when the English edition is released', 'href="/books/">Books</a>', 'href="/books/freedom/" hreflang="ar" lang="ar">العربية</a>'])
+    'See buying details', 'href="/#newsletter"', 'href="/books/">Books</a>', 'href="/books/freedom/" hreflang="ar" lang="ar">العربية</a>'])
     assert.ok(html.includes(s), s);
   assert.ok(!html.includes('Coming soon — January 2027'), 'the English edition is not dated January 2027');
   assert.ok(!/first book/i.test(html));
@@ -116,7 +114,7 @@ test('Arabic library: RTL, Arabic titles, links to the Arabic edition', () => {
   const html = renderLibrary(data, i18n, 'ar');
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/ar\/books\/" \/>/);
-  for (const s of ['<h1>كتب خالد علام</h1>', 'عن المؤلف', 'href="/books/freedom/#signup-heading">سجّل في قائمة الانتظار</a>', '<a href="/books/freedom/">لا تكن عبداً لشيء</a>', 'متوقع في', 'يناير 2027', 'النسخة الإنجليزية قادمة',
+  for (const s of ['<h1>كتب خالد علام</h1>', 'عن المؤلف', 'href="/books/freedom/#where-to-buy">أين تجد الكتاب؟</a>', '<a href="/books/freedom/">لا تكن عبداً لشيء</a>', 'متوقع في', 'يناير 2027', 'النسخة الإنجليزية قادمة',
     'hreflang="en" href="https://khaledalam.net/books/"', '<a href="/books/" hreflang="en" lang="en">English</a>', 'href="/ar/">→ خالد علام'])
     assert.ok(html.includes(s), s);
   const en = renderLibrary(data, i18n, 'en');
@@ -124,15 +122,17 @@ test('Arabic library: RTL, Arabic titles, links to the Arabic edition', () => {
   assert.ok(en.includes('<a href="/ar/books/" hreflang="ar" lang="ar">العربية</a>'));
 });
 
-test('buy section: hidden before release, shown once published with a price label', () => {
-  assert.ok(!renderLanding(data, i18n, freedom, 'ar', 'v').includes('data-buy'), 'not on sale while coming soon');
-  const out = { ...freedom, status: 'published', editions: { ...freedom.editions, ar: { ...freedom.editions.ar, buy: { priceLabel: 'PRICE', format: 'PDF' } } } };
-  const html = renderLanding(data, i18n, out, 'ar', 'v');
-  assert.match(html, /<form action="https:\/\/views.khaledalam.net\/store\/checkout" method="post" data-buy>/);
-  assert.match(html, /name="book" value="freedom"/);
-  assert.ok(html.includes('اشترِ الكتاب <span class="amount">PRICE</span>'));
-  assert.ok(!html.includes('data-waitlist'), 'waitlist form goes away once the book is out');
-  assert.ok(!renderLanding(data, i18n, out, 'en', 'v').includes('data-buy'), 'an edition without buy is not sold');
+test('where to buy: a placeholder until there are shops, then their links', () => {
+  assert.ok(!renderLanding(data, i18n, { ...freedom, whereToBuy: undefined }, 'ar', 'v').includes('data-shop'));
+  const shop = { id: 'my-shop', name: { ar: 'مكتبة', en: 'Shop <1>' }, url: 'https://shop.example/a?b=1&c=2', price: { ar: '١٠٠', en: 'EGP 100' } };
+  const out = { ...freedom, whereToBuy: { publisher: { ar: 'دار', en: 'House' }, shops: [shop, { id: 'fair', name: { ar: 'المعرض', en: 'Book fair' } }] } };
+  const html = renderLanding(data, i18n, out, 'en', 'v');
+  assert.ok(html.includes('<a href="https://shop.example/a?b=1&amp;c=2" target="_blank" rel="noopener" data-shop="my-shop">Shop &lt;1&gt;</a><span class="shop-note">EGP 100</span>'));
+  assert.ok(html.includes('<b>Book fair</b>') && html.includes('Publisher: House'));
+  assert.ok(!html.includes('not set yet'));
+  assert.deepEqual(validate({ ...data, books: [out] }, i18n), []);
+  const bad = { ...freedom, whereToBuy: { shops: [{ id: 'Bad Id', name: { ar: 'x' }, url: 'javascript:1' }] } };
+  assert.equal(validate({ ...data, books: [bad] }, i18n).length, 3);
 });
 
 test('sitemap update is idempotent', () => {
@@ -162,7 +162,7 @@ test('a draft book shows placeholders, never the unconfirmed cover, length or fo
 
 test('a confirmed book shows its cover, length and format', () => {
   const html = renderLibrary(confirmedData, i18n);
-  for (const s of ['125 pages', 'PDF eBook', '"numberOfPages": 125']) assert.ok(html.includes(s), s);
+  for (const s of ['125 pages', 'Printed book', '"numberOfPages": 125']) assert.ok(html.includes(s), s);
   assert.ok(!html.includes('cover-soon'));
   assert.match(renderLanding(confirmedData, i18n, confirmed, 'ar', 'v'), /width="1000" height="1419"/);
 });

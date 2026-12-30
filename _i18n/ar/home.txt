@@ -67,9 +67,9 @@ aria-label="X (تويتر)"
 ==
 <span class="tag">كتاب جديد · يصدر في يناير 2027</span>
 @@
-<span class="desc">A new book, in Arabic, with an English edition to follow. Leave your email to hear the day it's out.</span>
+<span class="desc">A new book, in Arabic, with an English edition to follow. Where to buy it will be announced on its page.</span>
 ==
-<span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. سجّل بريدك لتعرف يوم صدوره.</span>
+<span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. وسنعلن أماكن بيعه في صفحته.</span>
 @@
 <span class="go" aria-hidden="true">→</span>
 ==
@@ -333,3 +333,59 @@ aria-label="أفكار – YouTube: KhaledAlamSpace"
 inNamespace()</a>
 ==
 inNamespace()&lrm;</a>
+@@
+<h2 id="newsletter-heading">Newsletter</h2>
+==
+<h2 id="newsletter-heading">النشرة البريدية</h2>
+@@
+<p id="newsletter-text">News about my books, articles and projects, by email. No spam, and you can leave at any time.</p>
+==
+<p id="newsletter-text">أخبار كتبي ومقالاتي ومشاريعي على بريدك. بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.</p>
+@@
+data-sending="Signing you up…"
+==
+data-sending="جارٍ الاشتراك…"
+@@
+data-done="You’re subscribed. Thank you."
+==
+data-done="تم اشتراكك. شكراً لك."
+@@
+data-pending="Almost done: open the email we just sent you and confirm your address."
+==
+data-pending="بقيت خطوة واحدة: افتح الرسالة التي أرسلناها إليك الآن وأكّد بريدك."
+@@
+data-empty="Please enter your email address."
+==
+data-empty="يرجى كتابة بريدك الإلكتروني."
+@@
+data-invalid="Please enter a valid email address."
+==
+data-invalid="يرجى إدخال بريد إلكتروني صحيح."
+@@
+data-busy="Too many attempts. Please try again in a few minutes."
+==
+data-busy="محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد قليل."
+@@
+data-failed="We couldn’t sign you up right now. Please try again later."
+==
+data-failed="تعذّر الاشتراك الآن. يرجى المحاولة لاحقاً."
+@@
+name="source" value="https://khaledalam.net/"
+==
+name="source" value="https://khaledalam.net/ar/"
+@@
+for="newsletter-email">Email address</label>
+==
+for="newsletter-email">البريد الإلكتروني</label>
+@@
+placeholder="Your email address"
+==
+placeholder="بريدك الإلكتروني"
+@@
+<button type="submit">Subscribe</button>
+==
+<button type="submit">اشترك</button>
+@@
+name="lang" value="en"
+==
+name="lang" value="ar"

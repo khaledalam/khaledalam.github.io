@@ -7,29 +7,10 @@
     "published": "متوفر الآن",
     "books": "الكتب",
     "home": "خالد علام",
-    "signupHeading": "كن أول من يعرف",
-    "signupText": "سجّل بريدك الإلكتروني ليصلك إشعار عند صدور الكتاب.",
-    "emailLabel": "البريد الإلكتروني",
-    "emailPlaceholder": "بريدك الإلكتروني",
-    "submit": "أخبرني عند صدوره",
-    "submitting": "جارٍ التسجيل…",
-    "privacy": "لن نرسل إليك رسائل مزعجة.",
-    "success": "تم تسجيل بريدك بنجاح. سنخبرك فور صدور الكتاب.",
-    "successPending": "تحقّق من بريدك واضغط رابط التأكيد لإكمال التسجيل.",
-    "errors": {
-      "empty": "يرجى كتابة بريدك الإلكتروني.",
-      "invalid_email": "يرجى إدخال بريد إلكتروني صحيح.",
-      "rate_limited": "محاولات كثيرة خلال وقت قصير. حاول مرة أخرى بعد قليل.",
-      "server_error": "تعذّر التسجيل الآن. يرجى المحاولة لاحقاً."
-    },
     "homePath": "/ar/",
     "libraryPath": "/ar/books/",
     "languageName": "العربية",
     "navLabel": "التنقل",
-    "buyHeading": "اقرأ الكتاب الآن",
-    "buyText": "نسخة إلكترونية بصيغة {format}، يصلك رابط تنزيلها فور إتمام الدفع.",
-    "buyButton": "اشترِ الكتاب",
-    "buyNote": "الدفع آمن عبر Stripe، ويصلك رابط التنزيل على بريدك الإلكتروني.",
     "booksIntro": "بالعربية أولاً، وتتبعها النسخ الإنجليزية.",
     "booksSeoTitle": "الكتب — خالد علام",
     "booksSeoDescription": "كتب خالد علام بالعربية والإنجليزية. «لا تكن عبداً لشيء»: كتاب جديد عن الحرية التي تبدأ من الداخل، يصدر في يناير 2027.",
@@ -48,10 +29,8 @@
     "detailPages": "عدد الصفحات",
     "pagesUnit": "{n} صفحة",
     "formatNames": {
-      "pdf": "كتاب إلكتروني PDF"
+      "print": "كتاب ورقي"
     },
-    "ctaWaitlist": "سجّل في قائمة الانتظار",
-    "ctaBuy": "اشترِ الكتاب",
     "ctaMore": "عن الكتاب",
     "aboutHeading": "عن المؤلف",
     "aboutText": "خالد علام مختص في البرمجيات ومساهم في تطوير لغة PHP، بخبرة تزيد على عشر سنوات في بناء المنتجات الرقمية.",
@@ -60,7 +39,14 @@
     "videoHeading": "رسالة من المؤلف",
     "coverSoon": "الغلاف قريباً",
     "toBeAnnounced": "يُعلن لاحقاً",
-    "draftNote": "الغلاف وعدد الصفحات والصيغة قيد المراجعة، وسنعلنها قريباً."
+    "draftNote": "الغلاف وعدد الصفحات والصيغة قيد المراجعة، وسنعلنها قريباً.",
+    "ctaWhere": "أين تجد الكتاب؟",
+    "whereHeading": "أين تجد الكتاب؟",
+    "whereButton": "عرض تفاصيل الشراء",
+    "whereSoon": "لم تُحدَّد أماكن البيع والسعر بعد. ستجد هنا أماكن الشراء وروابطها فور الإعلان عنها.",
+    "whereList": "يمكنك شراء الكتاب من:",
+    "publisher": "الناشر",
+    "newsLink": "اشترك في النشرة البريدية ليصلك الجديد"
   },
   "en": {
     "dir": "ltr",
@@ -80,21 +66,6 @@
       "en": "English"
     },
     "plannedEdition": "{lang} edition planned",
-    "signupHeading": "Be the first to know",
-    "signupText": "Leave your email address and we will tell you when the book is released.",
-    "emailLabel": "Email address",
-    "emailPlaceholder": "Your email address",
-    "submit": "Tell me when it’s out",
-    "submitting": "Signing you up…",
-    "privacy": "No spam.",
-    "success": "You’re on the list. We’ll tell you as soon as the book is out.",
-    "successPending": "Check your inbox and click the confirmation link to finish signing up.",
-    "errors": {
-      "empty": "Please enter your email address.",
-      "invalid_email": "Please enter a valid email address.",
-      "rate_limited": "Too many attempts. Please try again in a few minutes.",
-      "server_error": "We couldn’t sign you up right now. Please try again later."
-    },
     "homePath": "/",
     "libraryPath": "/books/",
     "languageName": "English",
@@ -107,10 +78,8 @@
     "detailPages": "Length",
     "pagesUnit": "{n} pages",
     "formatNames": {
-      "pdf": "PDF eBook"
+      "print": "Printed book"
     },
-    "ctaWaitlist": "Join the waitlist",
-    "ctaBuy": "Get the book",
     "ctaMore": "About the book",
     "aboutHeading": "About the author",
     "aboutText": "Khaled Alam is a software specialist and PHP core contributor with more than ten years of experience building digital products.",
@@ -119,7 +88,14 @@
     "videoHeading": "A word from the author",
     "coverSoon": "Cover coming soon",
     "toBeAnnounced": "To be announced",
-    "draftNote": "The cover, length and format are still being finalized and will be announced soon."
+    "draftNote": "The cover, length and format are still being finalized and will be announced soon.",
+    "ctaWhere": "Where to buy",
+    "whereHeading": "Where to buy",
+    "whereButton": "See buying details",
+    "whereSoon": "The shops and the price are not set yet. You will find the shops and their links here as soon as they are announced.",
+    "whereList": "You can buy the book from:",
+    "publisher": "Publisher",
+    "newsLink": "Get news by email"
   },
   "es": {
     "dir": "ltr",
@@ -145,8 +121,6 @@
     "detailFormat": "Formato",
     "detailPages": "Extensión",
     "pagesUnit": "{n} páginas",
-    "ctaWaitlist": "Unirse a la lista de espera",
-    "ctaBuy": "Conseguir el libro",
     "ctaMore": "Sobre el libro",
     "aboutHeading": "Sobre el autor",
     "aboutText": "Khaled Alam es especialista en software y colaborador del núcleo de PHP, con más de diez años de experiencia creando productos digitales.",
@@ -157,10 +131,11 @@
       "en": "Inglés"
     },
     "formatNames": {
-      "pdf": "Libro electrónico PDF"
+      "print": "Libro impreso"
     },
     "coverSoon": "Portada próximamente",
-    "toBeAnnounced": "Por anunciar"
+    "toBeAnnounced": "Por anunciar",
+    "ctaWhere": "Dónde comprarlo"
   },
   "fr": {
     "dir": "ltr",
@@ -186,8 +161,6 @@
     "detailFormat": "Format",
     "detailPages": "Longueur",
     "pagesUnit": "{n} pages",
-    "ctaWaitlist": "Rejoindre la liste d’attente",
-    "ctaBuy": "Obtenir le livre",
     "ctaMore": "À propos du livre",
     "aboutHeading": "À propos de l’auteur",
     "aboutText": "Khaled Alam est spécialiste logiciel et contributeur au cœur de PHP, avec plus de dix ans d’expérience dans la création de produits numériques.",
@@ -198,10 +171,11 @@
       "en": "Anglais"
     },
     "formatNames": {
-      "pdf": "Livre numérique PDF"
+      "print": "Livre imprimé"
     },
     "coverSoon": "Couverture à venir",
-    "toBeAnnounced": "À annoncer"
+    "toBeAnnounced": "À annoncer",
+    "ctaWhere": "Où l’acheter"
   },
   "pt": {
     "dir": "ltr",
@@ -227,8 +201,6 @@
     "detailFormat": "Formato",
     "detailPages": "Tamanho",
     "pagesUnit": "{n} páginas",
-    "ctaWaitlist": "Entrar na lista de espera",
-    "ctaBuy": "Obter o livro",
     "ctaMore": "Sobre o livro",
     "aboutHeading": "Sobre o autor",
     "aboutText": "Khaled Alam é especialista em software e colaborador do núcleo do PHP, com mais de dez anos de experiência criando produtos digitais.",
@@ -239,10 +211,11 @@
       "en": "Inglês"
     },
     "formatNames": {
-      "pdf": "E-book em PDF"
+      "print": "Livro impresso"
     },
     "coverSoon": "Capa em breve",
-    "toBeAnnounced": "A anunciar"
+    "toBeAnnounced": "A anunciar",
+    "ctaWhere": "Onde comprar"
   },
   "id": {
     "dir": "ltr",
@@ -268,8 +241,6 @@
     "detailFormat": "Format",
     "detailPages": "Tebal",
     "pagesUnit": "{n} halaman",
-    "ctaWaitlist": "Gabung daftar tunggu",
-    "ctaBuy": "Dapatkan bukunya",
     "ctaMore": "Tentang buku ini",
     "aboutHeading": "Tentang penulis",
     "aboutText": "Khaled Alam adalah spesialis perangkat lunak dan kontributor inti PHP dengan pengalaman lebih dari sepuluh tahun membangun produk digital.",
@@ -280,10 +251,11 @@
       "en": "Bahasa Inggris"
     },
     "formatNames": {
-      "pdf": "Buku elektronik PDF"
+      "print": "Buku cetak"
     },
     "coverSoon": "Sampul segera hadir",
-    "toBeAnnounced": "Akan diumumkan"
+    "toBeAnnounced": "Akan diumumkan",
+    "ctaWhere": "Tempat membeli"
   },
   "ru": {
     "dir": "ltr",
@@ -309,8 +281,6 @@
     "detailFormat": "Формат",
     "detailPages": "Объём",
     "pagesUnit": "{n} стр.",
-    "ctaWaitlist": "Записаться в лист ожидания",
-    "ctaBuy": "Получить книгу",
     "ctaMore": "О книге",
     "aboutHeading": "Об авторе",
     "aboutText": "Khaled Alam — специалист по разработке ПО и контрибьютор ядра PHP с более чем десятилетним опытом создания цифровых продуктов.",
@@ -321,10 +291,11 @@
       "en": "английский"
     },
     "formatNames": {
-      "pdf": "Электронная книга PDF"
+      "print": "Печатная книга"
     },
     "coverSoon": "Обложка скоро появится",
-    "toBeAnnounced": "Будет объявлено позже"
+    "toBeAnnounced": "Будет объявлено позже",
+    "ctaWhere": "Где купить"
   },
   "zh": {
     "dir": "ltr",
@@ -350,8 +321,6 @@
     "detailFormat": "格式",
     "detailPages": "篇幅",
     "pagesUnit": "{n} 页",
-    "ctaWaitlist": "加入等候名单",
-    "ctaBuy": "获取本书",
     "ctaMore": "关于本书",
     "aboutHeading": "关于作者",
     "aboutText": "Khaled Alam 是软件专家、PHP 核心贡献者，拥有十余年数字产品开发经验。",
@@ -362,10 +331,11 @@
       "en": "英语"
     },
     "formatNames": {
-      "pdf": "PDF 电子书"
+      "print": "纸质书"
     },
     "coverSoon": "封面即将公布",
-    "toBeAnnounced": "待公布"
+    "toBeAnnounced": "待公布",
+    "ctaWhere": "购买渠道"
   },
   "hi": {
     "dir": "ltr",
@@ -391,8 +361,6 @@
     "detailFormat": "फ़ॉर्मैट",
     "detailPages": "लंबाई",
     "pagesUnit": "{n} पृष्ठ",
-    "ctaWaitlist": "प्रतीक्षा सूची में जुड़ें",
-    "ctaBuy": "किताब पाएँ",
     "ctaMore": "किताब के बारे में",
     "aboutHeading": "लेखक के बारे में",
     "aboutText": "Khaled Alam सॉफ़्टवेयर विशेषज्ञ और PHP कोर योगदानकर्ता हैं, जिन्हें डिजिटल प्रोडक्ट बनाने का दस साल से अधिक का अनुभव है।",
@@ -403,10 +371,11 @@
       "en": "अंग्रेज़ी"
     },
     "formatNames": {
-      "pdf": "PDF ई-बुक"
+      "print": "छपी हुई किताब"
     },
     "coverSoon": "आवरण जल्द आ रहा है",
-    "toBeAnnounced": "जल्द बताया जाएगा"
+    "toBeAnnounced": "जल्द बताया जाएगा",
+    "ctaWhere": "कहाँ से खरीदें"
   },
   "bn": {
     "dir": "ltr",
@@ -432,8 +401,6 @@
     "detailFormat": "ফরম্যাট",
     "detailPages": "দৈর্ঘ্য",
     "pagesUnit": "{n} পৃষ্ঠা",
-    "ctaWaitlist": "অপেক্ষমাণ তালিকায় যোগ দিন",
-    "ctaBuy": "বইটি নিন",
     "ctaMore": "বইটি সম্পর্কে",
     "aboutHeading": "লেখক সম্পর্কে",
     "aboutText": "Khaled Alam একজন সফটওয়্যার বিশেষজ্ঞ ও PHP কোরের অবদানকারী, ডিজিটাল পণ্য তৈরিতে তাঁর দশ বছরের বেশি অভিজ্ঞতা।",
@@ -444,10 +411,11 @@
       "en": "ইংরেজি"
     },
     "formatNames": {
-      "pdf": "PDF ই-বুক"
+      "print": "মুদ্রিত বই"
     },
     "coverSoon": "প্রচ্ছদ শীঘ্রই আসছে",
-    "toBeAnnounced": "শীঘ্রই জানানো হবে"
+    "toBeAnnounced": "শীঘ্রই জানানো হবে",
+    "ctaWhere": "কোথায় কিনবেন"
   },
   "ur": {
     "dir": "rtl",
@@ -473,8 +441,6 @@
     "detailFormat": "فارمیٹ",
     "detailPages": "ضخامت",
     "pagesUnit": "{n} صفحات",
-    "ctaWaitlist": "انتظار کی فہرست میں شامل ہوں",
-    "ctaBuy": "کتاب حاصل کریں",
     "ctaMore": "کتاب کے بارے میں",
     "aboutHeading": "مصنف کے بارے میں",
     "aboutText": "Khaled Alam سافٹ ویئر اسپیشلسٹ اور PHP کور کے معاون ہیں، جنہیں ڈیجیٹل پروڈکٹس بنانے کا دس سال سے زیادہ تجربہ ہے۔",
@@ -485,9 +451,10 @@
       "en": "انگریزی"
     },
     "formatNames": {
-      "pdf": "PDF ای بک"
+      "print": "چھپی ہوئی کتاب"
     },
     "coverSoon": "سرورق جلد آ رہا ہے",
-    "toBeAnnounced": "جلد اعلان کیا جائے گا"
+    "toBeAnnounced": "جلد اعلان کیا جائے گا",
+    "ctaWhere": "کہاں سے خریدیں"
   }
 }

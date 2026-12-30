@@ -11,7 +11,7 @@ ideas	Ideias
 bio	Especialista em software e <a>colaborador do núcleo do PHP</a>, com mais de 10 anos transformando ideias em produtos que escalam, da primeira linha de código à produção. Minha RFC faz parte do PHP 8.6.
 cta	Aberto a cargos seniores de engenharia e consultoria
 booktag	Novo livro · Janeiro de 2027
-bookdesc	Um novo livro em árabe, com uma edição em inglês a seguir. Deixe seu e-mail para saber o dia do lançamento.
+bookdesc	Um novo livro em árabe, com uma edição em inglês a seguir. Os locais de venda serão anunciados na página do livro.
 arrow	→
 projects	Projetos
 tldr	Resumo
@@ -52,6 +52,19 @@ cfvenue	Código aberto · desde 2017 · JavaScript, sem backend
 cftext	Veja quais amigos do Codeforces estão on-line, o que estão resolvendo e quando começa a próxima competição. Compare perfis e gráficos de rating e receba sugestões de problemas. Grátis, sem conta e pode ser instalado no celular.
 writing	Artigos
 allposts	Todos os artigos →
+newshead	Newsletter
+newstext	Novidades sobre os meus livros, artigos e projetos, por e-mail. Sem spam, e você pode sair quando quiser. Os e-mails são em inglês.
+newssending	Inscrevendo…
+newsdone	Inscrição feita. Obrigado.
+newspending	Falta pouco: abra o e-mail que acabamos de enviar e confirme o seu endereço.
+newsempty	Digite o seu e-mail.
+newsinvalid	Digite um e-mail válido.
+newsbusy	Muitas tentativas. Tente de novo em alguns minutos.
+newsfailed	Não foi possível fazer a inscrição agora. Tente mais tarde.
+newsurl	https://khaledalam.net/pt/
+newslabel	E-mail
+newsholder	Seu e-mail
+newsbutton	Inscrever-se
 experience	Experiência
 j1	Colaborador do núcleo do PHP e de código aberto
 d1	nov. 2025 – atual
