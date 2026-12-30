@@ -46,7 +46,7 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<html lang="ar" dir="rtl">/);
   for (const s of [
     'قريباً — يناير 2027', 'لا تكن عبداً لشيء', 'لا للأشخاص، لا للأشياء، لا للأماكن', 'كتاب جديد عن الحرية التي تبدأ من الداخل.',
-    'أين تجد الكتاب؟', 'عرض تفاصيل الشراء', '<p>قريباً</p>', 'href="/ar/#newsletter"',
+    'أين تجد الكتاب؟', 'عرض تفاصيل الشراء', '<p>سنعلن قريباً عن أماكن البيع.</p>', 'href="/ar/#newsletter"',
   ]) assert.ok(html.includes(s), s);
   assert.match(html, /<title>لا تكن عبداً لشيء \| قريباً<\/title>/);
   assert.match(html, /<meta name="description" content="كتاب جديد قريباً في يناير 2027." \/>/);
@@ -129,7 +129,7 @@ test('where to buy: a placeholder until there are shops, then their links', () =
   const html = renderLanding(data, i18n, out, 'en', 'v');
   assert.ok(html.includes('<a href="https://shop.example/a?b=1&amp;c=2" target="_blank" rel="noopener" data-shop="my-shop">Shop &lt;1&gt;</a><span class="shop-note">EGP 100</span>'));
   assert.ok(html.includes('<b>Book fair</b>') && html.includes('Publisher: House'));
-  assert.ok(!html.includes('<p>Soon</p>'));
+  assert.ok(!html.includes('<p>The shops will be announced soon.</p>'));
   assert.deepEqual(validate({ ...data, books: [out] }, i18n), []);
   const bad = { ...freedom, whereToBuy: { shops: [{ id: 'Bad Id', name: { ar: 'x' }, url: 'javascript:1' }] } };
   assert.equal(validate({ ...data, books: [bad] }, i18n).length, 3);
