@@ -14,8 +14,9 @@ ideas	</svg><span>⟦Ideas⟧</span></a></li>
 bio	⟦Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>\n        with 10+ years of turning ideas into products that scale, from the first line of code to production. My RFC ships in PHP 8.6.⟧
 cta	<p class="cta">⟦Open to senior engineering roles and consulting⟧ · 
 booktag	<span class="tag">⟦New book · Coming January 2027⟧</span>
-bookdesc	<span class="desc">⟦A new book, in Arabic, with an English edition to follow. Where to buy it will be announced on its page.⟧</span>
-arrow	<span class="go" aria-hidden="true">⟦→⟧</span>
+bookdesc	<p class="desc">⟦A new book, in Arabic, with an English edition to follow.⟧</p>
+bookgo	<a class="launch-go" href="/books/freedom/">⟦About the book⟧</a>
+bookvideo	aria-label="⟦Book announcement video⟧"
 projects	<h2 id="projects">⟦Projects⟧</h2>
 tldr	<span class="tag">⟦TLDR⟧</span>
 rfc	>⟦PHP RFC: Allow Object Property Writes on Objects Referenced by Constants⟧</a></h3>

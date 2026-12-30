@@ -11,8 +11,9 @@ ideas	Ideas
 bio	Especialista en software y <a>colaborador del núcleo de PHP</a>, con más de 10 años convirtiendo ideas en productos que escalan, desde la primera línea de código hasta producción. Mi RFC se publica en PHP 8.6.
 cta	Disponible para puestos sénior de ingeniería y consultoría
 booktag	Nuevo libro · Enero de 2027
-bookdesc	Un nuevo libro en árabe, al que seguirá una edición en inglés. En su página anunciaré dónde comprarlo.
-arrow	→
+bookdesc	Un nuevo libro en árabe, al que seguirá una edición en inglés.
+bookgo	Sobre el libro
+bookvideo	Vídeo de presentación del libro
 projects	Proyectos
 tldr	En breve
 rfc	RFC de PHP: permitir escribir en propiedades de objetos referenciados por constantes

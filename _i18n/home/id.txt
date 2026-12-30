@@ -11,8 +11,9 @@ ideas	Gagasan
 bio	Spesialis perangkat lunak dan <a>kontributor inti PHP</a> dengan pengalaman lebih dari 10 tahun mengubah ide menjadi produk yang siap berkembang, dari baris kode pertama hingga produksi. RFC saya dirilis di PHP 8.6.
 cta	Terbuka untuk posisi engineering senior dan konsultasi
 booktag	Buku baru · Terbit Januari 2027
-bookdesc	Buku baru berbahasa Arab, disusul edisi bahasa Inggris. Tempat membelinya akan diumumkan di halaman buku.
-arrow	→
+bookdesc	Buku baru berbahasa Arab, disusul edisi bahasa Inggris.
+bookgo	Tentang buku ini
+bookvideo	Video pengumuman buku
 projects	Proyek
 tldr	Singkatnya
 rfc	RFC PHP: Mengizinkan Penulisan Properti pada Objek yang Dirujuk Konstanta

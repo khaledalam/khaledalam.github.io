@@ -67,13 +67,17 @@ aria-label="X (تويتر)"
 ==
 <span class="tag">كتاب جديد · يصدر في يناير 2027</span>
 @@
-<span class="desc">A new book, in Arabic, with an English edition to follow. Where to buy it will be announced on its page.</span>
+<p class="desc">A new book, in Arabic, with an English edition to follow.</p>
 ==
-<span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. وسنعلن أماكن بيعه في صفحته.</span>
+<p class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية.</p>
 @@
-<span class="go" aria-hidden="true">→</span>
+<a class="launch-go" href="/books/freedom/">About the book</a>
 ==
-<span class="go" aria-hidden="true">←</span>
+<a class="launch-go" href="/books/freedom/">عن الكتاب</a>
+@@
+aria-label="Book announcement video"
+==
+aria-label="فيديو الإعلان عن الكتاب"
 @@
 <h2 id="projects">Projects</h2>
 ==

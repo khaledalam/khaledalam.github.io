@@ -11,8 +11,9 @@ ideas	思考
 bio	软件专家、<a>PHP 核心贡献者</a>。10 余年来，我把想法变成可以持续扩展的产品，从第一行代码一直到上线。我的 RFC 将随 PHP 8.6 发布。
 cta	欢迎洽谈高级工程职位与咨询合作
 booktag	新书 · 2027 年 1 月出版
-bookdesc	一本阿拉伯语新书，英文版随后推出。购买渠道将在本书页面公布。
-arrow	→
+bookdesc	一本阿拉伯语新书，英文版随后推出。
+bookgo	了解本书
+bookvideo	新书预告视频
 projects	项目
 tldr	简介
 rfc	PHP RFC：允许写入常量所引用对象的属性

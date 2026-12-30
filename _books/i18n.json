@@ -43,7 +43,7 @@
     "ctaWhere": "أين تجد الكتاب؟",
     "whereHeading": "أين تجد الكتاب؟",
     "whereButton": "عرض تفاصيل الشراء",
-    "whereSoon": "لم تُحدَّد أماكن البيع والسعر بعد. ستجد هنا أماكن الشراء وروابطها فور الإعلان عنها.",
+    "whereSoon": "قريباً",
     "whereList": "يمكنك شراء الكتاب من:",
     "publisher": "الناشر",
     "newsLink": "اشترك في النشرة البريدية ليصلك الجديد"
@@ -92,7 +92,7 @@
     "ctaWhere": "Where to buy",
     "whereHeading": "Where to buy",
     "whereButton": "See buying details",
-    "whereSoon": "The shops and the price are not set yet. You will find the shops and their links here as soon as they are announced.",
+    "whereSoon": "Soon",
     "whereList": "You can buy the book from:",
     "publisher": "Publisher",
     "newsLink": "Get news by email"
