@@ -1,0 +1,117 @@
+listTitle	Tasa de inflación por país, 1960–2031 — Khaled Alam
+desc	Tasa de inflación anual de 200 países de 1960 a 2031: últimas cifras, previsiones del FMI, gráficos históricos, comparaciones regionales y calculadora de poder adquisitivo. Datos abiertos del FMI y del Banco Mundial.
+ogtitle	Tasa de inflación por país, 1960–2031
+ogdesc	Inflación más reciente, previsiones del FMI e historial completo de 200 países, con datos abiertos del FMI y del Banco Mundial.
+ogalt	Khaled Alam — Especialista en software
+theme	Cambiar tema de color
+h1	Tasa de inflación por país
+lede	Inflación anual de precios al consumidor en unos 200 países, con historial completo desde 1960 y previsiones del FMI. Elige un país para ver sus gráficos y una calculadora de poder adquisitivo.
+source	Fuente: FMI (WEO) / Banco Mundial
+mapdesc	Mapa del mundo con los países coloreados según su última tasa de inflación anual. La tabla de abajo muestra las mismas cifras.
+continent	Continente
+search	Buscar país
+caption	Tasa de inflación anual por país, en porcentaje
+loading	Cargando datos…
+about1	<strong>Sobre los datos.</strong> «Último» es la cifra oficial más reciente: precios al consumidor comparados con el mismo mes (o trimestre) del año anterior. Para cada país procede de la fuente que publique el dato más nuevo: la base de IPC del FMI, la OCDE, el BPI, el Global Economic Monitor del Banco Mundial o el banco central nacional (Venezuela). Si ninguna tiene una cifra del último año, «Último» es la media anual más reciente, marcada como «media».
+about2	El historial, las medias y las previsiones usan la inflación media anual: las Perspectivas de la economía mundial del FMI desde 1980, y el Banco Mundial para los años anteriores y los huecos. Los años a partir de <span class="projyear">este año</span> son estimaciones y proyecciones del FMI y están señalados como tales. Cada día se comprueba automáticamente si hay cifras nuevas.
+cont	Todos|África|Asia|Europa|América|Australia
+contAus	Australia y Oceanía
+below0	Menos de 0
+mon	ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic
+period	{0} {1}
+quarter	{0}.º trim. {1}
+avgOf	media {0}
+worldY	Mundo, {0}
+worldF	Mundo, previsión {0}
+imfWorld	Agregado mundial del FMI
+imfProj	Proyección del FMI
+median	País mediano, {0}
+reporting	Países con datos: {0}
+dd	Inflación de dos dígitos, {0}
+nCountries	Países: {0}
+highest	Máxima: {0} {1}
+cols	País|Último, %|Anterior, %|Periodo|Media 5 años, %|Tendencia anual
+fcCol	Previsión FMI {0}, %
+trend	Tendencia {0}–{1}, de {2}% a {3}%
+up	sube
+down	baja
+same	sin cambios
+noMatch	Ningún país coincide.
+noData	sin datos
+legend	Última inflación, %
+allCountries	← Todos los países
+rateOf	{0}: tasa de inflación
+annualCpi	Inflación media anual (IPC), {0}–{1}
+latest	Último ({0})
+yoy	Interanual
+annualImf	Media anual · FMI WEO
+previous	Anterior ({0})
+annualAvg	Media anual {0}: {1}
+change	Variación
+pp	p. p.
+vs	frente a {0}
+fcNote	previsión FMI {0}: {1}
+nYearAvg	Media de {0} años
+peak	Máximo histórico
+lowest	Mínimo
+inYear	en {0}
+vol	Volatilidad
+sd	desviación típica, {0}–{1}
+ddYears	Años con dos dígitos
+ofYears	de {0} años con datos
+lastMonths	Últimos {0} meses, interanual
+lastQuarters	Últimos {0} trimestres, interanual
+moAria	Gráfico de líneas de la inflación interanual reciente. {0}.
+moCapMonth	Precios al consumidor comparados con el mismo mes del año anterior, %. Fuente: {0}.
+moCapQuarter	Precios al consumidor comparados con el mismo trimestre del año anterior, %. Fuente: {0}.
+history	Historial de inflación, {0}–{1}
+actual	Real
+estProj	Estimación / proyección del FMI (desde {0})
+histAria	Gráfico de líneas de la inflación anual por año. {0}. Los valores están en la tabla año por año de abajo.
+histCap	Inflación media anual de precios al consumidor, %.
+logNote	Escala logarítmica: cada línea equivale a diez veces la de abajo.
+wbNote	{0}: Banco Mundial; demás años: FMI WEO.
+imfOnly	FMI WEO.
+gapNote	Ninguna fuente tiene datos de {0}, por eso la línea se interrumpe ahí.
+cmpTitle	Comparación con {0} y el mundo
+world	Mundo
+cmpAria	Gráfico de líneas que compara {0} con {1} y la media mundial.
+cmpCap	Agregados regionales y mundiales del FMI, 1980–{0}. Línea discontinua: proyecciones.
+decTitle	Inflación media por década
+decAria	Gráfico de barras de la inflación media por década. {0}.
+decCap	Media de los años con datos en cada década, solo años reales. La década de {0} está incompleta.
+decLabel	{0}
+macTitle	Inflación y crecimiento real del PIB
+macTitleU	Inflación, crecimiento real del PIB y desempleo
+infl	Inflación
+gdp	Crecimiento real del PIB
+lurRate	Tasa de desempleo
+lur	Desempleo
+macAria	Gráfico de líneas de los indicadores macroeconómicos. {0}.
+macCap	Todo en porcentaje, FMI WEO, 1980–{0}. Línea discontinua: proyecciones.
+macNoU	El FMI no publica una serie de desempleo para este país.
+calc	Calculadora de poder adquisitivo
+amount	Cantidad
+inY	En el año
+worthIn	Equivale en
+yby	Datos año por año
+ybyCap	{0}: datos anuales, en porcentaje
+year	Año
+gdpShort	Crecimiento del PIB
+proj	(proy.)
+pageTitle	{0}: tasa de inflación, {1}–{2} — Khaled Alam
+tipProj	(proyección del FMI)
+decTip	Media: {0}% ({1} años)
+avg	Media
+enterAmt	Introduce una cantidad.
+twoYears	Elige dos años distintos.
+noFig	No hay cifra de inflación para {0}, así que no se puede calcular este periodo.
+usesProj	Usa proyecciones del FMI para {0}.
+calcOut	{0} unidades en {1} tenían el mismo poder adquisitivo que <b>{2}</b> unidades en {3}.
+calcUp	Los precios subieron un {0} entre {1} y {2} ({3}×), acumulando la inflación media de cada año.
+calcDown	Los precios bajaron un {0} entre {1} y {2} ({3}×), acumulando la inflación media de cada año.
+meta	Fuente: FMI (WEO) / Banco Mundial · Última actualización: {0}
+src	Fuente: <a1>FMI, {0}</a> (inflación, crecimiento del PIB, desempleo, agregados regionales) y <a2>Banco Mundial</a> (datos actualizados el {1}); últimas cifras de {2}. Última actualización: {3}. <a3>Descargar los datos (JSON)</a>.
+loadErr	No se pudieron cargar los datos. Recarga la página.
+regions	Mundo|Norte de África|África subsahariana|África|Oriente Medio|Asia Central y el Cáucaso|Asia y el Pacífico|Europa|Hemisferio occidental|Australia y Nueva Zelanda|Islas del Pacífico
+income	Ingreso alto|Ingreso mediano alto|Ingreso mediano bajo|Ingreso bajo

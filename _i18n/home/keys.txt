@@ -1,0 +1,96 @@
+title	<title>⟦Khaled Alam — Software Specialist⟧</title>
+title	content="⟦Khaled Alam — Software Specialist⟧"
+desc	content="⟦Khaled Alam, Software Specialist in Dubai: 10+ years building SaaS, PropTech and FinTech products with PHP/Laravel, React and AI. Author of a PHP 8.6 RFC.⟧"
+theme	aria-label="⟦Toggle colour theme⟧"
+role	<p class="role">⟦Software Specialist⟧</p>
+dubai	<span>⟦Dubai, UAE⟧</span>
+cv	<a href="/cv/">⟦CV⟧</a>
+books	<a href="/books/">⟦Books⟧</a>
+blog	<a href="https://blog.khaledalam.net">⟦Blog⟧</a>
+coding	aria-label="⟦Coding⟧ – YouTube
+coding	</svg><span>⟦Coding⟧</span></a></li>
+ideas	aria-label="⟦Ideas⟧ – YouTube
+ideas	</svg><span>⟦Ideas⟧</span></a></li>
+bio	⟦Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>\n        with 10+ years of turning ideas into products that scale, from the first line of code to production. My RFC ships in PHP 8.6.⟧
+cta	<p class="cta">⟦Open to senior engineering roles and consulting⟧ · 
+booktag	<span class="tag">⟦New book · Coming January 2027⟧</span>
+bookdesc	<span class="desc">⟦A new book, in Arabic, with an English edition to follow. Leave your email to hear the day it's out.⟧</span>
+arrow	<span class="go" aria-hidden="true">⟦→⟧</span>
+projects	<h2 id="projects">⟦Projects⟧</h2>
+tldr	<span class="tag">⟦TLDR⟧</span>
+rfc	>⟦PHP RFC: Allow Object Property Writes on Objects Referenced by Constants⟧</a></h3>
+rfcalt	alt="⟦PHP RFC: object property writes on constants, shipping in PHP 8.6⟧"
+merged	⟦Merged into php-src⟧</span></p>
+rfctext	</span>⟦An RFC I authored and implemented: <code>CONFIG-&gt;debug = true;</code> is now legal for global and class constants. A constant's binding stays immutable, but the object it holds was always mutable. The vote passed 17–2 and it ships in PHP 8.6.⟧
+commit	>⟦Commit⟧</a>
+post	>⟦Blog post⟧</a>
+play	>⟦Play⟧</a>
+demo	>⟦Demo⟧</a>
+docs	>⟦Docs⟧</a>
+open	>⟦Open⟧</a>
+rtsalt	alt="⟦Mini Command, a real-time strategy game in the browser⟧"
+rtsvenue	<p class="venue">⟦Browser game⟧ · TypeScript, Phaser, Cloudflare Workers</p>
+rtstext	</span>⟦A free online 1v1 real-time strategy game that runs in the browser, with live online multiplayer.⟧</p>
+avalt	alt="⟦Avatoon 3D talking avatar⟧"
+oss	<p class="venue">⟦Open source⟧ · React, React Native, Three Fiber</p>
+oss	<p class="venue">⟦Open source⟧ · PHP</p>
+oss	<span class="co">⟦Open source⟧</span>
+avtext	</span>⟦A React and React Native Three Fiber component for animated 3D avatars with lip-sync and head motion.⟧</p>
+corename	<h3>⟦PHP core contributions⟧</h3>
+corealt	alt="⟦Contributing to PHP core: a merged php-src pull request⟧"
+coretext	</span>⟦Merged patches to the PHP engine and the Reflection extension: new APIs, a bug fix, and code clean-ups.⟧</p>
+traits	>#20976 ⟦internal traits⟧</a>
+nan	>#22694 ⟦NAN fix⟧</a>
+unitalt	alt="⟦unit, a PHP library for physical quantities and unit conversions⟧"
+unittext	</span>⟦A lightweight PHP library for physical quantities and unit conversions, with arithmetic, precision formatting and dimensional analysis.⟧</p>
+othername	<h3>⟦Other open-source contributions⟧</h3>
+otheralt	alt="⟦Open-source contributions to phpMyAdmin, Symfony, the AWS SDK for PHP and GraphRAG⟧"
+othertext	</span>⟦Merged contributions to phpMyAdmin, the Symfony Demo application (Arabic translation) and the AWS SDK for PHP. In review: a fix for Microsoft GraphRAG so mixed-case entities are no longer dropped from communities.⟧</p>
+awssdk	>⟦AWS SDK for PHP⟧</a>
+review	>GraphRAG (⟦in review⟧)</a>
+inflname	<h3><a href="https://khaledalam.net/inflation-rate/">⟦Inflation Rate by Country⟧</a></h3>
+inflalt	alt="⟦Inflation rate by country: what 100 pounds could buy over time⟧"
+inflvenue	<p class="venue">⟦Free tool · open IMF, OECD, BIS and World Bank data⟧</p>
+infltext	</span>⟦Latest inflation for 200 countries, history back to 1960, IMF forecasts and a purchasing-power calculator. Updated daily from official data.⟧</p>
+cfalt	alt="⟦Codeforces Green Dot, showing which Codeforces friends are online⟧"
+cfvenue	<p class="venue">⟦Open source · since 2017 · JavaScript, no backend⟧</p>
+cftext	</span>⟦See which Codeforces friends are online, what they are solving, and when the next contest starts. Compare profiles and rating charts, and get problem suggestions. Free, no account, installs on your phone.⟧
+writing	<h2 id="writing">⟦Writing⟧ <a
+allposts	>⟦All posts →⟧</a></h2>
+experience	<h2 id="experience">⟦Experience⟧</h2>
+j1	<div class="t">⟦PHP core &amp; open-source contributor⟧ · 
+d1	<div class="d">⟦Nov 2025 – present⟧ <
+n1	<span class="note">⟦RFC merged into PHP 8.6⟧</span>
+j2	<div class="t">⟦Founder &amp; owner⟧ · 
+d2	<div class="d">⟦Feb 2025 – Feb 2026 · Dubai⟧ <
+n2	<span class="note">⟦500+ orders · main vendor for Gillette's activation at Dubai Festival City Mall⟧</span>
+j3	<div class="t">⟦Lead full-stack engineer⟧ · 
+c3	<span class="co">⟦Consumer app⟧</span>
+d3	<div class="d">⟦Apr 2024 – Mar 2025 · Dubai⟧ <
+n3	<span class="note">⟦Led a team of 7 · app reached #1 in the UAE App Store's Lifestyle chart⟧</span>
+j4	<div class="t">⟦Senior frontend engineer &amp; API integration specialist⟧ · 
+d4	<div class="d">⟦Apr – Jun 2025 · Abu Dhabi⟧<
+j5	<div class="t">⟦Senior full-stack engineer (contract)⟧ · 
+d5	<div class="d">⟦Nov 2022 – Mar 2024 · Malta, remote⟧ <
+n5	<span class="note">⟦High-traffic event websites for Misk; 100+ websites modernised⟧</span>
+j6	<div class="t">⟦Senior full-stack engineer⟧ · 
+d6	<div class="d">⟦Feb 2021 – Oct 2022 · Dubai⟧ <
+n6	<span class="note">⟦Clients including Victoria’s Secret PINK, STC and Arla Foods⟧</span>
+j7	<div class="t">⟦Software engineer &amp; AWS cloud solution architect⟧ · 
+d7	<div class="d">⟦Feb 2020 – Feb 2021 · Dallas⟧ <
+n7	<span class="note">⟦2020 Stand Out Engineer Award⟧</span>
+j8	<div class="t">⟦Full-stack developer⟧ · 
+d8	<div class="d">⟦Jan 2016 – Aug 2019 · Warsaw, remote⟧ <
+n8	<span class="note">⟦Worked on MintMe.com⟧</span>
+earlier	<p class="xp-earlier">⟦Earlier: Vola Solutions (senior full-stack engineer, 2020) and Kolega Kapital Indonesia (mobile engineer intern, 2019).⟧</p>
+recog	<dt>⟦Recognition⟧</dt>
+r1	<span>⟦IBM Research <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> listed solver⟧</span>
+r1d	<span class="yr">⟦Oct 2025⟧</span>
+r2	<span>⟦Reported a crash in Ubuntu's pyecm while factoring RSA-260, confirmed by maintainers (<a href="https://bugs.launchpad.net/ubuntu/+source/pyecm/+bug/1899312" target="_blank" rel="noopener">Launchpad #1899312</a>)⟧</span>
+r3	<span>⟦Qualified, Facebook Hacker Cup⟧</span>
+r4	<span>⟦1st place, Catalysts Coding Contest⟧</span>
+r5	<span>⟦Top 15 in Egypt, ACM ICPC ECPC⟧</span>
+edu	<dt>⟦Education⟧</dt>
+e1	<span>⟦M.Sc. Financial Engineering, Washington, D.C., United States⟧</span>
+e1d	<span class="yr">⟦2027 (exp.)⟧</span>
+e2	<span>⟦B.S. Computer Science, Faculty of Computers and Information, Mansoura, Egypt⟧</span>

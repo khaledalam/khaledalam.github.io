@@ -1,0 +1,17 @@
+    /* inflation-rate: mirror the layout for right-to-left */
+    .theme-toggle { right: auto; left: 16px; }
+    .top { padding-right: 0; padding-left: 48px; }
+    caption { text-align: right; }
+    caption[style*="-9999px"] { left: auto !important; right: -9999px; }
+    th, td { text-align: left; }
+    th:first-child, td:first-child { text-align: right; }
+    td.name small { margin-left: 0; margin-right: 6px; }
+    td.spark svg { margin-left: 0; margin-right: auto; }
+    .legend i { margin-right: 0; margin-left: 5px; }
+    .tip { direction: rtl; }
+    td.num, td.last { direction: ltr; }
+    .search::placeholder { text-align: right; }
+    @media (max-width: 760px) {
+      h1 { padding-right: 0; padding-left: 40px; }
+      th:first-child, td:first-child { left: auto; right: 0; }
+    }

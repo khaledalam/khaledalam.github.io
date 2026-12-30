@@ -1,0 +1,117 @@
+listTitle	Taxa de inflação por país, 1960–2031 — Khaled Alam
+desc	Taxa de inflação anual de 200 países de 1960 a 2031: números mais recentes, previsões do FMI, gráficos históricos, comparações regionais e calculadora de poder de compra. Dados abertos do FMI e do Banco Mundial.
+ogtitle	Taxa de inflação por país, 1960–2031
+ogdesc	Inflação mais recente, previsões do FMI e histórico completo de 200 países, com dados abertos do FMI e do Banco Mundial.
+ogalt	Khaled Alam — Especialista em software
+theme	Alternar tema de cores
+h1	Taxa de inflação por país
+lede	Inflação anual de preços ao consumidor em cerca de 200 países, com histórico completo desde 1960 e previsões do FMI. Escolha um país para ver os gráficos e uma calculadora de poder de compra.
+source	Fonte: FMI (WEO) / Banco Mundial
+mapdesc	Mapa-múndi com os países coloridos pela taxa de inflação anual mais recente. A tabela abaixo traz os mesmos números.
+continent	Continente
+search	Buscar país
+caption	Taxa de inflação anual por país, em porcentagem
+loading	Carregando dados…
+about1	<strong>Sobre os dados.</strong> “Último” é o número oficial mais recente: preços ao consumidor comparados com o mesmo mês (ou trimestre) do ano anterior. Para cada país, ele vem da fonte que publicar o dado mais novo: a base de IPC do FMI, a OCDE, o BIS, o Global Economic Monitor do Banco Mundial ou o banco central nacional (Venezuela). Quando nenhuma tem um número do último ano, “Último” é a média anual mais recente, marcada como “média”.
+about2	O histórico, as médias e as previsões usam a inflação média anual: o World Economic Outlook do FMI a partir de 1980 e o Banco Mundial para anos anteriores e lacunas. Os anos a partir de <span class="projyear">este ano</span> são estimativas e projeções do FMI e estão marcados como tal. Novos números são verificados automaticamente todos os dias.
+cont	Todos|África|Ásia|Europa|América|Austrália
+contAus	Austrália e Oceania
+below0	Abaixo de 0
+mon	jan.|fev.|mar.|abr.|mai.|jun.|jul.|ago.|set.|out.|nov.|dez.
+period	{0} {1}
+quarter	{0}º tri. {1}
+avgOf	média {0}
+worldY	Mundo, {0}
+worldF	Mundo, previsão {0}
+imfWorld	Agregado mundial do FMI
+imfProj	Projeção do FMI
+median	País mediano, {0}
+reporting	Países com dados: {0}
+dd	Inflação de dois dígitos, {0}
+nCountries	Países: {0}
+highest	Maior: {0} {1}
+cols	País|Último, %|Anterior, %|Período|Média 5 anos, %|Tendência anual
+fcCol	Previsão FMI {0}, %
+trend	Tendência {0}–{1}, de {2}% a {3}%
+up	alta
+down	queda
+same	sem mudança
+noMatch	Nenhum país encontrado.
+noData	sem dados
+legend	Inflação mais recente, %
+allCountries	← Todos os países
+rateOf	{0}: taxa de inflação
+annualCpi	Inflação média anual (IPC), {0}–{1}
+latest	Último ({0})
+yoy	Em 12 meses
+annualImf	Média anual · FMI WEO
+previous	Anterior ({0})
+annualAvg	Média anual {0}: {1}
+change	Variação
+pp	p.p.
+vs	em relação a {0}
+fcNote	previsão FMI {0}: {1}
+nYearAvg	Média de {0} anos
+peak	Recorde histórico
+lowest	Mínima
+inYear	em {0}
+vol	Volatilidade
+sd	desvio padrão, {0}–{1}
+ddYears	Anos de dois dígitos
+ofYears	de {0} anos com dados
+lastMonths	Últimos {0} meses, comparação anual
+lastQuarters	Últimos {0} trimestres, comparação anual
+moAria	Gráfico de linhas da inflação anual recente. {0}.
+moCapMonth	Preços ao consumidor comparados com o mesmo mês do ano anterior, %. Fonte: {0}.
+moCapQuarter	Preços ao consumidor comparados com o mesmo trimestre do ano anterior, %. Fonte: {0}.
+history	Histórico da inflação, {0}–{1}
+actual	Observado
+estProj	Estimativa / projeção do FMI (a partir de {0})
+histAria	Gráfico de linhas da inflação anual por ano. {0}. Os valores estão na tabela ano a ano abaixo.
+histCap	Inflação média anual de preços ao consumidor, %.
+logNote	Escala logarítmica: cada linha vale dez vezes a de baixo.
+wbNote	{0}: Banco Mundial; demais anos: FMI WEO.
+imfOnly	FMI WEO.
+gapNote	Nenhuma fonte tem dados de {0}, por isso a linha é interrompida ali.
+cmpTitle	Comparação com {0} e o mundo
+world	Mundo
+cmpAria	Gráfico de linhas comparando {0} com {1} e a média mundial.
+cmpCap	Agregados regionais e mundiais do FMI, 1980–{0}. Tracejado: projeções.
+decTitle	Inflação média por década
+decAria	Gráfico de barras da inflação média por década. {0}.
+decCap	Média dos anos com dados em cada década, somente anos observados. A década de {0} está incompleta.
+decLabel	{0}
+macTitle	Inflação e crescimento real do PIB
+macTitleU	Inflação, crescimento real do PIB e desemprego
+infl	Inflação
+gdp	Crescimento real do PIB
+lurRate	Taxa de desemprego
+lur	Desemprego
+macAria	Gráfico de linhas dos indicadores macroeconômicos. {0}.
+macCap	Tudo em porcentagem, FMI WEO, 1980–{0}. Tracejado: projeções.
+macNoU	O FMI não publica uma série de desemprego para este país.
+calc	Calculadora de poder de compra
+amount	Valor
+inY	No ano
+worthIn	Equivale em
+yby	Dados ano a ano
+ybyCap	{0}: dados anuais, em porcentagem
+year	Ano
+gdpShort	Crescimento do PIB
+proj	(proj.)
+pageTitle	{0}: taxa de inflação, {1}–{2} — Khaled Alam
+tipProj	(projeção do FMI)
+decTip	Média: {0}% ({1} anos)
+avg	Média
+enterAmt	Informe um valor.
+twoYears	Escolha dois anos diferentes.
+noFig	Não há dado de inflação para {0}, então não é possível calcular este período.
+usesProj	Usa projeções do FMI para {0}.
+calcOut	{0} unidades em {1} tinham o mesmo poder de compra que <b>{2}</b> unidades em {3}.
+calcUp	Os preços subiram {0} entre {1} e {2} ({3}×), acumulando a inflação média de cada ano.
+calcDown	Os preços caíram {0} entre {1} e {2} ({3}×), acumulando a inflação média de cada ano.
+meta	Fonte: FMI (WEO) / Banco Mundial · Última atualização: {0}
+src	Fonte: <a1>FMI, {0}</a> (inflação, crescimento do PIB, desemprego, agregados regionais) e <a2>Banco Mundial</a> (dados atualizados em {1}); números mais recentes: {2}. Última atualização: {3}. <a3>Baixar os dados (JSON)</a>.
+loadErr	Não foi possível carregar os dados. Recarregue a página.
+regions	Mundo|Norte da África|África Subsaariana|África|Oriente Médio|Ásia Central e Cáucaso|Ásia e Pacífico|Europa|Hemisfério Ocidental|Austrália e Nova Zelândia|Ilhas do Pacífico
+income	Renda alta|Renda média-alta|Renda média-baixa|Renda baixa

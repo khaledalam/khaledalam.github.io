@@ -1,0 +1,91 @@
+title	Khaled Alam — Especialista en software
+desc	Khaled Alam, especialista en software en Dubái: más de 10 años creando productos SaaS, PropTech y FinTech con PHP/Laravel, React e IA. Autor de un RFC de PHP 8.6.
+theme	Cambiar tema de color
+role	Especialista en software
+dubai	Dubái, EAU
+cv	CV
+books	Libros
+blog	Blog
+coding	Programación
+ideas	Ideas
+bio	Especialista en software y <a>colaborador del núcleo de PHP</a>, con más de 10 años convirtiendo ideas en productos que escalan, desde la primera línea de código hasta producción. Mi RFC se publica en PHP 8.6.
+cta	Disponible para puestos sénior de ingeniería y consultoría
+booktag	Nuevo libro · Enero de 2027
+bookdesc	Un nuevo libro en árabe, al que seguirá una edición en inglés. Deja tu correo y te avisaré el día que salga.
+arrow	→
+projects	Proyectos
+tldr	En breve
+rfc	RFC de PHP: permitir escribir en propiedades de objetos referenciados por constantes
+rfcalt	RFC de PHP: escritura en propiedades de objetos en constantes, disponible en PHP 8.6
+merged	Integrado en php-src
+rfctext	Un RFC que escribí e implementé: <code>1</code> ahora es válido para constantes globales y de clase. El vínculo de la constante sigue siendo inmutable, pero el objeto que contiene siempre fue mutable. Se aprobó por 17–2 y se publica en PHP 8.6.
+commit	Commit
+post	Artículo
+play	Jugar
+demo	Demo
+docs	Documentación
+open	Abrir
+rtsalt	Mini Command, un juego de estrategia en tiempo real en el navegador
+rtsvenue	Juego de navegador
+rtstext	Un juego gratuito de estrategia en tiempo real 1 contra 1 que funciona en el navegador, con multijugador en línea en vivo.
+avalt	Avatoon, avatar 3D que habla
+oss	Código abierto
+avtext	Un componente de Three Fiber para React y React Native que crea avatares 3D animados con sincronización labial y movimiento de cabeza.
+corename	Contribuciones al núcleo de PHP
+corealt	Contribuir al núcleo de PHP: un pull request integrado en php-src
+coretext	Parches integrados en el motor de PHP y en la extensión Reflection: nuevas API, la corrección de un error y limpieza de código.
+traits	traits internos
+nan	corrección de NAN
+unitalt	unit, una biblioteca de PHP para magnitudes físicas y conversión de unidades
+unittext	Una biblioteca ligera de PHP para magnitudes físicas y conversión de unidades, con aritmética, formato de precisión y análisis dimensional.
+othername	Otras contribuciones de código abierto
+otheralt	Contribuciones de código abierto a phpMyAdmin, Symfony, el AWS SDK para PHP y GraphRAG
+othertext	Contribuciones integradas en phpMyAdmin, la aplicación Symfony Demo (traducción al árabe) y el AWS SDK para PHP. En revisión: una corrección para Microsoft GraphRAG que evita que las entidades con mayúsculas y minúsculas mezcladas se pierdan en las comunidades.
+awssdk	AWS SDK para PHP
+review	en revisión
+inflname	Tasa de inflación por país
+inflalt	Tasa de inflación por país: lo que se podía comprar con 100 libras a lo largo del tiempo
+inflvenue	Herramienta gratuita · datos abiertos del FMI, la OCDE, el BPI y el Banco Mundial
+infltext	La inflación más reciente de 200 países, historial desde 1960, previsiones del FMI y una calculadora de poder adquisitivo. Se actualiza a diario con datos oficiales.
+cfalt	Codeforces Green Dot, que muestra qué amigos de Codeforces están en línea
+cfvenue	Código abierto · desde 2017 · JavaScript, sin backend
+cftext	Mira qué amigos de Codeforces están en línea, qué están resolviendo y cuándo empieza el próximo concurso. Compara perfiles y gráficos de rating, y recibe sugerencias de problemas. Gratis, sin cuenta y se instala en tu teléfono.
+writing	Artículos
+allposts	Todos los artículos →
+experience	Experiencia
+j1	Colaborador del núcleo de PHP y de código abierto
+d1	nov 2025 – actualidad
+n1	RFC integrado en PHP 8.6
+j2	Fundador y propietario
+d2	feb 2025 – feb 2026 · Dubái
+n2	Más de 500 pedidos · proveedor principal de la activación de Gillette en Dubai Festival City Mall
+j3	Ingeniero full-stack líder
+c3	App de consumo
+d3	abr 2024 – mar 2025 · Dubái
+n3	Dirigí un equipo de 7 personas · la app llegó al n.º 1 de Estilo de vida en la App Store de EAU
+j4	Ingeniero frontend sénior y especialista en integración de API
+d4	abr – jun 2025 · Abu Dabi
+j5	Ingeniero full-stack sénior (por contrato)
+d5	nov 2022 – mar 2024 · Malta, en remoto
+n5	Sitios de eventos con mucho tráfico para Misk; más de 100 sitios web modernizados
+j6	Ingeniero full-stack sénior
+d6	feb 2021 – oct 2022 · Dubái
+n6	Entre los clientes: Victoria’s Secret PINK, STC y Arla Foods
+j7	Ingeniero de software y arquitecto de soluciones en la nube de AWS
+d7	feb 2020 – feb 2021 · Dallas
+n7	Premio Stand Out Engineer 2020
+j8	Desarrollador full-stack
+d8	ene 2016 – ago 2019 · Varsovia, en remoto
+n8	Trabajé en MintMe.com
+earlier	Antes: Vola Solutions (ingeniero full-stack sénior, 2020) y Kolega Kapital Indonesia (prácticas como ingeniero móvil, 2019).
+recog	Reconocimientos
+r1	En la lista de quienes resolvieron el reto <a>“Ponder This”</a> de IBM Research
+r1d	oct 2025
+r2	Informé de un fallo en pyecm de Ubuntu al factorizar RSA-260, confirmado por los mantenedores (<a>Launchpad #1899312</a>)
+r3	Clasificado en Facebook Hacker Cup
+r4	1.er puesto, Catalysts Coding Contest
+r5	Entre los 15 primeros de Egipto, ACM ICPC ECPC
+edu	Formación
+e1	Máster en Ingeniería Financiera, Washington D. C., Estados Unidos
+e1d	2027 (previsto)
+e2	Grado en Informática, Facultad de Computación e Información, Mansura, Egipto

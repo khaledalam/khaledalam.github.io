@@ -1,0 +1,72 @@
+Arabic translations for inflation-rate/index.html → ar/inflation-rate/index.html
+The interface built by the page script is translated in the script itself (the AR string table),
+and country, region and income-group names come from inflation-rate/names-ar.json.
+
+@@
+<title>Inflation Rate by Country, 1960–2031 — Khaled Alam</title>
+==
+<title>معدل التضخم حسب الدولة، 1960–2031 — خالد علام</title>
+@@
+content="Annual inflation rate for 200 countries from 1960 to 2031: latest figures, IMF forecasts, history charts, regional comparisons and a purchasing-power calculator. Open IMF and World Bank data."
+==
+content="معدل التضخم السنوي في 200 دولة من 1960 إلى 2031: أحدث الأرقام، وتوقعات صندوق النقد الدولي، ورسوم بيانية للتاريخ، ومقارنات إقليمية، وحاسبة للقوة الشرائية. بيانات مفتوحة من صندوق النقد الدولي والبنك الدولي."
+@@
+<meta property="og:site_name" content="Khaled Alam" />
+==
+<meta property="og:site_name" content="خالد علام" />
+@@
+<meta property="og:title" content="Inflation Rate by Country, 1960–2031" />
+  <meta property="og:description" content="Latest inflation, IMF forecasts and full history for 200 countries, from open IMF and World Bank data." />
+==
+<meta property="og:title" content="معدل التضخم حسب الدولة، 1960–2031" />
+  <meta property="og:description" content="أحدث معدلات التضخم وتوقعات صندوق النقد الدولي والتاريخ الكامل لـ200 دولة، من بيانات صندوق النقد الدولي والبنك الدولي المفتوحة." />
+@@
+<meta property="og:image:alt" content="Khaled Alam — Software Specialist" />
+==
+<meta property="og:image:alt" content="خالد علام — متخصص برمجيات" />
+@@
+aria-label="Toggle colour theme"
+==
+aria-label="تبديل المظهر الفاتح والداكن"
+@@
+<a class="back" href="/">← Khaled Alam</a>
+==
+<a class="back" href="/">→ خالد علام</a>
+@@
+<h1 id="title">Inflation Rate by Country</h1>
+==
+<h1 id="title">معدل التضخم حسب الدولة</h1>
+@@
+<p class="lede">Annual consumer price inflation for about 200 countries, with full history back to 1960 and IMF forecasts. Select a country for its charts and a purchasing-power calculator.</p>
+        <p class="meta" id="metaline">Source: IMF WEO / World Bank</p>
+==
+<p class="lede">التضخم السنوي لأسعار المستهلك في نحو 200 دولة، مع التاريخ الكامل منذ عام 1960 وتوقعات صندوق النقد الدولي. اختر دولة لعرض رسومها البيانية وحاسبة القوة الشرائية.</p>
+        <p class="meta" id="metaline">المصدر: صندوق النقد الدولي / البنك الدولي</p>
+@@
+<desc id="mapdesc">World map of countries coloured by their latest annual inflation rate. The table below lists the same figures.</desc>
+==
+<desc id="mapdesc">خريطة العالم ملوّنة حسب آخر معدل تضخم سنوي في كل دولة. يعرض الجدول أدناه الأرقام نفسها.</desc>
+@@
+aria-label="Continent"
+==
+aria-label="القارة"
+@@
+placeholder="Search country…" aria-label="Search country"
+==
+placeholder="ابحث عن دولة…" aria-label="ابحث عن دولة"
+@@
+>Annual inflation rate by country, percent</caption>
+==
+>معدل التضخم السنوي حسب الدولة، بالنسبة المئوية</caption>
+@@
+class="loading">Loading data…</td>
+==
+class="loading">جارٍ تحميل البيانات…</td>
+@@
+<p><strong>About the data.</strong> “Last” is the most recent official figure: consumer prices compared with the same month (or quarter) a year earlier. For each country it comes from whichever of these publishes the newest figure: the IMF CPI dataset, the OECD, the BIS, the World Bank Global Economic Monitor, or the national central bank (Venezuela). Where none has a figure from the past year, “Last” is the latest annual average, marked “avg”.</p>
+      <p>The history, averages and forecasts use annual average inflation: the IMF World Economic Outlook from 1980, and the World Bank for earlier years and gaps. Years from <span class="projyear">this year</span> onward are IMF estimates and projections and are marked as such. New figures are checked for automatically every day.</p>
+      <p id="srcline">Source: IMF WEO / World Bank.</p>
+==
+<p><strong>عن البيانات.</strong> «آخر قراءة» هي أحدث رقم رسمي: أسعار المستهلك مقارنة بالشهر (أو الربع) نفسه قبل عام. ولكل دولة يُؤخذ الرقم من المصدر الذي ينشر أحدث قراءة من بين: بيانات مؤشر أسعار المستهلك لصندوق النقد الدولي، ومنظمة التعاون الاقتصادي والتنمية، وبنك التسويات الدولية، ومرصد الاقتصاد العالمي التابع للبنك الدولي، أو البنك المركزي الوطني (فنزويلا). وإذا لم يتوفر لدى أي منها رقم من العام الماضي، تكون «آخر قراءة» هي أحدث متوسط سنوي، مع الإشارة إليها بكلمة «متوسط».</p>
+      <p>يعتمد التاريخ والمتوسطات والتوقعات على متوسط التضخم السنوي: تقرير آفاق الاقتصاد العالمي لصندوق النقد الدولي منذ عام 1980، والبنك الدولي للسنوات السابقة والفجوات. السنوات من <span class="projyear">هذا العام</span> فصاعداً تقديرات وتوقعات لصندوق النقد الدولي، ومُشار إليها بذلك. يجري التحقق من الأرقام الجديدة تلقائياً كل يوم.</p>
+      <p id="srcline">المصدر: صندوق النقد الدولي / البنك الدولي.</p>

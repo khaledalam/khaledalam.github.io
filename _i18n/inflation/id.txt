@@ -1,0 +1,117 @@
+listTitle	Tingkat Inflasi per Negara, 1960–2031 — Khaled Alam
+desc	Tingkat inflasi tahunan 200 negara dari 1960 hingga 2031: angka terbaru, proyeksi IMF, grafik riwayat, perbandingan kawasan, dan kalkulator daya beli. Data terbuka IMF dan Bank Dunia.
+ogtitle	Tingkat Inflasi per Negara, 1960–2031
+ogdesc	Inflasi terbaru, proyeksi IMF, dan riwayat lengkap 200 negara, dari data terbuka IMF dan Bank Dunia.
+ogalt	Khaled Alam — Spesialis Perangkat Lunak
+theme	Ganti tema warna
+h1	Tingkat Inflasi per Negara
+lede	Inflasi harga konsumen tahunan untuk sekitar 200 negara, dengan riwayat lengkap sejak 1960 dan proyeksi IMF. Pilih negara untuk melihat grafiknya dan kalkulator daya beli.
+source	Sumber: IMF WEO / Bank Dunia
+mapdesc	Peta dunia dengan warna negara menurut tingkat inflasi tahunan terbaru. Tabel di bawah memuat angka yang sama.
+continent	Benua
+search	Cari negara
+caption	Tingkat inflasi tahunan per negara, persen
+loading	Memuat data…
+about1	<strong>Tentang data.</strong> “Terbaru” adalah angka resmi paling baru: harga konsumen dibandingkan dengan bulan (atau kuartal) yang sama setahun sebelumnya. Untuk setiap negara, angkanya diambil dari sumber yang menerbitkan data paling baru: dataset IHK IMF, OECD, BIS, Global Economic Monitor Bank Dunia, atau bank sentral nasional (Venezuela). Jika tidak ada yang memiliki angka dari setahun terakhir, “Terbaru” adalah rata-rata tahunan terakhir, ditandai “rata-rata”.
+about2	Riwayat, rata-rata, dan proyeksi memakai inflasi rata-rata tahunan: World Economic Outlook IMF sejak 1980, dan Bank Dunia untuk tahun-tahun sebelumnya serta data yang kosong. Tahun mulai <span class="projyear">tahun ini</span> dan seterusnya adalah estimasi dan proyeksi IMF dan ditandai demikian. Angka baru diperiksa secara otomatis setiap hari.
+cont	Semua|Afrika|Asia|Eropa|Amerika|Australia
+contAus	Australia dan Oseania
+below0	Di bawah 0
+mon	Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des
+period	{0} {1}
+quarter	K{0} {1}
+avgOf	rata-rata {0}
+worldY	Dunia, {0}
+worldF	Dunia, proyeksi {0}
+imfWorld	Agregat dunia IMF
+imfProj	Proyeksi IMF
+median	Negara median, {0}
+reporting	{0} negara melaporkan
+dd	Inflasi dua digit, {0}
+nCountries	{0} negara
+highest	Tertinggi: {0} {1}
+cols	Negara|Terbaru, %|Sebelumnya, %|Periode|Rata-rata 5 thn, %|Tren tahunan
+fcCol	Proyeksi IMF {0}, %
+trend	Tren {0}–{1}, dari {2}% ke {3}%
+up	naik
+down	turun
+same	tetap
+noMatch	Tidak ada negara yang cocok.
+noData	tidak ada data
+legend	Inflasi terbaru, %
+allCountries	← Semua negara
+rateOf	Tingkat inflasi {0}
+annualCpi	Inflasi IHK rata-rata tahunan, {0}–{1}
+latest	Terbaru ({0})
+yoy	Tahun ke tahun
+annualImf	Rata-rata tahunan · IMF WEO
+previous	Sebelumnya ({0})
+annualAvg	Rata-rata tahunan {0}: {1}
+change	Perubahan
+pp	poin
+vs	dibanding {0}
+fcNote	proyeksi IMF {0}: {1}
+nYearAvg	Rata-rata {0} tahun
+peak	Puncak tertinggi
+lowest	Terendah
+inYear	pada {0}
+vol	Volatilitas
+sd	simpangan baku, {0}–{1}
+ddYears	Tahun dua digit
+ofYears	dari {0} tahun yang memiliki data
+lastMonths	{0} bulan terakhir, tahun ke tahun
+lastQuarters	{0} kuartal terakhir, tahun ke tahun
+moAria	Grafik garis inflasi tahun ke tahun terbaru untuk {0}.
+moCapMonth	Harga konsumen dibandingkan bulan yang sama setahun sebelumnya, %. Sumber: {0}.
+moCapQuarter	Harga konsumen dibandingkan kuartal yang sama setahun sebelumnya, %. Sumber: {0}.
+history	Riwayat inflasi, {0}–{1}
+actual	Aktual
+estProj	Estimasi / proyeksi IMF (mulai {0})
+histAria	Grafik garis inflasi tahunan {0} per tahun. Nilainya ada di tabel per tahun di bawah.
+histCap	Inflasi harga konsumen rata-rata tahunan, %.
+logNote	Skala logaritmik, jadi setiap garis bernilai sepuluh kali garis di bawahnya.
+wbNote	{0}: Bank Dunia; tahun lainnya: IMF WEO.
+imfOnly	IMF WEO.
+gapNote	Kedua sumber tidak memiliki angka untuk {0}, jadi garisnya terputus di sana.
+cmpTitle	Dibandingkan dengan {0} dan dunia
+world	Dunia
+cmpAria	Grafik garis yang membandingkan {0} dengan {1} dan rata-rata dunia.
+cmpCap	Agregat kawasan dan dunia IMF, 1980–{0}. Garis putus-putus: proyeksi.
+decTitle	Inflasi rata-rata per dekade
+decAria	Grafik batang inflasi rata-rata per dekade untuk {0}.
+decCap	Rata-rata tahun yang memiliki data di setiap dekade, hanya tahun aktual. Dekade {0}-an belum lengkap.
+decLabel	{0}-an
+macTitle	Inflasi dan pertumbuhan PDB riil
+macTitleU	Inflasi, pertumbuhan PDB riil, dan pengangguran
+infl	Inflasi
+gdp	Pertumbuhan PDB riil
+lurRate	Tingkat pengangguran
+lur	Pengangguran
+macAria	Grafik garis indikator makroekonomi untuk {0}.
+macCap	Semua dalam persen, IMF WEO, 1980–{0}. Garis putus-putus: proyeksi.
+macNoU	IMF tidak menerbitkan data pengangguran untuk negara ini.
+calc	Kalkulator daya beli
+amount	Jumlah
+inY	Pada tahun
+worthIn	Setara pada
+yby	Data per tahun
+ybyCap	Data tahunan {0}, persen
+year	Tahun
+gdpShort	Pertumbuhan PDB
+proj	(proy.)
+pageTitle	Tingkat Inflasi {0}, {1}–{2} — Khaled Alam
+tipProj	(proyeksi IMF)
+decTip	Rata-rata: {0}% ({1} thn)
+avg	Rata-rata
+enterAmt	Masukkan jumlah.
+twoYears	Pilih dua tahun yang berbeda.
+noFig	Tidak ada angka inflasi untuk {0}, jadi periode ini tidak bisa dihitung.
+usesProj	Perhitungan ini memakai proyeksi IMF untuk {0}.
+calcOut	{0} unit pada {1} memiliki daya beli yang sama dengan <b>{2}</b> unit pada {3}.
+calcUp	Harga naik {0} antara {1} dan {2} ({3}×), dengan mengakumulasikan inflasi rata-rata setiap tahun.
+calcDown	Harga turun {0} antara {1} dan {2} ({3}×), dengan mengakumulasikan inflasi rata-rata setiap tahun.
+meta	Sumber: IMF WEO / Bank Dunia · Terakhir diperbarui {0}
+src	Sumber: <a1>IMF, {0}</a> (inflasi, pertumbuhan PDB, pengangguran, agregat kawasan) dan <a2>Bank Dunia</a> (data diperbarui {1}); angka terbaru dari {2}. Terakhir diperbarui {3}. <a3>Unduh data (JSON)</a>.
+loadErr	Data tidak dapat dimuat. Silakan muat ulang halaman.
+regions	Dunia|Afrika Utara|Afrika Sub-Sahara|Afrika|Timur Tengah|Asia Tengah dan Kaukasus|Asia dan Pasifik|Eropa|Belahan Bumi Barat|Australia dan Selandia Baru|Kepulauan Pasifik
+income	Pendapatan tinggi|Pendapatan menengah atas|Pendapatan menengah bawah|Pendapatan rendah

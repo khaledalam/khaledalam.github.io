@@ -1,0 +1,335 @@
+Arabic translations for index.html → ar/index.html
+Each "@@" block is an exact fragment of the English page; the "==" block below it replaces it.
+If the English page changes, the build names any fragment it can no longer find.
+
+@@
+<title>Khaled Alam — Software Specialist</title>
+==
+<title>خالد علام — متخصص برمجيات</title>
+@@
+content="Khaled Alam, Software Specialist in Dubai: 10+ years building SaaS, PropTech and FinTech products with PHP/Laravel, React and AI. Author of a PHP 8.6 RFC."
+==
+content="خالد علام، متخصص برمجيات في دبي: أكثر من 10 سنوات في بناء منتجات SaaS وPropTech وFinTech باستخدام PHP/Laravel وReact والذكاء الاصطناعي. صاحب مقترح RFC اعتُمد في PHP 8.6."
+@@
+content="Khaled Alam — Software Specialist"
+==
+content="خالد علام — متخصص برمجيات"
+@@
+<meta property="og:site_name" content="Khaled Alam" />
+==
+<meta property="og:site_name" content="خالد علام" />
+@@
+aria-label="Toggle colour theme"
+==
+aria-label="تبديل المظهر"
+@@
+<img class="photo" src="./Khaled_Alam_DP_Gray.webp" alt="Khaled Alam"
+==
+<img class="photo" src="./Khaled_Alam_DP_Gray.webp" alt="خالد علام"
+@@
+<p class="name">Khaled Alam</p>
+      <p class="role">Software Specialist</p>
+==
+<p class="name">خالد علام</p>
+      <p class="role">متخصص برمجيات</p>
+@@
+aria-label="X (Twitter)"
+==
+aria-label="X (تويتر)"
+@@
+<span>Dubai, UAE</span>
+==
+<span>دبي، الإمارات</span>
+@@
+<span><a href="/cv/">CV</a></span>
+==
+<span><a href="/cv/">السيرة الذاتية</a></span>
+@@
+<a href="/books/">Books</a>
+==
+<a href="/books/">الكتب</a>
+@@
+<a href="https://blog.khaledalam.net">Blog</a></li>
+==
+<a href="https://blog.khaledalam.net">المدونة</a></li>
+@@
+<h1>Khaled Alam</h1>
+==
+<h1>خالد علام</h1>
+@@
+        Software specialist and <a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">PHP core contributor</a>
+        with 10+ years of turning ideas into products that scale, from the first line of code to production. My RFC ships in PHP 8.6.
+==
+        متخصص برمجيات و<a href="https://wiki.php.net/rfc/const_object_property_write" target="_blank" rel="noopener">مساهم في نواة لغة PHP</a>،
+        بخبرة تتجاوز 10 سنوات في تحويل الأفكار إلى منتجات تنمو بثقة، من أول سطر برمجي حتى الإطلاق. ومقترحي (RFC) يصدر ضمن PHP 8.6.
+@@
+<span class="tag">New book · Coming January 2027</span>
+==
+<span class="tag">كتاب جديد · يصدر في يناير 2027</span>
+@@
+<span class="desc">A new book, in Arabic, with an English edition to follow. Leave your email to hear the day it's out.</span>
+==
+<span class="desc">كتاب جديد باللغة العربية، تليه نسخة إنجليزية. سجّل بريدك لتعرف يوم صدوره.</span>
+@@
+<span class="go" aria-hidden="true">→</span>
+==
+<span class="go" aria-hidden="true">←</span>
+@@
+<h2 id="projects">Projects</h2>
+==
+<h2 id="projects">المشاريع</h2>
+@@
+>PHP RFC: Allow Object Property Writes on Objects Referenced by Constants</a></h3>
+==
+>مقترح PHP: السماح بالكتابة على خصائص الكائنات المرتبطة بالثوابت</a></h3>
+@@
+Merged into php-src</span></p>
+==
+دُمج في php-src</span></p>
+@@
+<span class="tag">TLDR</span>An RFC I authored and implemented: <code>CONFIG-&gt;debug = true;</code> is now legal for global and class constants. A constant's binding stays immutable, but the object it holds was always mutable. The vote passed 17–2 and it ships in PHP 8.6.
+==
+<span class="tag">باختصار</span>مقترح كتبته ونفّذته: أصبحت العبارة <code>CONFIG-&gt;debug = true;</code> مسموحة للثوابت العامة وثوابت الأصناف. يبقى ربط الثابت غير قابل للتغيير، أما الكائن الذي يحمله فكان دائماً قابلاً للتعديل. أُقرّ المقترح بتصويت 17–2، ويصدر مع PHP 8.6.
+@@
+>Commit</a>
+==
+>التعديل في الكود</a>
+@@
+>Blog post</a>
+==
+>المقال</a>
+@@
+alt="Mini Command, a real-time strategy game in the browser"
+==
+alt="Mini Command، لعبة استراتيجية فورية في المتصفح"
+@@
+<p class="venue">Browser game · TypeScript, Phaser, Cloudflare Workers</p>
+          <p class="tldr"><span class="tag">TLDR</span>A free online 1v1 real-time strategy game that runs in the browser, with live online multiplayer.</p>
+==
+<p class="venue">لعبة متصفح · TypeScript وPhaser وCloudflare Workers</p>
+          <p class="tldr"><span class="tag">باختصار</span>لعبة استراتيجية فورية مجانية بين لاعبَين تعمل في المتصفح، مع لعب جماعي مباشر عبر الإنترنت.</p>
+@@
+>Play</a>
+==
+>العب</a>
+@@
+alt="Avatoon 3D talking avatar"
+==
+alt="شخصية Avatoon الناطقة ثلاثية الأبعاد"
+@@
+<p class="venue">Open source · React, React Native, Three Fiber</p>
+          <p class="tldr"><span class="tag">TLDR</span>A React and React Native Three Fiber component for animated 3D avatars with lip-sync and head motion.</p>
+==
+<p class="venue">مفتوح المصدر · React وReact Native وThree Fiber</p>
+          <p class="tldr"><span class="tag">باختصار</span>مكوّن لـ React وReact Native مبني على Three Fiber لشخصيات ثلاثية الأبعاد متحركة مع مزامنة الشفاه وحركة الرأس.</p>
+@@
+>Demo</a>
+==
+>عرض تجريبي</a>
+@@
+<p class="tldr"><span class="tag">TLDR</span>Merged patches to the PHP engine and the Reflection extension: new APIs, a bug fix, and code clean-ups.</p>
+==
+<p class="tldr"><span class="tag">باختصار</span>تعديلات مدموجة في محرك PHP وامتداد Reflection: واجهات برمجية جديدة، وإصلاح خلل، وتحسينات في الكود.</p>
+@@
+>#20976 internal traits</a>
+==
+>#20976 السمات الداخلية</a>
+@@
+>#22694 NAN fix</a>
+==
+>#22694 إصلاح NAN</a>
+@@
+<p class="venue">Open source · PHP</p>
+          <p class="tldr"><span class="tag">TLDR</span>A lightweight PHP library for physical quantities and unit conversions, with arithmetic, precision formatting and dimensional analysis.</p>
+==
+<p class="venue">مفتوح المصدر · PHP</p>
+          <p class="tldr"><span class="tag">باختصار</span>مكتبة PHP خفيفة للكميات الفيزيائية وتحويل الوحدات، تدعم العمليات الحسابية وتنسيق الدقة والتحليل البُعدي.</p>
+@@
+>Docs</a>
+==
+>التوثيق</a>
+@@
+<p class="tldr"><span class="tag">TLDR</span>Merged contributions to phpMyAdmin, the Symfony Demo application (Arabic translation) and the AWS SDK for PHP. In review: a fix for Microsoft GraphRAG so mixed-case entities are no longer dropped from communities.</p>
+==
+<p class="tldr"><span class="tag">باختصار</span>مساهمات مدموجة في phpMyAdmin وتطبيق Symfony Demo (الترجمة العربية) وAWS SDK لـ PHP. وقيد المراجعة: إصلاح في Microsoft GraphRAG كي لا تُحذف الكيانات ذات الأحرف المختلطة من المجتمعات.</p>
+@@
+>AWS SDK for PHP</a>
+==
+>AWS SDK لـ PHP</a>
+@@
+>GraphRAG (in review)</a>
+==
+>GraphRAG (قيد المراجعة)</a>
+@@
+<h2 id="writing">Writing <a class="more" href="https://blog.khaledalam.net">All posts →</a></h2>
+==
+<h2 id="writing">الكتابة <a class="more" href="https://blog.khaledalam.net">كل المقالات ←</a></h2>
+@@
+<ul class="posts" data-feed=
+==
+<ul class="posts" lang="en" dir="ltr" data-feed=
+@@
+<h2 id="experience">Experience</h2>
+==
+<h2 id="experience">الخبرات</h2>
+@@
+<div class="t">PHP core &amp; open-source contributor · <span class="co">Open source</span></div><div class="d">Nov 2025 – present <span class="note">RFC merged into PHP 8.6</span></div>
+==
+<div class="t">مساهم في نواة PHP ومشاريع مفتوحة المصدر · <span class="co">مفتوح المصدر</span></div><div class="d">نوفمبر 2025 – الآن <span class="note">اعتُمد مقترحي (RFC) ودُمج في PHP 8.6</span></div>
+@@
+<div class="t">Founder &amp; owner · <span class="co">CanvaMagnet</span></div><div class="d">Feb 2025 – Feb 2026 · Dubai <span class="note">500+ orders · main vendor for Gillette's activation at Dubai Festival City Mall</span></div>
+==
+<div class="t">مؤسس ومالك · <span class="co">CanvaMagnet</span></div><div class="d">فبراير 2025 – فبراير 2026 · دبي <span class="note">أكثر من 500 طلب · المورّد الرئيسي لفعالية Gillette في دبي فستيفال سيتي مول</span></div>
+@@
+<div class="t">Senior frontend engineer &amp; API integration specialist · <span class="co">Prepaire Labs</span></div><div class="d">Apr – Jun 2025 · Abu Dhabi</div>
+==
+<div class="t">مهندس واجهات أمامية أول ومتخصص في تكامل الواجهات البرمجية · <span class="co">Prepaire Labs</span></div><div class="d">أبريل – يونيو 2025 · أبوظبي</div>
+@@
+<div class="t">Senior full-stack engineer (contract) · <span class="co">9H Digital</span></div><div class="d">Nov 2022 – Mar 2024 · Malta, remote <span class="note">High-traffic event websites for Misk; 100+ websites modernised</span></div>
+==
+<div class="t">مهندس Full-Stack أول (بعقد) · <span class="co">9H Digital</span></div><div class="d">نوفمبر 2022 – مارس 2024 · مالطا، عن بُعد <span class="note">مواقع فعاليات عالية الزيارات لمؤسسة مسك؛ وتحديث أكثر من 100 موقع</span></div>
+@@
+<div class="t">Senior full-stack engineer · <span class="co">Amplify Marketing Agency</span></div><div class="d">Feb 2021 – Oct 2022 · Dubai <span class="note">Clients including Victoria’s Secret PINK, STC and Arla Foods</span></div>
+==
+<div class="t">مهندس Full-Stack أول · <span class="co">Amplify Marketing Agency</span></div><div class="d">فبراير 2021 – أكتوبر 2022 · دبي <span class="note">من العملاء: Victoria’s Secret PINK وSTC وArla Foods</span></div>
+@@
+<div class="t">Software engineer &amp; AWS cloud solution architect · <span class="co">Lead Liaison</span></div><div class="d">Feb 2020 – Feb 2021 · Dallas <span class="note">2020 Stand Out Engineer Award</span></div>
+==
+<div class="t">مهندس برمجيات ومعماري حلول سحابية على AWS · <span class="co">Lead Liaison</span></div><div class="d">فبراير 2020 – فبراير 2021 · دالاس <span class="note">جائزة المهندس المتميز لعام 2020</span></div>
+@@
+<div class="t">Full-stack developer · <span class="co">ABC Hosting</span></div><div class="d">Jan 2016 – Aug 2019 · Warsaw, remote <span class="note">Worked on MintMe.com</span></div>
+==
+<div class="t">مطوّر Full-Stack · <span class="co">ABC Hosting</span></div><div class="d">يناير 2016 – أغسطس 2019 · وارسو، عن بُعد <span class="note">عملت على MintMe.com</span></div>
+@@
+<p class="xp-earlier">Earlier: Vola Solutions (senior full-stack engineer, 2020) and Kolega Kapital Indonesia (mobile engineer intern, 2019).</p>
+==
+<p class="xp-earlier">قبل ذلك: Vola Solutions (مهندس Full-Stack أول، 2020) وKolega Kapital Indonesia (متدرب في تطوير تطبيقات الجوال، 2019).</p>
+@@
+<div><dt>Recognition</dt>
+==
+<div><dt>التقدير</dt>
+@@
+<li><span>IBM Research <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> listed solver</span><span class="yr">Oct 2025</span></li>
+          <li><span>Reported a crash in Ubuntu's pyecm while factoring RSA-260, confirmed by maintainers (<a href="https://bugs.launchpad.net/ubuntu/+source/pyecm/+bug/1899312" target="_blank" rel="noopener">Launchpad #1899312</a>)</span><span class="yr">2020</span></li>
+          <li><span>Qualified, Facebook Hacker Cup</span><span class="yr">2017, 2019</span></li>
+          <li><span>1st place, Catalysts Coding Contest</span><span class="yr">2018</span></li>
+          <li><span>Top 15 in Egypt, ACM ICPC ECPC</span><span class="yr">2018</span></li>
+==
+<li><span>ضمن من حلّوا تحدي <a href="https://research.ibm.com/blog/ponder-this-october-2025" target="_blank" rel="noopener">“Ponder This”</a> من IBM Research</span><span class="yr">أكتوبر 2025</span></li>
+          <li><span>أبلغت عن انهيار في أداة pyecm على Ubuntu أثناء تحليل RSA-260، وأكّده المطوّرون (<a href="https://bugs.launchpad.net/ubuntu/+source/pyecm/+bug/1899312" target="_blank" rel="noopener">Launchpad #1899312</a>)</span><span class="yr">2020</span></li>
+          <li><span>متأهل في Facebook Hacker Cup</span><span class="yr">2017، 2019</span></li>
+          <li><span>المركز الأول في Catalysts Coding Contest</span><span class="yr">2018</span></li>
+          <li><span>ضمن أفضل 15 في مصر في ACM ICPC ECPC</span><span class="yr">2018</span></li>
+@@
+<div><dt>Education</dt><dd><ul>
+          <li><span>M.Sc. Financial Engineering, Washington, D.C., United States</span><span class="yr">2027 (exp.)</span></li>
+          <li><span>B.S. Computer Science, Faculty of Computers and Information, Mansoura, Egypt</span><span class="yr">2015 – 2019</span></li>
+==
+<div><dt>التعليم</dt><dd><ul>
+          <li><span>ماجستير الهندسة المالية، واشنطن العاصمة، الولايات المتحدة</span><span class="yr">2027 (متوقع)</span></li>
+          <li><span>بكالوريوس علوم الحاسب، كلية الحاسبات والمعلومات، المنصورة، مصر</span><span class="yr">2015 – 2019</span></li>
+@@
+<span>© 2014–<span id="year">2026</span> Khaled Alam</span>
+==
+<span>© 2014–<span id="year">2026</span> خالد علام</span>
+@@
+<span><a href="https://blog.khaledalam.net">Blog</a> · <a href="https://github.com
+==
+<span><a href="https://blog.khaledalam.net">المدونة</a> · <a href="https://github.com
+@@
+<p class="cta">Open to senior engineering roles and consulting · 
+==
+<p class="cta">متاح لأدوار هندسية رفيعة وللاستشارات · 
+@@
+<h3>PHP core contributions</h3>
+==
+<h3>مساهمات في نواة PHP</h3>
+@@
+<h3>Other open-source contributions</h3>
+==
+<h3>مساهمات أخرى في مشاريع مفتوحة المصدر</h3>
+@@
+<h3><a href="https://khaledalam.net/inflation-rate/">Inflation Rate by Country</a></h3>
+==
+<h3><a href="https://khaledalam.net/inflation-rate/">معدل التضخم حسب الدولة</a></h3>
+@@
+<p class="venue">Free tool · open IMF, OECD, BIS and World Bank data</p>
+==
+<p class="venue">أداة مجانية · بيانات مفتوحة من صندوق النقد الدولي وOECD وBIS والبنك الدولي</p>
+@@
+<p class="tldr"><span class="tag">TLDR</span>Latest inflation for 200 countries, history back to 1960, IMF forecasts and a purchasing-power calculator. Updated daily from official data.</p>
+==
+<p class="tldr"><span class="tag">باختصار</span>أحدث أرقام التضخم لـ 200 دولة، وبيانات تاريخية منذ 1960، وتوقعات صندوق النقد الدولي، وحاسبة للقوة الشرائية. تُحدَّث يومياً من مصادر رسمية.</p>
+@@
+<a class="primary" href="https://khaledalam.net/inflation-rate/">Open</a>
+==
+<a class="primary" href="https://khaledalam.net/inflation-rate/">افتح الأداة</a>
+@@
+<a class="media" href="https://khaledalam.net/inflation-rate/">
+==
+<a class="media" href="https://khaledalam.net/inflation-rate/">
+@@
+alt="PHP RFC: object property writes on constants, shipping in PHP 8.6"
+==
+alt="مقترح PHP: الكتابة على خصائص الكائنات المرتبطة بالثوابت، ضمن PHP 8.6"
+@@
+alt="Contributing to PHP core: a merged php-src pull request"
+==
+alt="المساهمة في نواة PHP: طلب دمج مقبول في php-src"
+@@
+alt="unit, a PHP library for physical quantities and unit conversions"
+==
+alt="unit، مكتبة PHP للكميات الفيزيائية وتحويل الوحدات"
+@@
+alt="Open-source contributions to phpMyAdmin, Symfony, the AWS SDK for PHP and GraphRAG"
+==
+alt="مساهمات مفتوحة المصدر في phpMyAdmin وSymfony وحزمة AWS SDK لـ PHP وGraphRAG"
+@@
+alt="Inflation rate by country: what 100 pounds could buy over time"
+==
+alt="معدل التضخم حسب الدولة: ما كانت تشتريه 100 جنيه عبر السنين"
+@@
+<div class="t">Lead full-stack engineer · <span class="co">Consumer app</span></div><div class="d">Apr 2024 – Mar 2025 · Dubai <span class="note">Led a team of 7 · app reached #1 in the UAE App Store's Lifestyle chart</span></div>
+==
+<div class="t">مهندس Full-Stack رئيسي · <span class="co">تطبيق للمستهلكين</span></div><div class="d">أبريل 2024 – مارس 2025 · دبي <span class="note">قدت فريقاً من 7 أشخاص · تصدّر التطبيق فئة نمط الحياة في App Store الإمارات</span></div>
+
+@@
+alt="Codeforces Green Dot, showing which Codeforces friends are online"
+==
+alt="Codeforces Green Dot، يعرض أصدقاءك المتصلين الآن على Codeforces"
+
+@@
+<p class="venue">Open source · since 2017 · JavaScript, no backend</p>
+==
+<p class="venue">مفتوح المصدر · منذ 2017 · JavaScript، بلا خادم</p>
+
+@@
+<span class="tag">TLDR</span>See which Codeforces friends are online, what they are solving, and when the next contest starts. Compare profiles and rating charts, and get problem suggestions. Free, no account, installs on your phone.
+==
+<span class="tag">باختصار</span>اعرف أيّ أصدقائك متصل الآن على Codeforces، وماذا يحلّون، ومتى تبدأ المسابقة القادمة. قارن الملفات الشخصية ومنحنيات التقييم، واحصل على اقتراحات لمسائل تحلّها. مجاني، بلا حساب، ويمكن تثبيته على هاتفك.
+
+@@
+<a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">Open</a>
+==
+<a class="primary" href="https://khaledalam.net/codeforces-green-dot-web/">افتح</a>
+@@
+aria-label="Coding – YouTube: NinjoCoding"
+==
+aria-label="برمجة – YouTube: NinjoCoding"
+@@
+</svg><span>Coding</span></a></li>
+==
+</svg><span>برمجة</span></a></li>
+@@
+aria-label="Ideas – YouTube: KhaledAlamSpace"
+==
+aria-label="أفكار – YouTube: KhaledAlamSpace"
+@@
+</svg><span>Ideas</span></a></li>
+==
+</svg><span>أفكار</span></a></li>
+
+@@
+inNamespace()</a>
+==
+inNamespace()&lrm;</a>

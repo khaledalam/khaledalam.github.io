@@ -1,0 +1,11 @@
+title	CV — Khaled Alam
+desc	CV de Khaled Alam, spécialiste logiciel à Dubaï : ingénieur full-stack principal et contributeur au cœur de PHP, auteur d’une RFC intégrée à PHP 8.6.
+ogdesc	Ingénieur full-stack principal et contributeur au cœur de PHP, auteur d’une RFC intégrée à PHP 8.6.
+ogalt	Khaled Alam — Spécialiste logiciel
+h1	CV
+line	Ingénieur full-stack principal · Contributeur au cœur de PHP · Mis à jour en septembre 2026 · Le CV est en anglais
+download	Télécharger le PDF
+email	M’écrire
+frame	CV de Khaled Alam (PDF, en anglais)
+p1	CV de Khaled Alam, page 1
+p2	CV de Khaled Alam, page 2

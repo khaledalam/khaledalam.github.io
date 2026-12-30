@@ -1,0 +1,117 @@
+{
+  "site": "https://khaledalam.net",
+  "waitlistEndpoint": "https://views.khaledalam.net/waitlist/subscribe",
+  "storeCheckoutEndpoint": "https://views.khaledalam.net/store/checkout",
+  "social": [
+    { "name": "Instagram", "url": "https://www.instagram.com/khaledalamspace/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@khaledalamspace" },
+    { "name": "Facebook", "url": "https://www.facebook.com/khaledalamspace" },
+    { "name": "YouTube", "url": "https://www.youtube.com/@KhaledAlamSpace" }
+  ],
+  "books": [
+    {
+      "slug": "freedom",
+      "displayTitle": "Freedom",
+      "titleAr": "لا تكن عبداً لشيء",
+      "titleEn": "Do Not Be a Slave to Anything",
+      "subtitleAr": "لا للأشخاص، لا للأشياء، لا للأماكن",
+      "subtitleEn": "Not to people, not to things, not to places",
+      "coverImage": {
+        "src": "/books/freedom/cover.webp",
+        "srcSmall": "/books/freedom/cover-560.webp",
+        "width": 1000,
+        "height": 1419,
+        "alt": {
+          "ar": "غلاف كتاب «لا تكن عبداً لشيء»: مسافر وحيد تحت قوس حجري ضخم يواجه شروق الشمس فوق الجبال",
+          "en": "Cover of the book: a lone traveler beneath a monumental stone arch, facing a sunrise over the mountains",
+        "es": "Portada del libro: un viajero solitario bajo un arco de piedra monumental, frente al amanecer sobre las montañas",
+        "fr": "Couverture du livre : un voyageur solitaire sous une arche de pierre monumentale, face au lever du soleil sur les montagnes",
+        "pt": "Capa do livro: um viajante solitário sob um arco de pedra monumental, diante do nascer do sol sobre as montanhas",
+        "id": "Sampul buku: seorang pengelana sendirian di bawah lengkungan batu raksasa, menghadap matahari terbit di atas pegunungan",
+        "ru": "Обложка книги: одинокий путник под огромной каменной аркой встречает рассвет над горами",
+        "zh": "书籍封面：一位独行的旅人站在巨大的石拱之下，面向群山之上的日出",
+        "hi": "किताब का आवरण: पत्थर के विशाल मेहराब के नीचे एक अकेला यात्री, सामने पहाड़ों पर उगता सूरज",
+        "bn": "বইয়ের প্রচ্ছদ: বিশাল পাথরের খিলানের নিচে এক নিঃসঙ্গ পথিক, সামনে পাহাড়ের ওপর সূর্যোদয়",
+        "ur": "کتاب کا سرورق: پتھر کی ایک عظیم محراب کے نیچے تنہا مسافر، سامنے پہاڑوں پر طلوع ہوتا سورج"
+        }
+      },
+      "ogImage": { "src": "/books/freedom/og.jpg", "width": 1200, "height": 630 },
+      "draftOgImage": { "ar": "/books/freedom/og-soon.jpg", "en": "/en/books/freedom/og-soon.jpg" },
+      "tagline": { "ar": "أحب بصدق. عش بامتنان. واحتفظ بحريتك.", "en": "Love sincerely. Live with gratitude. And keep your freedom.",
+        "es": "Ama con sinceridad. Vive con gratitud. Y conserva tu libertad.",
+        "fr": "Aimez sincèrement. Vivez avec gratitude. Et gardez votre liberté.",
+        "pt": "Ame com sinceridade. Viva com gratidão. E guarde a sua liberdade.",
+        "id": "Cintailah dengan tulus. Hiduplah dengan rasa syukur. Dan jagalah kebebasanmu.",
+        "ru": "Любите искренне. Живите с благодарностью. И берегите свою свободу.",
+        "zh": "真诚地爱，感恩地活，守住你的自由。",
+        "hi": "सच्चे मन से प्यार करें। कृतज्ञता से जिएँ। और अपनी आज़ादी बचाए रखें।",
+        "bn": "আন্তরিকভাবে ভালোবাসুন। কৃতজ্ঞতায় বাঁচুন। আর নিজের স্বাধীনতা ধরে রাখুন।",
+        "ur": "خلوص سے محبت کریں۔ شکر گزاری سے جئیں۔ اور اپنی آزادی قائم رکھیں۔" },
+      "shortDescription": {
+        "ar": "كتاب عن الحرية التي تبدأ من الداخل: أن تحب الناس والأشياء والأماكن دون أن تصير عبداً لها.",
+        "en": "A book about the freedom that begins within: loving people, things and places without becoming a slave to them.",
+        "es": "Un libro sobre la libertad que empieza por dentro: amar a las personas, las cosas y los lugares sin convertirse en su esclavo.",
+        "fr": "Un livre sur la liberté qui commence à l’intérieur de soi : aimer les gens, les choses et les lieux sans en devenir l’esclave.",
+        "pt": "Um livro sobre a liberdade que começa por dentro: amar pessoas, coisas e lugares sem se tornar escravo deles.",
+        "id": "Buku tentang kebebasan yang dimulai dari dalam diri: mencintai orang, benda, dan tempat tanpa menjadi budaknya.",
+        "ru": "Книга о свободе, которая начинается внутри: любить людей, вещи и места, не становясь их рабом.",
+        "zh": "一本关于从内心开始的自由的书：去爱人、爱物、爱一方土地，却不沦为它们的奴隶。",
+        "hi": "उस आज़ादी के बारे में एक किताब जो भीतर से शुरू होती है: लोगों, चीज़ों और जगहों से प्यार करना, पर उनका ग़ुलाम न बनना।",
+        "bn": "সেই স্বাধীনতা নিয়ে একটি বই যা ভেতর থেকে শুরু হয়: মানুষ, জিনিস ও জায়গাকে ভালোবাসা, কিন্তু তাদের দাস না হয়ে।",
+        "ur": "اس آزادی کے بارے میں ایک کتاب جو اندر سے شروع ہوتی ہے: لوگوں، چیزوں اور جگہوں سے محبت کرنا، مگر ان کا غلام نہ بننا۔"
+      },
+      "format": "pdf",
+      "draft": true,
+      "publicationDate": "2027-01",
+      "status": "coming-soon",
+      "availableLanguages": ["ar"],
+      "plannedLanguages": ["en"],
+      "landingPageUrl": "/books/freedom/",
+      "editions": {
+        "ar": {
+          "path": "/books/freedom/",
+          "waitlist": true,
+          "video": {
+            "src": "/books/freedom/media/announcement-en.mp4",
+            "poster": "/books/freedom/media/announcement-en-poster.webp",
+            "width": 1080,
+            "height": 1920,
+            "name": "خالد علام يعلن عن كتابه الجديد «لا تكن عبداً لشيء»",
+            "description": "إعلان قصير من المؤلف، بالإنجليزية، عن كتابه الجديد وموعد صدوره في يناير 2027.",
+            "inLanguage": "en",
+            "uploadDate": "2026-12-24T14:38:27+02:00",
+            "duration": "PT45S"
+          },
+          "title": "لا تكن عبداً لشيء",
+          "subtitle": "لا للأشخاص، لا للأشياء، لا للأماكن",
+          "teaser": "كتاب جديد عن الحرية التي تبدأ من الداخل.",
+          "seoTitle": "لا تكن عبداً لشيء | قريباً",
+          "seoDescription": "كتاب جديد قريباً في يناير 2027."
+        },
+        "en": {
+          "path": "/en/books/freedom/",
+          "waitlist": true,
+          "video": {
+            "src": "/books/freedom/media/announcement-en.mp4",
+            "poster": "/books/freedom/media/announcement-en-poster.webp",
+            "width": 1080,
+            "height": 1920,
+            "name": "Khaled Alam announces a new book",
+            "description": "A short announcement from the author about the new book, coming in January 2027.",
+            "uploadDate": "2026-12-24T14:38:27+02:00",
+            "duration": "PT45S"
+          },
+          "coverImage": { "src": "/en/books/freedom/cover.webp", "srcSmall": "/en/books/freedom/cover-560.webp" },
+          "ogImage": { "src": "/en/books/freedom/og.jpg" },
+          "title": "Do Not Be a Slave to Anything",
+          "subtitle": "Not to people, not to things, not to places",
+          "announce": "Arabic edition · January 2027 · English edition to follow",
+          "teaser": "A new book about the freedom that begins within.",
+          "signupText": "Leave your email address and we will tell you when the English edition is released.",
+          "seoTitle": "Do Not Be a Slave to Anything | Coming soon",
+          "seoDescription": "A new book by Khaled Alam about the freedom that begins within. The Arabic edition is out in January 2027; an English edition will follow."
+        }
+      }
+    }
+  ]
+}

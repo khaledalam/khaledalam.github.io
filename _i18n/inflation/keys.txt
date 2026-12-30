@@ -1,0 +1,18 @@
+listTitle	<title>⟦Inflation Rate by Country, 1960–2031 — Khaled Alam⟧</title>
+desc	content="⟦Annual inflation rate for 200 countries from 1960 to 2031: latest figures, IMF forecasts, history charts, regional comparisons and a purchasing-power calculator. Open IMF and World Bank data.⟧"
+ogtitle	content="⟦Inflation Rate by Country, 1960–2031⟧"
+ogdesc	content="⟦Latest inflation, IMF forecasts and full history for 200 countries, from open IMF and World Bank data.⟧"
+ogalt	content="⟦Khaled Alam — Software Specialist⟧"
+theme	aria-label="⟦Toggle colour theme⟧"
+h1	<h1 id="title">⟦Inflation Rate by Country⟧</h1>
+lede	<p class="lede">⟦Annual consumer price inflation for about 200 countries, with full history back to 1960 and IMF forecasts. Select a country for its charts and a purchasing-power calculator.⟧</p>
+source	id="metaline">⟦Source: IMF WEO / World Bank⟧</p>
+source	id="srcline">⟦Source: IMF WEO / World Bank⟧.</p>
+mapdesc	<desc id="mapdesc">⟦World map of countries coloured by their latest annual inflation rate. The table below lists the same figures.⟧</desc>
+continent	aria-label="⟦Continent⟧"
+search	placeholder="⟦Search country⟧…"
+search	aria-label="⟦Search country⟧"
+caption	>⟦Annual inflation rate by country, percent⟧</caption>
+loading	class="loading">⟦Loading data…⟧</td>
+about1	<p>⟦<strong>About the data.</strong> “Last” is the most recent official figure: consumer prices compared with the same month (or quarter) a year earlier. For each country it comes from whichever of these publishes the newest figure: the IMF CPI dataset, the OECD, the BIS, the World Bank Global Economic Monitor, or the national central bank (Venezuela). Where none has a figure from the past year, “Last” is the latest annual average, marked “avg”.⟧</p>
+about2	<p>⟦The history, averages and forecasts use annual average inflation: the IMF World Economic Outlook from 1980, and the World Bank for earlier years and gaps. Years from <span class="projyear">this year</span> onward are IMF estimates and projections and are marked as such. New figures are checked for automatically every day.⟧</p>

@@ -1,0 +1,117 @@
+listTitle	各国通货膨胀率，1960–2031 — Khaled Alam
+desc	200 个国家和地区 1960 年至 2031 年的年度通货膨胀率：最新数据、IMF 预测、历史图表、区域比较和购买力计算器。数据来自 IMF 和世界银行的开放数据。
+ogtitle	各国通货膨胀率，1960–2031
+ogdesc	200 个国家和地区的最新通胀、IMF 预测与完整历史，来自 IMF 和世界银行的开放数据。
+ogalt	Khaled Alam — 软件专家
+theme	切换颜色主题
+h1	各国通货膨胀率
+lede	约 200 个国家和地区的年度消费者价格通胀，包含自 1960 年以来的完整历史和 IMF 预测。选择一个国家即可查看图表和购买力计算器。
+source	来源：IMF WEO / 世界银行
+mapdesc	世界地图，各国按最新年度通胀率着色。下方表格列出相同的数据。
+continent	大洲
+search	搜索国家
+caption	各国年度通货膨胀率（百分比）
+loading	正在加载数据…
+about1	<strong>关于数据。</strong>“最新”指最近一次官方数据：消费者价格与上年同月（或同季度）相比的变化。每个国家取以下来源中发布最新数据的一个：IMF CPI 数据集、OECD、BIS、世界银行全球经济监测，或该国央行（委内瑞拉）。如果这些来源在过去一年都没有数据，“最新”则为最近一年的年平均值，并标注“平均”。
+about2	历史、平均值和预测均采用年平均通胀率：1980 年起来自 IMF《世界经济展望》，更早年份和缺失数据来自世界银行。从<span class="projyear">今年</span>起的年份为 IMF 的估计和预测，并已相应标注。系统每天自动检查是否有新数据。
+cont	全部|非洲|亚洲|欧洲|美洲|澳大利亚
+contAus	澳大利亚和大洋洲
+below0	低于 0
+mon	1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月
+period	{1}年{0}
+quarter	{1}年第{0}季度
+avgOf	{0} 年平均
+worldY	全球，{0} 年
+worldF	全球，{0} 年预测
+imfWorld	IMF 全球总计
+imfProj	IMF 预测
+median	中位数国家，{0} 年
+reporting	{0} 个国家有数据
+dd	两位数通胀，{0} 年
+nCountries	{0} 个国家
+highest	最高：{0} {1}
+cols	国家|最新，%|上期，%|时期|5 年平均，%|年度趋势
+fcCol	IMF {0} 年预测，%
+trend	{0}–{1} 年趋势，从 {2}% 到 {3}%
+up	上升
+down	下降
+same	不变
+noMatch	没有匹配的国家。
+noData	无数据
+legend	最新通胀率，%
+allCountries	← 所有国家
+rateOf	{0}通货膨胀率
+annualCpi	年平均 CPI 通胀率，{0}–{1}
+latest	最新（{0}）
+yoy	同比
+annualImf	年平均 · IMF WEO
+previous	上期（{0}）
+annualAvg	{0} 年平均：{1}
+change	变化
+pp	个百分点
+vs	与{0}相比
+fcNote	IMF {0} 年预测：{1}
+nYearAvg	{0} 年平均
+peak	历史最高
+lowest	历史最低
+inYear	{0} 年
+vol	波动性
+sd	标准差，{0}–{1}
+ddYears	两位数通胀年份
+ofYears	共 {0} 年有数据
+lastMonths	最近 {0} 个月，同比
+lastQuarters	最近 {0} 个季度，同比
+moAria	{0}近期同比通胀折线图。
+moCapMonth	消费者价格与上年同月相比，%。来源：{0}。
+moCapQuarter	消费者价格与上年同季度相比，%。来源：{0}。
+history	通胀历史，{0}–{1}
+actual	实际值
+estProj	IMF 估计 / 预测（{0} 年起）
+histAria	{0}各年度通胀折线图。具体数值见下方逐年表格。
+histCap	消费者价格年平均通胀率，%。
+logNote	采用对数刻度，每条网格线是下一条的十倍。
+wbNote	{0}：世界银行；其他年份：IMF WEO。
+imfOnly	IMF WEO。
+gapNote	两个来源均无 {0} 年的数据，因此折线在该处断开。
+cmpTitle	与{0}及全球比较
+world	全球
+cmpAria	{0}与{1}及全球平均值的比较折线图。
+cmpCap	IMF 区域和全球总计，1980–{0}。虚线：预测。
+decTitle	各年代平均通胀率
+decAria	{0}各年代平均通胀率柱状图。
+decCap	每个年代中有数据年份的平均值，仅计实际年份。{0} 年代尚不完整。
+decLabel	{0} 年代
+macTitle	通胀与实际 GDP 增长
+macTitleU	通胀、实际 GDP 增长与失业率
+infl	通胀率
+gdp	实际 GDP 增长
+lurRate	失业率
+lur	失业率
+macAria	{0}宏观经济指标折线图。
+macCap	均为百分比，IMF WEO，1980–{0}。虚线：预测。
+macNoU	IMF 未发布该国的失业率数据。
+calc	购买力计算器
+amount	金额
+inY	年份
+worthIn	折算到
+yby	逐年数据
+ybyCap	{0}年度数据（百分比）
+year	年份
+gdpShort	GDP 增长
+proj	（预测）
+pageTitle	{0}通货膨胀率，{1}–{2} — Khaled Alam
+tipProj	（IMF 预测）
+decTip	平均：{0}%（{1} 年）
+avg	平均
+enterAmt	请输入金额。
+twoYears	请选择两个不同的年份。
+noFig	没有 {0} 年的通胀数据，因此无法计算该时期。
+usesProj	此计算使用了 IMF 对 {0} 年的预测。
+calcOut	{1} 年的 {0} 单位货币与 {3} 年的 <b>{2}</b> 单位货币购买力相同。
+calcUp	{1} 年至 {2} 年间价格上涨了 {0}（{3}×），按每年平均通胀率累计计算。
+calcDown	{1} 年至 {2} 年间价格下降了 {0}（{3}×），按每年平均通胀率累计计算。
+meta	来源：IMF WEO / 世界银行 · 最后更新：{0}
+src	来源：<a1>IMF {0}</a>（通胀、GDP 增长、失业率、区域总计）和<a2>世界银行</a>（数据更新于 {1}）；最新数据来自 {2}。最后更新：{3}。<a3>下载数据（JSON）</a>。
+loadErr	无法加载数据，请重新加载页面。
+regions	全球|北非|撒哈拉以南非洲|非洲|中东|中亚和高加索|亚太地区|欧洲|西半球|澳大利亚和新西兰|太平洋岛国
+income	高收入|中高收入|中低收入|低收入

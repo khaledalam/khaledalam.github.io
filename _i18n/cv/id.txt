@@ -1,0 +1,11 @@
+title	CV — Khaled Alam
+desc	CV Khaled Alam, spesialis perangkat lunak di Dubai: lead full-stack engineer dan kontributor inti PHP, penulis RFC yang dirilis di PHP 8.6.
+ogdesc	Lead full-stack engineer dan kontributor inti PHP, penulis RFC yang dirilis di PHP 8.6.
+ogalt	Khaled Alam — Spesialis Perangkat Lunak
+h1	CV
+line	Lead full-stack engineer · Kontributor inti PHP · Diperbarui September 2026 · CV tersedia dalam bahasa Inggris
+download	Unduh PDF
+email	Kirim email
+frame	CV Khaled Alam (PDF, bahasa Inggris)
+p1	CV Khaled Alam, halaman 1
+p2	CV Khaled Alam, halaman 2

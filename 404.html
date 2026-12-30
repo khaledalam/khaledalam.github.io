@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found · الصفحة غير موجودة</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/logo.png" type="image/png" sizes="256x256" />
+  <style>
+    :root { --bg: #f9fafb; --fg: #111827; --muted: #6b7280; --accent: #2563eb; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0f; --fg: #f3f4f6; --muted: #9ca3af; --accent: #60a5fa; } }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.5rem;
+      background: var(--bg); color: var(--fg); text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    h1 { font-size: 3rem; margin: 0; letter-spacing: -0.03em; }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; margin: 0 0.6rem; }
+    a:hover { text-decoration: underline; }
+    [lang="ar"] { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+    .ar { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,127,127,.25); }
+  </style>
+
+  <!-- Google Analytics (async, never blocks rendering). No page views are sent for visitors who send Do Not Track or Global Privacy Control. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE9JR3KNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
+      gtag("js", new Date());
+      gtag("config", "G-1VE9JR3KNR");
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p>There's nothing at this address.</p>
+    <p><a href="/">Khaled Alam</a><a href="https://blog.khaledalam.net">Blog</a><a href="/mini-command/">Mini Command</a></p>
+    <div class="ar" lang="ar" dir="rtl">
+      <p>لا توجد صفحة على هذا العنوان.</p>
+      <p><a href="/ar/">خالد علام</a><a href="/ar/books/">الكتب</a><a href="https://blog.khaledalam.net">المدونة</a></p>
+    </div>
+    <p class="tr" lang="zh-Hans" data-path="/zh/" hidden>此地址没有任何页面。 <a href="/zh/">Khaled Alam</a></p>
+    <p class="tr" lang="hi" data-path="/hi/" hidden>इस पते पर कोई पेज नहीं है। <a href="/hi/">Khaled Alam</a></p>
+    <p class="tr" lang="es" data-path="/es/" hidden>No hay ninguna página en esta dirección. <a href="/es/">Khaled Alam</a></p>
+    <p class="tr" lang="fr" data-path="/fr/" hidden>Il n’y a aucune page à cette adresse. <a href="/fr/">Khaled Alam</a></p>
+    <p class="tr" lang="bn" data-path="/bn/" hidden>এই ঠিকানায় কোনো পেজ নেই। <a href="/bn/">Khaled Alam</a></p>
+    <p class="tr" lang="pt-BR" data-path="/pt/" hidden>Não há nenhuma página neste endereço. <a href="/pt/">Khaled Alam</a></p>
+    <p class="tr" lang="id" data-path="/id/" hidden>Tidak ada halaman di alamat ini. <a href="/id/">Khaled Alam</a></p>
+    <p class="tr" lang="ur" dir="rtl" data-path="/ur/" hidden>اس پتے پر کوئی صفحہ نہیں ہے۔ <a href="/ur/">Khaled Alam</a></p>
+    <p class="tr" lang="ru" data-path="/ru/" hidden>По этому адресу ничего нет. <a href="/ru/">Khaled Alam</a></p>
+  </main>
+  <script>
+    // Arabic first for visitors who came from an Arabic page.
+    document.querySelectorAll(".tr").forEach(function (p) { if (location.pathname.indexOf(p.dataset.path) === 0) { p.hidden = false; p.style.color = "var(--fg)"; document.querySelector("h1").after(p); } });
+    if (location.pathname.indexOf("/ar/") === 0) { var m = document.querySelector("main"), a = document.querySelector(".ar"); a.classList.remove("ar"); a.style.marginBottom = "2rem"; m.insertBefore(a, m.querySelector("p")); }
+  </script>
+  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
+  <script>
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
+      s.charset = "UTF-8";
+      s.setAttribute("crossorigin", "*");
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+title	<title>⟦CV — Khaled Alam⟧</title>
+title	<meta property="og:title" content="⟦CV — Khaled Alam⟧" />
+desc	content="⟦CV of Khaled Alam, Software Specialist in Dubai: lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6.⟧"
+ogdesc	content="⟦Lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6.⟧"
+ogalt	content="⟦Khaled Alam — Software Specialist⟧"
+h1	<h1>⟦CV⟧</h1>
+line	<p>⟦Lead Full-Stack Engineer · PHP Core Contributor · Updated September 2026⟧</p>
+download	</svg>⟦Download PDF⟧</a>
+email	">⟦Email me⟧</a>
+frame	title="⟦Khaled Alam CV (PDF)⟧"
+p1	alt="⟦Khaled Alam CV, page 1⟧"
+p2	alt="⟦Khaled Alam CV, page 2⟧"

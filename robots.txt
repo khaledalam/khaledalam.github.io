@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khaledalam.net/sitemap.xml
+Sitemap: https://khaledalam.net/mini-command/sitemap.xml

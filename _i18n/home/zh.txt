@@ -1,0 +1,91 @@
+title	Khaled Alam — 软件专家
+desc	Khaled Alam，常驻迪拜的软件专家：10 余年使用 PHP/Laravel、React 和 AI 打造 SaaS、PropTech 与 FinTech 产品，PHP 8.6 一项 RFC 的作者。
+theme	切换颜色主题
+role	软件专家
+dubai	阿联酋迪拜
+cv	简历
+books	书籍
+blog	博客
+coding	编程
+ideas	思考
+bio	软件专家、<a>PHP 核心贡献者</a>。10 余年来，我把想法变成可以持续扩展的产品，从第一行代码一直到上线。我的 RFC 将随 PHP 8.6 发布。
+cta	欢迎洽谈高级工程职位与咨询合作
+booktag	新书 · 2027 年 1 月出版
+bookdesc	一本阿拉伯语新书，英文版随后推出。留下邮箱，出版当天通知你。
+arrow	→
+projects	项目
+tldr	简介
+rfc	PHP RFC：允许写入常量所引用对象的属性
+rfcalt	PHP RFC：写入常量中对象的属性，随 PHP 8.6 发布
+merged	已合并到 php-src
+rfctext	由我撰写并实现的 RFC：<code>1</code> 现在可用于全局常量和类常量。常量的绑定依然不可变，但它所持有的对象本来就是可变的。该提案以 17–2 的投票通过，随 PHP 8.6 发布。
+commit	提交记录
+post	博客文章
+play	开始游戏
+demo	演示
+docs	文档
+open	打开
+rtsalt	Mini Command，浏览器中的即时战略游戏
+rtsvenue	网页游戏
+rtstext	一款免费的 1 对 1 即时战略游戏，直接在浏览器中运行，支持实时在线对战。
+avalt	Avatoon 会说话的 3D 虚拟形象
+oss	开源
+avtext	基于 Three Fiber 的 React 与 React Native 组件，用于制作带口型同步和头部动作的 3D 动画虚拟形象。
+corename	PHP 核心贡献
+corealt	参与 PHP 核心开发：一个已合并的 php-src 拉取请求
+coretext	已合并到 PHP 引擎和 Reflection 扩展的补丁：新 API、一处缺陷修复以及代码清理。
+traits	内部 trait
+nan	NAN 修复
+unitalt	unit，用于物理量和单位换算的 PHP 库
+unittext	轻量级 PHP 库，用于处理物理量和单位换算，支持算术运算、精度格式化和量纲分析。
+othername	其他开源贡献
+otheralt	对 phpMyAdmin、Symfony、AWS SDK for PHP 和 GraphRAG 的开源贡献
+othertext	已合并到 phpMyAdmin、Symfony Demo 应用（阿拉伯语翻译）和 AWS SDK for PHP 的贡献。审核中：为 Microsoft GraphRAG 提交的修复，使大小写混合的实体不再从社区中丢失。
+awssdk	AWS SDK for PHP
+review	审核中
+inflname	各国通货膨胀率
+inflalt	各国通货膨胀率：100 镑在不同年代能买到什么
+inflvenue	免费工具 · 来自 IMF、OECD、BIS 和世界银行的开放数据
+infltext	200 个国家和地区的最新通胀数据、追溯至 1960 年的历史、IMF 预测以及购买力计算器。每日根据官方数据更新。
+cfalt	Codeforces Green Dot，显示哪些 Codeforces 好友在线
+cfvenue	开源 · 始于 2017 年 · JavaScript，无后端
+cftext	查看哪些 Codeforces 好友在线、他们在做什么题、下一场比赛何时开始。比较个人资料和评分曲线，并获取题目推荐。免费，无需账号，可安装到手机。
+writing	文章
+allposts	全部文章 →
+experience	工作经历
+j1	PHP 核心与开源贡献者
+d1	2025 年 11 月 – 至今
+n1	RFC 已合并到 PHP 8.6
+j2	创始人兼所有者
+d2	2025 年 2 月 – 2026 年 2 月 · 迪拜
+n2	500 多笔订单 · 吉列（Gillette）在 Dubai Festival City Mall 推广活动的主要供应商
+j3	首席全栈工程师
+c3	消费类应用
+d3	2024 年 4 月 – 2025 年 3 月 · 迪拜
+n3	带领 7 人团队 · 应用登上阿联酋 App Store 生活类排行榜第 1 名
+j4	高级前端工程师兼 API 集成专家
+d4	2025 年 4 月 – 6 月 · 阿布扎比
+j5	高级全栈工程师（合同制）
+d5	2022 年 11 月 – 2024 年 3 月 · 马耳他，远程
+n5	为 Misk 打造高流量活动网站；完成 100 多个网站的现代化改造
+j6	高级全栈工程师
+d6	2021 年 2 月 – 2022 年 10 月 · 迪拜
+n6	客户包括 Victoria’s Secret PINK、STC 和 Arla Foods
+j7	软件工程师兼 AWS 云解决方案架构师
+d7	2020 年 2 月 – 2021 年 2 月 · 达拉斯
+n7	2020 年 Stand Out Engineer 奖
+j8	全栈开发工程师
+d8	2016 年 1 月 – 2019 年 8 月 · 华沙，远程
+n8	参与 MintMe.com 的开发
+earlier	更早：Vola Solutions（高级全栈工程师，2020）和 Kolega Kapital Indonesia（移动开发实习生，2019）。
+recog	荣誉
+r1	入选 IBM Research <a>“Ponder This”</a> 解题者名单
+r1d	2025 年 10 月
+r2	在分解 RSA-260 时发现并报告 Ubuntu 的 pyecm 崩溃问题，已获维护者确认（<a>Launchpad #1899312</a>）
+r3	Facebook Hacker Cup 晋级
+r4	Catalysts Coding Contest 第 1 名
+r5	ACM ICPC ECPC 埃及前 15 名
+edu	教育背景
+e1	金融工程硕士，美国华盛顿哥伦比亚特区
+e1d	2027（预计）
+e2	计算机科学学士，计算机与信息学院，埃及曼苏拉
