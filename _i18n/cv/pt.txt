@@ -1,4 +1,4 @@
-title	Currículo — Khaled Alam
+title	CV de Khaled Alam: engenheiro full-stack e colaborador do PHP
 desc	Currículo de Khaled Alam, especialista em software em Dubai: engenheiro full-stack líder e colaborador do núcleo do PHP, autor de uma RFC incluída no PHP 8.6.
 ogdesc	Engenheiro full-stack líder e colaborador do núcleo do PHP, autor de uma RFC incluída no PHP 8.6.
 ogalt	Khaled Alam — Especialista em software
@@ -9,3 +9,16 @@ email	Escreva para mim
 frame	Currículo de Khaled Alam (PDF, em inglês)
 p1	Currículo de Khaled Alam, página 1
 p2	Currículo de Khaled Alam, página 2
+sumH	Resumo
+sum	Khaled Alam é engenheiro full-stack em Dubai, com dez anos de experiência em PHP e Laravel, React e Next.js, TypeScript e sistemas de IA e LLM em produção. É autor de uma RFC incluída no PHP 8.6.
+expH	Experiência
+e1	Makyee, Dubai: engenheiro full-stack líder, 2024–2025. Liderou uma equipe de 7 engenheiros e criou o app imobiliário em React Native que foi o nº 1 em Lifestyle na App Store dos EAU no lançamento.
+e2	9H Digital, Malta: engenheiro full-stack sênior, 2022–2024. Criou sites de eventos de alto tráfego e melhorou o desempenho de mais de 100 sites.
+e3	Amplify Marketing Agency, Dubai: engenheiro full-stack sênior, 2021–2022. Liderou uma equipe pequena em projetos para Victoria's Secret PINK, STC e Arla Foods.
+e4	Antes disso: Lead Liaison, ABC Hosting, um estágio de engenharia na Amazon e trabalho em C++ para a Cohere, para treinar e avaliar modelos de IA.
+ossH	Código aberto
+oss	Autor da RFC do PHP 8.6 sobre escrita de propriedades de objetos por meio de constantes, com outras mudanças integradas ao núcleo do PHP, phpMyAdmin, Symfony Demo e AWS SDK para PHP.
+skH	Habilidades
+sk	PHP e seu código interno em C, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG e APIs de LLM.
+edH	Formação
+ed	Bacharelado em Ciência da Computação, Universidade de Mansoura, 2019. Atualmente cursa mestrado em Engenharia Financeira na WorldQuant University.

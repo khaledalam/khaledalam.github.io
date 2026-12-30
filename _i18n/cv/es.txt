@@ -1,4 +1,4 @@
-title	CV — Khaled Alam
+title	CV de Khaled Alam: ingeniero full-stack y colaborador de PHP
 desc	CV de Khaled Alam, especialista en software en Dubái: ingeniero full-stack líder y colaborador del núcleo de PHP, autor de un RFC publicado en PHP 8.6.
 ogdesc	Ingeniero full-stack líder y colaborador del núcleo de PHP, autor de un RFC publicado en PHP 8.6.
 ogalt	Khaled Alam — Especialista en software
@@ -9,3 +9,16 @@ email	Escríbeme
 frame	CV de Khaled Alam (PDF, en inglés)
 p1	CV de Khaled Alam, página 1
 p2	CV de Khaled Alam, página 2
+sumH	Resumen
+sum	Khaled Alam es ingeniero full-stack en Dubái, con diez años de experiencia en PHP y Laravel, React y Next.js, TypeScript y sistemas de IA y LLM en producción. Es autor de una RFC incluida en PHP 8.6.
+expH	Experiencia
+e1	Makyee, Dubái: ingeniero full-stack principal, 2024–2025. Dirigió un equipo de 7 ingenieros y creó la app inmobiliaria en React Native que fue n.º 1 en Lifestyle en la App Store de EAU en su lanzamiento.
+e2	9H Digital, Malta: ingeniero full-stack sénior, 2022–2024. Creó webs de eventos con mucho tráfico y mejoró el rendimiento de más de 100 sitios.
+e3	Amplify Marketing Agency, Dubái: ingeniero full-stack sénior, 2021–2022. Dirigió un equipo pequeño en proyectos para Victoria's Secret PINK, STC y Arla Foods.
+e4	Antes trabajó en Lead Liaison y ABC Hosting, hizo prácticas de ingeniería en Amazon y escribió C++ para Cohere, para entrenar y evaluar modelos de IA.
+ossH	Código abierto
+oss	Autor de la RFC de PHP 8.6 sobre escritura de propiedades de objetos a través de constantes, con otros cambios integrados en el núcleo de PHP, phpMyAdmin, Symfony Demo y el AWS SDK para PHP.
+skH	Habilidades
+sk	PHP y su código interno en C, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG y API de LLM.
+edH	Formación
+ed	Grado en Informática, Universidad de Mansura, 2019. Actualmente cursa un máster en Ingeniería Financiera en WorldQuant University.

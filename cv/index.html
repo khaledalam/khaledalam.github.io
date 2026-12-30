@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV — Khaled Alam</title>
+  <title>Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor</title>
   <link rel="icon" href="../logo.png" type="image/png" sizes="256x256" />
   <link rel="apple-touch-icon" href="../logo.png" />
   <meta name="description" content="CV of Khaled Alam, Software Specialist in Dubai: lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6." />
@@ -30,7 +30,7 @@
   <meta property="og:site_name" content="Khaled Alam" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://khaledalam.net/cv/" />
-  <meta property="og:title" content="CV — Khaled Alam" />
+  <meta property="og:title" content="Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor" />
   <meta property="og:description" content="Lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6." />
   <meta property="og:image" content="https://khaledalam.net/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,6 +41,29 @@
   <meta name="twitter:creator" content="@KhaledAlamXYZ" />
   <meta name="twitter:image" content="https://khaledalam.net/og.png" />
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://khaledalam.net/cv/#profilepage",
+        "url": "https://khaledalam.net/cv/",
+        "name": "Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://khaledalam.net/#website" },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://khaledalam.net/#person",
+          "name": "Khaled Alam",
+          "url": "https://khaledalam.net",
+          "jobTitle": "Software Specialist"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -50,6 +73,7 @@
     try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <style>
+    @font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); ascent-override: 84.95%; descent-override: 22.03%; line-gap-override: 0%; size-adjust: 113.39%; }
     :root { --bg: #fafafa; --card: #fff; --heading: #3d4451; --fg: #434343; --muted: #8c8c8c; --rule: #e8e8e8; --link: #0050b3; --pill: #bfbfbf; color-scheme: light; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) { --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b; --rule: #262a33; --link: #6aa9ff; --pill: #3a3f4a; color-scheme: dark; }
@@ -57,7 +81,7 @@
     :root[data-theme="dark"] { --bg: #0f1115; --card: #171a21; --heading: #e6e8eb; --fg: #c3c7ce; --muted: #8b919b; --rule: #262a33; --link: #6aa9ff; --pill: #3a3f4a; color-scheme: dark; }
 
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
     a { color: var(--link); text-decoration: none; }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 64px; }
@@ -95,6 +119,11 @@
     /* Phones: mobile browsers show embedded PDFs badly, so show the pages as images. */
     .pages { display: none; }
     .pages img { display: block; width: 100%; height: auto; margin: 0 0 14px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.14); background: #fff; }
+    .about { max-width: 720px; margin-top: 40px; font-size: 15px; line-height: 1.7; }
+    .about h2 { margin: 28px 0 8px; font-size: 20px; font-weight: 600; color: var(--heading); }
+    .about p { margin: 0; }
+    .about ul { margin: 0; padding-inline-start: 20px; }
+    .about li { margin: 0 0 8px; }
     @media (max-width: 760px) {
       .wrap { padding: 28px 16px 48px; }
       h1 { font-size: 32px; }
@@ -149,20 +178,44 @@
     <iframe class="pdf" src="/Khaled-Alam-CV.pdf?v=202610010639#view=FitH&navpanes=0" title="Khaled Alam CV (PDF)" loading="lazy"></iframe>
 
     <div class="pages">
-      <img src="page-1.webp?v=202610010639" alt="Khaled Alam CV, page 1" width="1240" height="1754" />
+      <img src="page-1.webp?v=202610010639" alt="Khaled Alam CV, page 1" width="1240" height="1754" fetchpriority="high" />
       <img src="page-2.webp?v=202610010639" alt="Khaled Alam CV, page 2" width="1240" height="1754" loading="lazy" />
     </div>
+
+    <section class="about">
+      <h2>Summary</h2>
+      <p>Khaled Alam is a full-stack engineer in Dubai with ten years of experience in PHP and Laravel, React and Next.js, TypeScript, and production AI and LLM systems. He wrote a PHP RFC that ships in PHP 8.6.</p>
+      <h2>Experience</h2>
+      <ul>
+        <li>Makyee, Dubai: Lead Full-Stack Engineer, 2024–2025. Led a team of 7 engineers and built the React Native property app that reached #1 in Lifestyle on the UAE App Store at launch.</li>
+        <li>9H Digital, Malta: Senior Full-Stack Engineer, 2022–2024. Built high-traffic event websites and improved performance across more than 100 websites.</li>
+        <li>Amplify Marketing Agency, Dubai: Senior Full-Stack Engineer, 2021–2022. Led a small team building for Victoria's Secret PINK, STC and Arla Foods.</li>
+        <li>Earlier work includes Lead Liaison, ABC Hosting, an Amazon engineering internship, and C++ work for Cohere on training and evaluating AI models.</li>
+      </ul>
+      <h2>Open source</h2>
+      <p>Author of the PHP 8.6 RFC on object property writes through constants, with other changes merged into PHP core, phpMyAdmin, Symfony Demo and the AWS SDK for PHP.</p>
+      <h2>Skills</h2>
+      <p>PHP and C internals, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG and LLM APIs.</p>
+      <h2>Education</h2>
+      <p>B.Sc. in Computer Science, Mansoura University, 2019. Now studying for an M.Sc. in Financial Engineering at WorldQuant University.</p>
+    </section>
   </div>
-  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
+  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. Loaded on the first scroll, tap, key or mouse move, so it never slows down opening a page. -->
   <script>
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart;
     (function () {
-      var s = document.createElement("script");
-      s.async = true;
-      s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
-      s.charset = "UTF-8";
-      s.setAttribute("crossorigin", "*");
-      document.body.appendChild(s);
+      var on = ["scroll", "pointerdown", "pointermove", "keydown"];
+      function load() {
+        on.forEach(function (e) { removeEventListener(e, load); });
+        Tawk_LoadStart = new Date();
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
+        s.charset = "UTF-8";
+        s.setAttribute("crossorigin", "*");
+        document.body.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, load, { passive: true }); });
     })();
   </script>
 </body>

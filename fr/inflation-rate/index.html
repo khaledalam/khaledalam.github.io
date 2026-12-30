@@ -94,6 +94,7 @@
   <link rel="preload" as="fetch" href="/inflation-rate/data.json" crossorigin />
 
   <script>
+    document.documentElement.classList.add("wait");
     // Saved choice wins; otherwise follow the system. Runs before paint so there is no flash.
     try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
     function toggleTheme() {
@@ -105,6 +106,7 @@
     }
   </script>
   <style>
+    @font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); ascent-override: 84.95%; descent-override: 22.03%; line-gap-override: 0%; size-adjust: 113.39%; }
     :root {
       --bg: #fafafa; --card: #fff; --heading: #3d4451; --fg: #434343; --muted: #8c8c8c; --rule: #e8e8e8; --link: #0050b3; --pill: #bfbfbf; color-scheme: light;
       --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --hover: #f2f4f7; --nodata: #e6e6e6;
@@ -124,7 +126,7 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -170,6 +172,11 @@
     .tile .v { margin-top: 4px; font-size: 24px; font-weight: 600; color: var(--heading); font-variant-numeric: tabular-nums; }
     .tile .s { margin-top: 2px; font-size: 12px; color: var(--muted); }
 
+    /* Until the numbers arrive, what sits below the tiles stays invisible: nothing jumps when they come in. */
+    .wait .map, .wait .controls, .wait .tablewrap, .wait .notes { visibility: hidden; }
+    .strip[hidden] { display: none; }
+    .strip:empty { height: 222px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+    @media (min-width: 1000px) { .strip:empty { height: 95px; } }
     .map { position: relative; padding: 12px; margin-bottom: 20px; }
     .map svg { display: block; width: 100%; height: auto; }
     .map path { stroke: var(--card); stroke-width: .5; cursor: pointer; transition: opacity .15s; }
@@ -316,7 +323,7 @@
 
       <div class="strip" id="strip"></div>
 
-      <div class="map card" id="map" hidden>
+      <div class="map card" id="map">
         <svg id="mapsvg" viewBox="0 0 960 470" role="img" aria-labelledby="mapdesc"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--card)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--nodata)" stroke-width="3"/></pattern></defs><desc id="mapdesc">Carte du monde où chaque pays est coloré selon son dernier taux d’inflation annuel. Le tableau ci-dessous donne les mêmes chiffres.</desc></svg>
         <div class="legend" id="maplegend"></div>
         <div class="tip" id="maptip" hidden></div>
@@ -728,8 +735,15 @@
 
     // ---------- map ----------
     var mapReady = false, mapPaths = [];
+    // The table carries the same data, so a map that cannot load is simply left out.
+    function noMap() { $("map").hidden = true; }
+    function legend() {
+      $("maplegend").innerHTML = '<span class="ttl">' + T.legend + "</span>" +
+        BIN_LABELS.map(function (l, i) { return '<span><i style="background:var(--m' + i + ')"></i>' + l + "</span>"; }).join("") +
+        '<span><i class="hatch" style="border:1px solid var(--nodata)"></i>' + (AR || I ? T.noData : "No data") + "</span>";
+    }
     function drawMap() {
-      if (!window.d3 || !d3.geoPath || !window.topojson) return;
+      if (!window.d3 || !d3.geoPath || !window.topojson) return noMap();
       fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(function (r) { return r.json(); }).then(function (world) {
         var byNum = {};
         ROWS.forEach(function (c) { if (c.iso) byNum[c.iso] = c; });
@@ -759,13 +773,9 @@
         svg.addEventListener("mousemove", move);
         svg.addEventListener("mouseleave", function () { tip.hidden = true; });
         svg.addEventListener("click", function (e) { var c = e.target._c; if (c) location.hash = c.code; });
-        $("maplegend").innerHTML = '<span class="ttl">' + T.legend + "</span>" +
-          BIN_LABELS.map(function (l, i) { return '<span><i style="background:var(--m' + i + ')"></i>' + l + "</span>"; }).join("") +
-          '<span><i class="hatch" style="border:1px solid var(--nodata)"></i>' + (AR || I ? T.noData : "No data") + "</span>";
-        $("map").hidden = false;
         mapReady = true;
         mapDim();
-      }).catch(function () { /* the table carries the same data; skip the map */ });
+      }).catch(noMap);
     }
     function mapDim() {
       if (!mapReady) return;
@@ -1022,13 +1032,15 @@
 
     function onTheme() { if (current) drawCharts(BY[current], stats(BY[current])); }
 
+    function ready() { document.documentElement.classList.remove("wait"); }
+
     function init() {
       prep();
       var built = new Date(M.built + "T00:00:00Z").toLocaleDateString(T.dateLoc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       $("metaline").innerHTML = T.meta(built);
       $("srcline").innerHTML = T.src(esc(M.imf), esc(M.wb), Object.keys(M.sources || {}).map(function (k) { return esc(M.sources[k]); }).join(AR ? "، " : ", "), built);
       Array.prototype.forEach.call(document.querySelectorAll(".projyear"), function (e) { e.textContent = M.proj; });
-      strip(); thead();
+      strip(); thead(); legend();
       $("tabs").addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b) return;
         var c = b.getAttribute("data-c");
@@ -1046,6 +1058,7 @@
       document.addEventListener("themechange", onTheme);
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", onTheme);
       route();
+      ready();
       drawMap();
     }
 
@@ -1054,20 +1067,26 @@
       var font = document.fonts && document.fonts.load ? Promise.race([document.fonts.load("500 11px Montserrat"), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {}) : Promise.resolve();
       var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
       Promise.all([get("/inflation-rate/data.json"), font, AR ? get("/inflation-rate/names-ar.json") : null]).then(function (v) { D = v[0]; NAMES = v[2] || (I && I.names); init(); })
-        .catch(function () { $("tbody").innerHTML = '<tr><td colspan="7" class="muted">' + T.loadErr + "</td></tr>"; });
+        .catch(function () { ready(); noMap(); $("strip").hidden = true; $("tbody").innerHTML = '<tr><td colspan="7" class="muted">' + T.loadErr + "</td></tr>"; });
     });
   })();
   </script>
-  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
+  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. Loaded on the first scroll, tap, key or mouse move, so it never slows down opening a page. -->
   <script>
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart;
     (function () {
-      var s = document.createElement("script");
-      s.async = true;
-      s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
-      s.charset = "UTF-8";
-      s.setAttribute("crossorigin", "*");
-      document.body.appendChild(s);
+      var on = ["scroll", "pointerdown", "pointermove", "keydown"];
+      function load() {
+        on.forEach(function (e) { removeEventListener(e, load); });
+        Tawk_LoadStart = new Date();
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
+        s.charset = "UTF-8";
+        s.setAttribute("crossorigin", "*");
+        document.body.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, load, { passive: true }); });
     })();
   </script>
 </body>

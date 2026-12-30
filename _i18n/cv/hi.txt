@@ -1,4 +1,4 @@
-title	सीवी — Khaled Alam
+title	Khaled Alam का CV: लीड फ़ुल-स्टैक इंजीनियर, PHP कोर योगदानकर्ता
 desc	दुबई में सॉफ़्टवेयर विशेषज्ञ Khaled Alam का सीवी: लीड फ़ुल-स्टैक इंजीनियर और PHP कोर योगदानकर्ता, PHP 8.6 में शामिल एक RFC के लेखक।
 ogdesc	लीड फ़ुल-स्टैक इंजीनियर और PHP कोर योगदानकर्ता, PHP 8.6 में शामिल एक RFC के लेखक।
 ogalt	Khaled Alam — सॉफ़्टवेयर विशेषज्ञ
@@ -9,3 +9,16 @@ email	मुझे ईमेल करें
 frame	Khaled Alam का सीवी (PDF, अंग्रेज़ी में)
 p1	Khaled Alam का सीवी, पृष्ठ 1
 p2	Khaled Alam का सीवी, पृष्ठ 2
+sumH	परिचय
+sum	Khaled Alam दुबई में फ़ुल-स्टैक इंजीनियर हैं। उन्हें PHP और Laravel, React और Next.js, TypeScript तथा प्रोडक्शन AI और LLM सिस्टम में दस साल का अनुभव है। उनका लिखा एक PHP RFC PHP 8.6 में शामिल है।
+expH	अनुभव
+e1	Makyee, दुबई: लीड फ़ुल-स्टैक इंजीनियर, 2024–2025। 7 इंजीनियरों की टीम का नेतृत्व और React Native प्रॉपर्टी ऐप का निर्माण, जो लॉन्च पर UAE App Store की Lifestyle श्रेणी में पहले स्थान पर पहुँचा।
+e2	9H Digital, माल्टा: सीनियर फ़ुल-स्टैक इंजीनियर, 2022–2024। ज़्यादा ट्रैफ़िक वाली इवेंट वेबसाइटें बनाईं और 100 से ज़्यादा वेबसाइटों की परफ़ॉर्मेंस सुधारी।
+e3	Amplify Marketing Agency, दुबई: सीनियर फ़ुल-स्टैक इंजीनियर, 2021–2022। Victoria's Secret PINK, STC और Arla Foods के लिए काम करने वाली छोटी टीम का नेतृत्व।
+e4	इससे पहले Lead Liaison, ABC Hosting, Amazon में इंजीनियरिंग इंटर्नशिप, और AI मॉडल के प्रशिक्षण व मूल्यांकन के लिए Cohere के साथ C++ का काम।
+ossH	ओपन सोर्स
+oss	कॉन्स्टेंट के ज़रिए ऑब्जेक्ट प्रॉपर्टी लिखने वाले PHP 8.6 RFC के लेखक; PHP कोर, phpMyAdmin, Symfony Demo और AWS SDK for PHP में भी बदलाव मर्ज हुए।
+skH	कौशल
+sk	PHP और उसका C इंटरनल, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG और LLM API।
+edH	शिक्षा
+ed	कंप्यूटर साइंस में B.Sc., मंसूरा विश्वविद्यालय, 2019। अभी WorldQuant University से फ़ाइनेंशियल इंजीनियरिंग में M.Sc. कर रहे हैं।

@@ -1,5 +1,5 @@
-title	<title>⟦CV — Khaled Alam⟧</title>
-title	<meta property="og:title" content="⟦CV — Khaled Alam⟧" />
+title	<title>⟦Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor⟧</title>
+title	<meta property="og:title" content="⟦Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor⟧" />
 desc	content="⟦CV of Khaled Alam, Software Specialist in Dubai: lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6.⟧"
 ogdesc	content="⟦Lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6.⟧"
 ogalt	content="⟦Khaled Alam — Software Specialist⟧"
@@ -10,3 +10,16 @@ email	">⟦Email me⟧</a>
 frame	title="⟦Khaled Alam CV (PDF)⟧"
 p1	alt="⟦Khaled Alam CV, page 1⟧"
 p2	alt="⟦Khaled Alam CV, page 2⟧"
+sumH	<h2>⟦Summary⟧</h2>
+sum	<p>⟦Khaled Alam is a full-stack engineer in Dubai with ten years of experience in PHP and Laravel, React and Next.js, TypeScript, and production AI and LLM systems. He wrote a PHP RFC that ships in PHP 8.6.⟧</p>
+expH	<h2>⟦Experience⟧</h2>
+e1	<li>⟦Makyee, Dubai: Lead Full-Stack Engineer, 2024–2025. Led a team of 7 engineers and built the React Native property app that reached #1 in Lifestyle on the UAE App Store at launch.⟧</li>
+e2	<li>⟦9H Digital, Malta: Senior Full-Stack Engineer, 2022–2024. Built high-traffic event websites and improved performance across more than 100 websites.⟧</li>
+e3	<li>⟦Amplify Marketing Agency, Dubai: Senior Full-Stack Engineer, 2021–2022. Led a small team building for Victoria's Secret PINK, STC and Arla Foods.⟧</li>
+e4	<li>⟦Earlier work includes Lead Liaison, ABC Hosting, an Amazon engineering internship, and C++ work for Cohere on training and evaluating AI models.⟧</li>
+ossH	<h2>⟦Open source⟧</h2>
+oss	<p>⟦Author of the PHP 8.6 RFC on object property writes through constants, with other changes merged into PHP core, phpMyAdmin, Symfony Demo and the AWS SDK for PHP.⟧</p>
+skH	<h2>⟦Skills⟧</h2>
+sk	<p>⟦PHP and C internals, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG and LLM APIs.⟧</p>
+edH	<h2>⟦Education⟧</h2>
+ed	<p>⟦B.Sc. in Computer Science, Mansoura University, 2019. Now studying for an M.Sc. in Financial Engineering at WorldQuant University.⟧</p>

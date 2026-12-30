@@ -1,4 +1,4 @@
-title	CV — Khaled Alam
+title	CV Khaled Alam: Lead Full-Stack Engineer, Kontributor Inti PHP
 desc	CV Khaled Alam, spesialis perangkat lunak di Dubai: lead full-stack engineer dan kontributor inti PHP, penulis RFC yang dirilis di PHP 8.6.
 ogdesc	Lead full-stack engineer dan kontributor inti PHP, penulis RFC yang dirilis di PHP 8.6.
 ogalt	Khaled Alam — Spesialis Perangkat Lunak
@@ -9,3 +9,16 @@ email	Kirim email
 frame	CV Khaled Alam (PDF, bahasa Inggris)
 p1	CV Khaled Alam, halaman 1
 p2	CV Khaled Alam, halaman 2
+sumH	Ringkasan
+sum	Khaled Alam adalah insinyur full-stack di Dubai dengan pengalaman sepuluh tahun dalam PHP dan Laravel, React dan Next.js, TypeScript, serta sistem AI dan LLM di lingkungan produksi. Ia menulis RFC PHP yang dirilis dalam PHP 8.6.
+expH	Pengalaman
+e1	Makyee, Dubai: Lead Full-Stack Engineer, 2024–2025. Memimpin tim berisi 7 insinyur dan membangun aplikasi properti React Native yang menjadi nomor 1 kategori Lifestyle di App Store UEA saat diluncurkan.
+e2	9H Digital, Malta: Senior Full-Stack Engineer, 2022–2024. Membangun situs acara dengan lalu lintas tinggi dan meningkatkan performa lebih dari 100 situs.
+e3	Amplify Marketing Agency, Dubai: Senior Full-Stack Engineer, 2021–2022. Memimpin tim kecil untuk proyek Victoria's Secret PINK, STC, dan Arla Foods.
+e4	Sebelumnya: Lead Liaison, ABC Hosting, magang teknik di Amazon, dan pekerjaan C++ untuk Cohere guna melatih dan mengevaluasi model AI.
+ossH	Sumber terbuka
+oss	Penulis RFC PHP 8.6 tentang penulisan properti objek melalui konstanta, dengan perubahan lain yang digabungkan ke inti PHP, phpMyAdmin, Symfony Demo, dan AWS SDK untuk PHP.
+skH	Keahlian
+sk	PHP dan internal C-nya, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG, dan API LLM.
+edH	Pendidikan
+ed	Sarjana Ilmu Komputer, Universitas Mansoura, 2019. Kini menempuh magister Teknik Keuangan di WorldQuant University.

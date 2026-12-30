@@ -1,4 +1,4 @@
-title	Резюме — Khaled Alam
+title	Резюме Khaled Alam: full-stack-инженер, контрибьютор ядра PHP
 desc	Резюме Khaled Alam, специалиста по разработке ПО в Дубае: ведущий full-stack инженер и контрибьютор ядра PHP, автор RFC, вошедшего в PHP 8.6.
 ogdesc	Ведущий full-stack инженер и контрибьютор ядра PHP, автор RFC, вошедшего в PHP 8.6.
 ogalt	Khaled Alam — специалист по разработке ПО
@@ -9,3 +9,16 @@ email	Написать мне
 frame	Резюме Khaled Alam (PDF, на английском)
 p1	Резюме Khaled Alam, страница 1
 p2	Резюме Khaled Alam, страница 2
+sumH	О себе
+sum	Khaled Alam — full-stack-инженер из Дубая с десятилетним опытом в PHP и Laravel, React и Next.js, TypeScript, а также в промышленных системах с ИИ и LLM. Автор RFC, вошедшего в PHP 8.6.
+expH	Опыт
+e1	Makyee, Дубай: ведущий full-stack-инженер, 2024–2025. Руководил командой из 7 инженеров и создал приложение о недвижимости на React Native, занявшее при запуске 1-е место в категории Lifestyle в App Store ОАЭ.
+e2	9H Digital, Мальта: старший full-stack-инженер, 2022–2024. Создавал сайты мероприятий с высокой посещаемостью и улучшил производительность более 100 сайтов.
+e3	Amplify Marketing Agency, Дубай: старший full-stack-инженер, 2021–2022. Руководил небольшой командой в проектах для Victoria's Secret PINK, STC и Arla Foods.
+e4	Ранее: Lead Liaison, ABC Hosting, инженерная стажировка в Amazon и работа на C++ для Cohere, связанная с обучением и оценкой моделей ИИ.
+ossH	Открытый код
+oss	Автор RFC в PHP 8.6 о записи свойств объектов через константы; другие изменения приняты в ядро PHP, phpMyAdmin, Symfony Demo и AWS SDK для PHP.
+skH	Навыки
+sk	PHP и его внутреннее устройство на C, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG и API LLM.
+edH	Образование
+ed	Бакалавр информатики, Университет Мансуры, 2019. Сейчас учится в магистратуре по финансовой инженерии в WorldQuant University.

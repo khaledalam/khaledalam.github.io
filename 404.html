@@ -57,16 +57,22 @@
     document.querySelectorAll(".tr").forEach(function (p) { if (location.pathname.indexOf(p.dataset.path) === 0) { p.hidden = false; p.style.color = "var(--fg)"; document.querySelector("h1").after(p); } });
     if (location.pathname.indexOf("/ar/") === 0) { var m = document.querySelector("main"), a = document.querySelector(".ar"); a.classList.remove("ar"); a.style.marginBottom = "2rem"; m.insertBefore(a, m.querySelector("p")); }
   </script>
-  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. -->
+  <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. Loaded on the first scroll, tap, key or mouse move, so it never slows down opening a page. -->
   <script>
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart;
     (function () {
-      var s = document.createElement("script");
-      s.async = true;
-      s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
-      s.charset = "UTF-8";
-      s.setAttribute("crossorigin", "*");
-      document.body.appendChild(s);
+      var on = ["scroll", "pointerdown", "pointermove", "keydown"];
+      function load() {
+        on.forEach(function (e) { removeEventListener(e, load); });
+        Tawk_LoadStart = new Date();
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://embed.tawk.to/6abde2ec5a394b3443302b74/1k3qrsqrl";
+        s.charset = "UTF-8";
+        s.setAttribute("crossorigin", "*");
+        document.body.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, load, { passive: true }); });
     })();
   </script>
 </body>

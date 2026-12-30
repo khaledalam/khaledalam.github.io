@@ -1,4 +1,4 @@
-title	简历 — Khaled Alam
+title	Khaled Alam 简历：首席全栈工程师、PHP 内核贡献者
 desc	Khaled Alam 的简历，常驻迪拜的软件专家：首席全栈工程师、PHP 核心贡献者，PHP 8.6 一项 RFC 的作者。
 ogdesc	首席全栈工程师、PHP 核心贡献者，PHP 8.6 一项 RFC 的作者。
 ogalt	Khaled Alam — 软件专家
@@ -9,3 +9,16 @@ email	给我发邮件
 frame	Khaled Alam 简历（PDF，英文）
 p1	Khaled Alam 简历，第 1 页
 p2	Khaled Alam 简历，第 2 页
+sumH	简介
+sum	Khaled Alam 是一位常驻迪拜的全栈工程师，拥有十年经验，擅长 PHP 与 Laravel、React 与 Next.js、TypeScript，以及生产环境中的 AI 和大语言模型系统。他撰写的一项 PHP RFC 已随 PHP 8.6 发布。
+expH	工作经历
+e1	Makyee，迪拜：首席全栈工程师，2024–2025。带领 7 名工程师，开发了 React Native 房产应用，上线时登上阿联酋 App Store 生活类榜首。
+e2	9H Digital，马耳他：高级全栈工程师，2022–2024。构建高流量活动网站，并改善了 100 多个网站的性能。
+e3	Amplify Marketing Agency，迪拜：高级全栈工程师，2021–2022。带领小团队为 Victoria's Secret PINK、STC 和 Arla Foods 开发项目。
+e4	更早的经历包括 Lead Liaison、ABC Hosting、Amazon 工程实习，以及为 Cohere 从事用于训练和评估 AI 模型的 C++ 工作。
+ossH	开源
+oss	PHP 8.6 中“通过常量写入对象属性”RFC 的作者，另有多项改动合并到 PHP 内核、phpMyAdmin、Symfony Demo 和 AWS SDK for PHP。
+skH	技能
+sk	PHP 及其 C 语言内核、Laravel、Symfony、React、Next.js、React Native、TypeScript、Python、AWS、Docker、Cloudflare Workers、MySQL、PostgreSQL、Redis、RAG 与 LLM API。
+edH	教育
+ed	曼苏拉大学计算机科学学士，2019 年。目前在 WorldQuant University 攻读金融工程硕士。

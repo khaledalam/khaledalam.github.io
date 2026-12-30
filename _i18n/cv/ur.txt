@@ -1,4 +1,4 @@
-title	سی وی — Khaled Alam
+title	Khaled Alam کا CV: لیڈ فل اسٹیک انجینئر، PHP کور میں شراکت دار
 desc	دبئی میں سافٹ ویئر اسپیشلسٹ Khaled Alam کی سی وی: لیڈ فل اسٹیک انجینئر اور PHP کور کے معاون، PHP 8.6 میں شامل ایک RFC کے مصنف۔
 ogdesc	لیڈ فل اسٹیک انجینئر اور PHP کور کے معاون، PHP 8.6 میں شامل ایک RFC کے مصنف۔
 ogalt	Khaled Alam — سافٹ ویئر اسپیشلسٹ
@@ -9,3 +9,16 @@ email	مجھے ای میل کریں
 frame	Khaled Alam کی سی وی (PDF، انگریزی میں)
 p1	Khaled Alam کی سی وی، صفحہ 1
 p2	Khaled Alam کی سی وی، صفحہ 2
+sumH	تعارف
+sum	Khaled Alam دبئی میں فل اسٹیک انجینئر ہیں۔ انہیں PHP اور Laravel، React اور Next.js، TypeScript اور پروڈکشن AI اور LLM سسٹمز میں دس سال کا تجربہ ہے۔ ان کا لکھا ہوا ایک PHP RFC PHP 8.6 میں شامل ہے۔
+expH	تجربہ
+e1	Makyee، دبئی: لیڈ فل اسٹیک انجینئر، 2024–2025۔ 7 انجینئرز کی ٹیم کی قیادت کی اور React Native پراپرٹی ایپ بنائی جو اجرا پر متحدہ عرب امارات کے App Store میں Lifestyle زمرے میں پہلے نمبر پر پہنچی۔
+e2	9H Digital، مالٹا: سینئر فل اسٹیک انجینئر، 2022–2024۔ زیادہ ٹریفک والی تقریبات کی ویب سائٹس بنائیں اور 100 سے زیادہ ویب سائٹس کی کارکردگی بہتر کی۔
+e3	Amplify Marketing Agency، دبئی: سینئر فل اسٹیک انجینئر، 2021–2022۔ Victoria's Secret PINK، STC اور Arla Foods کے لیے کام کرنے والی چھوٹی ٹیم کی قیادت کی۔
+e4	اس سے پہلے Lead Liaison، ABC Hosting، Amazon میں انجینئرنگ انٹرن شپ، اور AI ماڈلز کی تربیت اور جانچ کے لیے Cohere کے ساتھ C++ کا کام۔
+ossH	اوپن سورس
+oss	کانسٹنٹ کے ذریعے آبجیکٹ پراپرٹی لکھنے سے متعلق PHP 8.6 RFC کے مصنف؛ PHP کور، phpMyAdmin، Symfony Demo اور AWS SDK for PHP میں بھی تبدیلیاں ضم ہوئیں۔
+skH	مہارتیں
+sk	PHP اور اس کا C انٹرنل، Laravel، Symfony، React، Next.js، React Native، TypeScript، Python، AWS، Docker، Cloudflare Workers، MySQL، PostgreSQL، Redis، RAG اور LLM API۔
+edH	تعلیم
+ed	کمپیوٹر سائنس میں B.Sc.، منصورہ یونیورسٹی، 2019۔ اس وقت WorldQuant University سے فنانشل انجینئرنگ میں M.Sc. کر رہے ہیں۔

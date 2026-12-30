@@ -1,9 +1,9 @@
 Arabic translations for cv/index.html → ar/cv/index.html
 
 @@
-<title>CV — Khaled Alam</title>
+<title>Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor</title>
 ==
-<title>السيرة الذاتية — خالد علام</title>
+<title>السيرة الذاتية لخالد علام: مهندس Full-Stack ومساهم في نواة PHP</title>
 @@
 content="CV of Khaled Alam, Software Specialist in Dubai: lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6."
 ==
@@ -13,10 +13,10 @@ content="السيرة الذاتية لخالد علام، متخصص برمجي
 ==
 <meta property="og:site_name" content="خالد علام" />
 @@
-<meta property="og:title" content="CV — Khaled Alam" />
+<meta property="og:title" content="Khaled Alam CV: Lead Full-Stack Engineer, PHP Core Contributor" />
   <meta property="og:description" content="Lead full-stack engineer and PHP core contributor, author of an RFC shipped in PHP 8.6." />
 ==
-<meta property="og:title" content="السيرة الذاتية — خالد علام" />
+<meta property="og:title" content="السيرة الذاتية لخالد علام: مهندس Full-Stack ومساهم في نواة PHP" />
   <meta property="og:description" content="مهندس Full-Stack رئيسي ومساهم في نواة PHP، وصاحب مقترح RFC صدر مع PHP 8.6." />
 @@
 <meta property="og:image:alt" content="Khaled Alam — Software Specialist" />
@@ -50,3 +50,55 @@ alt="السيرة الذاتية لخالد علام، الصفحة 1"
 alt="Khaled Alam CV, page 2"
 ==
 alt="السيرة الذاتية لخالد علام، الصفحة 2"
+@@
+<h2>Summary</h2>
+==
+<h2>نبذة</h2>
+@@
+<p>Khaled Alam is a full-stack engineer in Dubai with ten years of experience in PHP and Laravel, React and Next.js, TypeScript, and production AI and LLM systems. He wrote a PHP RFC that ships in PHP 8.6.</p>
+==
+<p>خالد علام مهندس Full-Stack في دبي، بخبرة عشر سنوات في PHP وLaravel وReact وNext.js وTypeScript وأنظمة الذكاء الاصطناعي والنماذج اللغوية في بيئات الإنتاج. وهو صاحب مقترح RFC صدر مع PHP 8.6.</p>
+@@
+<h2>Experience</h2>
+==
+<h2>الخبرة</h2>
+@@
+<li>Makyee, Dubai: Lead Full-Stack Engineer, 2024–2025. Led a team of 7 engineers and built the React Native property app that reached #1 in Lifestyle on the UAE App Store at launch.</li>
+==
+<li>Makyee، دبي: مهندس Full-Stack رئيسي، 2024–2025. قاد فريقاً من 7 مهندسين وبنى تطبيق العقارات بتقنية React Native الذي بلغ المركز الأول في فئة أسلوب الحياة على App Store في الإمارات عند إطلاقه.</li>
+@@
+<li>9H Digital, Malta: Senior Full-Stack Engineer, 2022–2024. Built high-traffic event websites and improved performance across more than 100 websites.</li>
+==
+<li>9H Digital، مالطا: مهندس Full-Stack أول، 2022–2024. بنى مواقع فعاليات عالية الزيارات وحسّن أداء أكثر من 100 موقع.</li>
+@@
+<li>Amplify Marketing Agency, Dubai: Senior Full-Stack Engineer, 2021–2022. Led a small team building for Victoria's Secret PINK, STC and Arla Foods.</li>
+==
+<li>Amplify Marketing Agency، دبي: مهندس Full-Stack أول، 2021–2022. قاد فريقاً صغيراً نفّذ مشاريع Victoria's Secret PINK وSTC وArla Foods.</li>
+@@
+<li>Earlier work includes Lead Liaison, ABC Hosting, an Amazon engineering internship, and C++ work for Cohere on training and evaluating AI models.</li>
+==
+<li>ومن أعماله السابقة Lead Liaison وABC Hosting، وتدريب هندسي في Amazon، وعمل بلغة C++ مع Cohere لتدريب نماذج الذكاء الاصطناعي وتقييمها.</li>
+@@
+<h2>Open source</h2>
+==
+<h2>المصدر المفتوح</h2>
+@@
+<p>Author of the PHP 8.6 RFC on object property writes through constants, with other changes merged into PHP core, phpMyAdmin, Symfony Demo and the AWS SDK for PHP.</p>
+==
+<p>صاحب مقترح RFC في PHP 8.6 عن الكتابة في خصائص الكائنات عبر الثوابت، مع تعديلات أخرى دُمجت في نواة PHP وphpMyAdmin وSymfony Demo وAWS SDK للغة PHP.</p>
+@@
+<h2>Skills</h2>
+==
+<h2>المهارات</h2>
+@@
+<p>PHP and C internals, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG and LLM APIs.</p>
+==
+<p>PHP وبنيتها الداخلية بلغة C، وLaravel وSymfony وReact وNext.js وReact Native وTypeScript وPython وAWS وDocker وCloudflare Workers وMySQL وPostgreSQL وRedis وRAG وواجهات LLM البرمجية.</p>
+@@
+<h2>Education</h2>
+==
+<h2>التعليم</h2>
+@@
+<p>B.Sc. in Computer Science, Mansoura University, 2019. Now studying for an M.Sc. in Financial Engineering at WorldQuant University.</p>
+==
+<p>بكالوريوس علوم الحاسب، جامعة المنصورة، 2019. ويدرس حالياً ماجستير الهندسة المالية في جامعة WorldQuant.</p>

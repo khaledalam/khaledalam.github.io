@@ -1,4 +1,4 @@
-title	CV — Khaled Alam
+title	CV de Khaled Alam : ingénieur full-stack, contributeur à PHP
 desc	CV de Khaled Alam, spécialiste logiciel à Dubaï : ingénieur full-stack principal et contributeur au cœur de PHP, auteur d’une RFC intégrée à PHP 8.6.
 ogdesc	Ingénieur full-stack principal et contributeur au cœur de PHP, auteur d’une RFC intégrée à PHP 8.6.
 ogalt	Khaled Alam — Spécialiste logiciel
@@ -9,3 +9,16 @@ email	M’écrire
 frame	CV de Khaled Alam (PDF, en anglais)
 p1	CV de Khaled Alam, page 1
 p2	CV de Khaled Alam, page 2
+sumH	Profil
+sum	Khaled Alam est ingénieur full-stack à Dubaï. Il a dix ans d’expérience en PHP et Laravel, React et Next.js, TypeScript, ainsi qu’en systèmes d’IA et de LLM en production. Il est l’auteur d’une RFC intégrée à PHP 8.6.
+expH	Expérience
+e1	Makyee, Dubaï : ingénieur full-stack principal, 2024–2025. Il a dirigé une équipe de 7 ingénieurs et créé l’application immobilière React Native classée n° 1 en Lifestyle sur l’App Store des Émirats à son lancement.
+e2	9H Digital, Malte : ingénieur full-stack senior, 2022–2024. Il a créé des sites d’événements à fort trafic et amélioré les performances de plus de 100 sites.
+e3	Amplify Marketing Agency, Dubaï : ingénieur full-stack senior, 2021–2022. Il a dirigé une petite équipe pour Victoria's Secret PINK, STC et Arla Foods.
+e4	Auparavant : Lead Liaison, ABC Hosting, un stage d’ingénieur chez Amazon et du C++ pour Cohere, destiné à entraîner et évaluer des modèles d’IA.
+ossH	Open source
+oss	Auteur de la RFC de PHP 8.6 sur l’écriture de propriétés d’objets via des constantes ; autres contributions intégrées au cœur de PHP, à phpMyAdmin, à Symfony Demo et à l’AWS SDK pour PHP.
+skH	Compétences
+sk	PHP et son code interne en C, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG et API de LLM.
+edH	Formation
+ed	Licence en informatique, Université de Mansourah, 2019. Prépare actuellement un master en ingénierie financière à la WorldQuant University.

@@ -1,4 +1,4 @@
-title	সিভি — Khaled Alam
+title	Khaled Alam-এর CV: লিড ফুল-স্ট্যাক ইঞ্জিনিয়ার, PHP কোর অবদানকারী
 desc	দুবাইয়ের সফটওয়্যার বিশেষজ্ঞ Khaled Alam-এর সিভি: লিড ফুল-স্ট্যাক ইঞ্জিনিয়ার ও PHP কোরের অবদানকারী, PHP 8.6-এ অন্তর্ভুক্ত একটি RFC-এর লেখক।
 ogdesc	লিড ফুল-স্ট্যাক ইঞ্জিনিয়ার ও PHP কোরের অবদানকারী, PHP 8.6-এ অন্তর্ভুক্ত একটি RFC-এর লেখক।
 ogalt	Khaled Alam — সফটওয়্যার বিশেষজ্ঞ
@@ -9,3 +9,16 @@ email	আমাকে ইমেইল করুন
 frame	Khaled Alam-এর সিভি (PDF, ইংরেজিতে)
 p1	Khaled Alam-এর সিভি, পৃষ্ঠা ১
 p2	Khaled Alam-এর সিভি, পৃষ্ঠা ২
+sumH	পরিচিতি
+sum	Khaled Alam দুবাইয়ের একজন ফুল-স্ট্যাক ইঞ্জিনিয়ার। PHP ও Laravel, React ও Next.js, TypeScript এবং প্রোডাকশন AI ও LLM সিস্টেমে তাঁর দশ বছরের অভিজ্ঞতা আছে। তাঁর লেখা একটি PHP RFC PHP 8.6-এ অন্তর্ভুক্ত হয়েছে।
+expH	অভিজ্ঞতা
+e1	Makyee, দুবাই: লিড ফুল-স্ট্যাক ইঞ্জিনিয়ার, 2024–2025। 7 জন ইঞ্জিনিয়ারের দলের নেতৃত্ব দেন এবং React Native সম্পত্তি অ্যাপ তৈরি করেন, যা চালুর সময় UAE App Store-এর Lifestyle বিভাগে প্রথম হয়।
+e2	9H Digital, মাল্টা: সিনিয়র ফুল-স্ট্যাক ইঞ্জিনিয়ার, 2022–2024। বেশি ট্রাফিকের ইভেন্ট ওয়েবসাইট তৈরি করেন এবং 100-র বেশি ওয়েবসাইটের পারফরম্যান্স উন্নত করেন।
+e3	Amplify Marketing Agency, দুবাই: সিনিয়র ফুল-স্ট্যাক ইঞ্জিনিয়ার, 2021–2022। Victoria's Secret PINK, STC ও Arla Foods-এর কাজে একটি ছোট দলের নেতৃত্ব দেন।
+e4	এর আগে Lead Liaison, ABC Hosting, Amazon-এ ইঞ্জিনিয়ারিং ইন্টার্নশিপ, এবং AI মডেল প্রশিক্ষণ ও মূল্যায়নের জন্য Cohere-এর সঙ্গে C++ কাজ।
+ossH	ওপেন সোর্স
+oss	কনস্ট্যান্টের মাধ্যমে অবজেক্ট প্রপার্টি লেখার PHP 8.6 RFC-র লেখক; PHP কোর, phpMyAdmin, Symfony Demo ও AWS SDK for PHP-তেও তাঁর পরিবর্তন যুক্ত হয়েছে।
+skH	দক্ষতা
+sk	PHP ও তার C ইন্টারনাল, Laravel, Symfony, React, Next.js, React Native, TypeScript, Python, AWS, Docker, Cloudflare Workers, MySQL, PostgreSQL, Redis, RAG ও LLM API।
+edH	শিক্ষা
+ed	কম্পিউটার সায়েন্সে B.Sc., মানসুরা বিশ্ববিদ্যালয়, 2019। বর্তমানে WorldQuant University-তে ফিন্যান্সিয়াল ইঞ্জিনিয়ারিংয়ে M.Sc. করছেন।
