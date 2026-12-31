@@ -76,7 +76,8 @@ const ANALYTICS = `
       gtag("js", new Date());
       gtag("config", "G-1VE9JR3KNR");
     }
-  </script>`;
+  </script>
+  <script src="/goals.js?v=1" defer></script>`;
 
 const TAWK = `
   <!-- tawk.to live chat: visitor and chat alerts go to the tawk.to mobile app. Loaded on the first scroll, tap, key or mouse move, so it never slows down opening a page. -->
