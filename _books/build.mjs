@@ -135,12 +135,14 @@ export const coverFor = (b, lang) => ({ ...b.coverImage, ...(b.editions?.[lang]?
 export const ogFor = (b, lang) => ({
   ...b.ogImage,
   ...(b.editions?.[lang]?.ogImage || {}),
-  ...(b.draft && b.draftOgImage ? { src: b.draftOgImage[lang] || b.draftOgImage.en } : {}),
+  ...(noCover(b) && b.draftOgImage ? { src: b.draftOgImage[lang] || b.draftOgImage.en } : {}),
 });
 
-// While a book is a draft its cover, length and format are not confirmed, so the pages show placeholders.
+// While a book is a draft its length and format are not confirmed, so the pages show placeholders.
+// Its cover is a placeholder too, until coverReady is set.
+const noCover = (b) => Boolean(b.draft && !b.coverReady);
 const coverAlt = (b, lang, t) =>
-  b.draft ? `${lang === 'ar' ? b.titleAr : b.titleEn || b.titleAr}: ${t.coverSoon}` : b.coverImage.alt[lang] || b.coverImage.alt.en;
+  noCover(b) ? `${lang === 'ar' ? b.titleAr : b.titleEn || b.titleAr}: ${t.coverSoon}` : b.coverImage.alt[lang] || b.coverImage.alt.en;
 
 const coverPlaceholder = (title, t, attrs = '') => `<div class="cover-soon"${attrs}>
             <span class="cs-title">${esc(title)}</span>
@@ -212,7 +214,7 @@ ${b.titleEn ? `            <p class="subtitle">${esc(b.titleEn)}${b.titleEnIsWor
       const cta = ed ? [t.ctaWhere, `${href}#where-to-buy`] : [t.ctaMore, href];
       return `      <li class="book">
         <a class="cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">
-          ${b.draft
+          ${noCover(b)
             ? coverPlaceholder(ed?.title || (isAr ? b.titleAr : b.titleEn || b.titleAr), t, isAr ? '' : ' lang="en" dir="ltr"').replace('<span class="cs-note">', `<span class="cs-note" lang="${LANGUAGES[lang].tag}" dir="${t.dir}">`)
             : `<img src="${esc(c.srcSmall || c.src)}" alt="" width="${c.width}" height="${c.height}"${i > 0 ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" />`}
         </a>
@@ -267,7 +269,7 @@ ${social ? `        <p class="follow-label">${esc(t.follow)}</p>\n        <ul cl
         name: b.titleAr,
         ...(b.titleEn ? { alternateName: b.titleEn } : {}),
         url: site + b.landingPageUrl,
-        ...(b.draft ? {} : { image: site + b.coverImage.src }),
+        ...(noCover(b) ? {} : { image: site + b.coverImage.src }),
         author: { '@id': `${site}/#person` },
         inLanguage: b.availableLanguages,
         ...(!b.draft && b.format === 'print' ? { bookFormat: 'https://schema.org/Paperback' } : {}),
@@ -360,7 +362,7 @@ ${lang === 'ur' ? '    h1, .book h2, .intro, .meta p, .author p, .author h2 { li
     .cover img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--forest-deep); transition: transform .3s ease;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 50px -18px rgba(0, 0, 0, .7), 0 10px 18px -10px rgba(0, 0, 0, .5); }
     .cover:hover img { transform: translateY(-4px); }
-    .cover { text-decoration: none; }${data.books.some((b) => b.draft) ? COVER_SOON_CSS : ''}
+    .cover { text-decoration: none; }${data.books.some(noCover) ? COVER_SOON_CSS : ''}
     .meta { width: 100%; max-width: 34rem; }
     .meta p { margin: 0; }
     .pill { display: inline-block; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 25px; font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
@@ -481,7 +483,7 @@ export function renderLanding(data, i18n, book, lang, assetVersion) {
         name: book.titleAr,
         ...(book.titleEn ? { alternateName: book.titleEn } : {}),
         url: site + book.landingPageUrl,
-        ...(book.draft ? {} : { image: site + book.coverImage.src }),
+        ...(noCover(book) ? {} : { image: site + book.coverImage.src }),
         author: { '@id': `${site}/#person` },
         inLanguage: book.availableLanguages,
         ...(book.status === 'published' ? { datePublished: book.publicationDate } : {}),
@@ -576,7 +578,7 @@ ${alternates}  ${socialMeta({
   <meta property="book:author" content="${site}/" />
   ${jsonLd(ld)}
 
-${book.draft ? '' : `  <link rel="preload" as="image" href="${esc(c.srcSmall)}" imagesrcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" imagesizes="(min-width: 900px) 380px, 62vw" fetchpriority="high" />\n`}  ${fontLinks(fonts)}
+${noCover(book) ? '' : `  <link rel="preload" as="image" href="${esc(c.srcSmall)}" imagesrcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" imagesizes="(min-width: 900px) 380px, 62vw" fetchpriority="high" />\n`}  ${fontLinks(fonts)}
   <style>
     :root {
       --forest: #1f3b2f; --forest-deep: #162a21; --ivory: #f6f1e4; --paper: #fbf8f0; --gold: #b39459; --gold-text: #7a6230;
@@ -604,7 +606,7 @@ ${book.draft ? '' : `  <link rel="preload" as="image" href="${esc(c.srcSmall)}" 
     .cover { margin: 28px 0 0; width: min(62vw, 280px); }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: ${c.width} / ${c.height}; background: var(--forest-deep); border-radius: 2px;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 50px -18px rgba(0, 0, 0, .6), 0 10px 18px -10px rgba(0, 0, 0, .5); }
-${book.draft ? COVER_SOON_CSS + '\n    .draft-note { margin: 18px 0 0; font-size: .95rem; line-height: 1.8; color: var(--muted); }' : ''}
+${noCover(book) ? COVER_SOON_CSS : ''}${book.draft ? '\n    .draft-note { margin: 18px 0 0; font-size: .95rem; line-height: 1.8; color: var(--muted); }' : ''}
 
     /* The words side. */
     .content { display: flex; flex-direction: column; padding: 48px 24px 32px; }
@@ -663,7 +665,7 @@ ${ANALYTICS}
         <span class="crumbs-end">${otherEditions}<a class="home" href="${t.homePath}">${esc(t.home)}</a></span>
       </nav>
       <figure class="cover">
-        ${book.draft
+        ${noCover(book)
           ? coverPlaceholder(ed.title, t, ` role="img" aria-label="${esc(coverAlt(book, lang, t))}"`)
           : `<img src="${esc(c.srcSmall)}" srcset="${esc(c.srcSmall)} 560w, ${esc(c.src)} 1000w" sizes="(min-width: 900px) 380px, 62vw"
           width="${c.width}" height="${c.height}" alt="${esc(c.alt[lang] || c.alt.en)}" fetchpriority="high" decoding="async" />`}

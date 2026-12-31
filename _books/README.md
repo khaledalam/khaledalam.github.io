@@ -52,10 +52,11 @@ The email newsletter is on the homepage (`#newsletter`, script `/newsletter.js`)
 
 ## Draft books (cover, length and format not confirmed)
 
-`"draft": true` on a book replaces its cover with a "Cover coming soon" placeholder and shows
+`"coverReady": true` on a draft book shows its real cover and `og.jpg`; only length and format stay "To be announced".
+Without `coverReady`, `"draft": true` replaces its cover with a "Cover coming soon" placeholder and shows
 "To be announced" for format and length on every page. When they are confirmed: replace the cover
-and `og.jpg` files, set the cover's width/height/alt and `pages` in `books.json`, delete `draft` and
-`draftOgImage`, then run `node _books/build.mjs`.
+and `og.jpg` files, set the cover's width/height/alt and `pages` in `books.json`, delete `draft`,
+`coverReady` and `draftOgImage`, then run `node _books/build.mjs`.
 
 ## At launch
 

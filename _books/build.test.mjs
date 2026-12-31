@@ -10,7 +10,7 @@ const data = JSON.parse(readFileSync(new URL('./books.json', import.meta.url), '
 const i18n = JSON.parse(readFileSync(new URL('./i18n.json', import.meta.url), 'utf8'));
 const freedom = data.books.find((b) => b.slug === 'freedom');
 // The same book once its cover, length and format are confirmed.
-const { draft, draftOgImage, ...confirmed } = { ...freedom, pages: 125 };
+const { draft, coverReady, ...confirmed } = { ...freedom, pages: 125 };
 const confirmedData = { ...data, books: [confirmed] };
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
@@ -52,7 +52,7 @@ test('Freedom landing page: Arabic RTL, exact copy, SEO, and nothing extra', () 
   assert.match(html, /<meta name="description" content="كتاب جديد قريباً في يناير 2027." \/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/khaledalam.net\/books\/freedom\/" \/>/);
   assert.match(html, /<meta property="og:locale" content="ar_AR" \/>/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og-soon.jpg" \/>/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/khaledalam.net\/books\/freedom\/og.jpg" \/>/);
   assert.match(html, /hreflang="en" href="https:\/\/khaledalam.net\/en\/books\/freedom\/"/);
   assert.match(html, /<a class="edition" href="\/en\/books\/freedom\/" hreflang="en" lang="en">English<\/a>/);
   assert.match(html, /<a href="\/ar\/books\/">الكتب<\/a>/, 'Arabic crumbs go to the Arabic library');
@@ -141,23 +141,30 @@ test('sitemap update is idempotent', () => {
   assert.equal(addToSitemap(once, [{ loc: 'https://x/books/', priority: '0.8' }], '2027-01-01'), once);
 });
 
-test('English pages show the English cover; Arabic pages the Arabic one', () => {
-  assert.ok(renderLanding(confirmedData, i18n, confirmed, 'en', 'v').includes('src="/en/books/freedom/cover-560.webp"'));
+test('every page shows the Arabic cover until there is an English edition; share pictures follow the language', () => {
+  assert.ok(renderLanding(confirmedData, i18n, confirmed, 'en', 'v').includes('src="/books/freedom/cover-560.webp"'));
   assert.ok(renderLanding(confirmedData, i18n, confirmed, 'en', 'v').includes('content="https://khaledalam.net/en/books/freedom/og.jpg"'));
   assert.ok(renderLanding(confirmedData, i18n, confirmed, 'ar', 'v').includes('src="/books/freedom/cover-560.webp"'));
-  assert.ok(renderLibrary(confirmedData, i18n, 'en').includes('src="/en/books/freedom/cover-560.webp"'));
+  assert.ok(renderLibrary(confirmedData, i18n, 'en').includes('src="/books/freedom/cover-560.webp"'));
   assert.ok(renderLibrary(confirmedData, i18n, 'ar').includes('src="/books/freedom/cover-560.webp"'));
 });
 
 test('a draft book shows placeholders, never the unconfirmed cover, length or format', () => {
   const langs = Object.keys(JSON.parse(readFileSync(new URL('../_i18n/languages.json', import.meta.url), 'utf8')));
-  const d = { ...data, books: [{ ...confirmed, draft: true, draftOgImage: freedom.draftOgImage || { ar: '/a.jpg', en: '/e.jpg' } }] };
+  const d = { ...data, books: [{ ...confirmed, draft: true, draftOgImage: { ar: '/a.jpg', en: '/e.jpg' } }] };
   const pages = [...langs.map((l) => [l, renderLibrary(d, i18n, l)]), ...['ar', 'en'].map((l) => [l, renderLanding(d, i18n, d.books[0], l, 'v')])];
   for (const [l, html] of pages) {
     assert.ok(html.includes(`>${i18n[l].coverSoon}</span>`), `${l} cover placeholder`);
     assert.ok(!/cover(-560)?\.webp|\/og\.jpg|numberOfPages|bookFormat|undefined/.test(html), `${l} leaks an unconfirmed detail`);
   }
   for (const l of langs) assert.equal(renderLibrary(d, i18n, l).split(`<dd>${i18n[l].toBeAnnounced}</dd>`).length - 1, 2, l);
+});
+
+test('a draft book with a ready cover shows the cover, and still no length or format', () => {
+  for (const html of [renderLibrary(data, i18n, 'en'), renderLanding(data, i18n, freedom, 'ar', 'v'), renderLanding(data, i18n, freedom, 'en', 'v')]) {
+    assert.ok(html.includes('src="/books/freedom/cover-560.webp"') && html.includes('/og.jpg'));
+    assert.ok(!/cover-soon|og-soon|numberOfPages|bookFormat|undefined/.test(html));
+  }
 });
 
 test('a confirmed book shows its cover, length and format', () => {
